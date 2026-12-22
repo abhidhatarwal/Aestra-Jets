@@ -12,13 +12,25 @@ export default async function OperatorOverviewPage() {
   if (!user || !user.organisationId) return null;
   const sb = getSupabaseAdmin();
 
-  const [orgRes, reqRes, crewRes, bookRes, recentRes] = await Promise.all([
+  const [orgRes, reqRes, crewRes, bookRes, recentRes, myReqIdsRes] = await Promise.all([
     sb.from("operator_organisations").select("*").eq("id", user.organisationId).maybeSingle(),
     sb.from("crew_requirements").select("id", { count: "exact", head: true }).eq("organisation_id", user.organisationId).in("status", ["published", "receiving_applications", "under_review", "shortlisted"]).is("deleted_at", null),
     sb.from("professional_profiles").select("id", { count: "exact", head: true }).eq("verification_status", "approved").is("deleted_at", null),
     sb.from("bookings").select("id", { count: "exact", head: true }).eq("organisation_id", user.organisationId).in("status", ["terms_review", "checks_pending", "confirmed", "in_progress"]),
     sb.from("bookings").select("*, professional_profiles(users(full_name))").eq("organisation_id", user.organisationId).order("created_at", { ascending: false }).limit(5),
+    sb.from("crew_requirements").select("id").eq("organisation_id", user.organisationId),
   ]);
+
+  let pendingAppsCount = 0;
+  const reqIds = (myReqIdsRes.data || []).map((r) => r.id);
+  if (reqIds.length > 0) {
+    const { count } = await sb
+      .from("applications")
+      .select("id", { count: "exact", head: true })
+      .in("requirement_id", reqIds)
+      .in("status", ["applied", "under_review", "shortlisted"]);
+    pendingAppsCount = count ?? 0;
+  }
 
   const org = (orgRes.data || {}) as Record<string, unknown>;
   const recentBookings = (recentRes.data || []) as Record<string, unknown>[];
@@ -59,7 +71,7 @@ export default async function OperatorOverviewPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <StatCard label="Active Requirements" value={reqRes.count ?? 0} accent />
         <StatCard label="Verified Crew Pool" value={crewRes.count ?? 0} hint="Approved profiles in marketplace" />
-        <StatCard label="Pending Reviews" value={0} hint="Updated from incoming applications" />
+        <StatCard label="Pending Reviews" value={pendingAppsCount} hint="Applications awaiting review" />
         <StatCard label="Active Bookings" value={bookRes.count ?? 0} />
       </div>
 

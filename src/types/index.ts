@@ -128,6 +128,22 @@ export interface SessionUser {
   emailVerified: boolean;
   organisationId?: string | null;
   professionalProfileId?: string | null;
+  hierarchyLevel?: number;
+  executiveTitle?: string | null;
+  department?: string | null;
+  reportsTo?: string | null;
+}
+
+export interface OrgHierarchyMember {
+  email: string | null;
+  fullName: string;
+  userId: string | null;
+  roleKey: string;
+  title: string;
+  level: 1 | 2 | 3 | 4;
+  department: string;
+  reportsTo: string | null;
+  permissions: string[];
 }
 
 export interface MatchBreakdown {

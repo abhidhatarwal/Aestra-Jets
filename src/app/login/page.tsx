@@ -4,7 +4,6 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AestraLogo, Eyebrow, GoldDivider } from "@/components/ui/brand-primitives";
-import { ShieldCheck } from "lucide-react";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -94,18 +93,6 @@ export default function LoginPage() {
             Create an account
           </Link>
         </div>
-
-        {process.env.NODE_ENV !== "production" && (
-          <div className="mt-6 p-3.5 border border-gold-antique/25 bg-forest-deep/80 rounded-[2px] text-[11px] text-ivory-muted space-y-1.5">
-            <p className="flex items-center gap-1.5 text-gold-metallic uppercase tracking-[0.16em] text-[10px] font-semibold">
-              <ShieldCheck className="w-3.5 h-3.5" /> Local Development Test Accounts
-            </p>
-            <p>Admin: <code className="text-ivory">admin@aestrajets.dev</code> / <code className="text-ivory">AestraAdmin!2026</code></p>
-            <p>Verify: <code className="text-ivory">verify@aestrajets.dev</code> / <code className="text-ivory">AestraVerify!2026</code></p>
-            <p>Operator: <code className="text-ivory">ops@meridian-aviation.dev</code> / <code className="text-ivory">AestraOps!2026</code></p>
-            <p>Captain: <code className="text-ivory">capt.arjun@aestrajets.dev</code> / <code className="text-ivory">AestraCrew!2026</code></p>
-          </div>
-        )}
       </div>
     </div>
   );

@@ -4,6 +4,7 @@ import { DashboardShell, type NavItem } from "@/components/layout/dashboard-shel
 
 const NAV_ITEMS: NavItem[] = [
   { href: "/admin", label: "Overview & Analytics", icon: "dashboard" },
+  { href: "/admin/team", label: "Org Chart & Team", icon: "org" },
   { href: "/admin/verifications", label: "Verification Queue", icon: "verify" },
   { href: "/admin/users", label: "User Management", icon: "users" },
   { href: "/admin/finance", label: "Financial Oversight", icon: "payments" },
@@ -23,9 +24,13 @@ export default async function AdminLayout({
     redirect("/");
   }
 
+  const label =
+    user.executiveTitle ||
+    (user.roles.includes("super_admin") ? "CEO & Super Admin" : "Operations Staff");
+
   return (
     <DashboardShell
-      portalLabel={user.roles.includes("super_admin") ? "Super Admin Control Panel" : "Operations & Verification"}
+      portalLabel={label}
       userName={user.fullName}
       userEmail={user.email}
       navItems={NAV_ITEMS}

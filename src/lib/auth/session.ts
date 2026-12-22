@@ -143,6 +143,33 @@ async function hydrateFromSupabase(userId: string): Promise<SessionUser | null> 
     .limit(1)
     .maybeSingle();
 
+  // Apply 5-level executive hierarchy metadata & scoped permissions if configured
+  let hierarchyLevel = 5;
+  let executiveTitle: string | null = null;
+  let department: string | null = null;
+  let reportsTo: string | null = null;
+
+  const { data: hierarchyRow } = await sb
+    .from("system_settings")
+    .select("value_json")
+    .eq("key", "org_hierarchy")
+    .maybeSingle();
+
+  const members = (hierarchyRow?.value_json as { members?: Array<{ email: string | null; roleKey: string; title: string; level: number; department: string; reportsTo: string | null; permissions: string[] }> } | null)?.members || [];
+  const execEntry = members.find(
+    (m) => m.email && m.email.toLowerCase() === String(user.email).toLowerCase()
+  );
+
+  if (execEntry) {
+    hierarchyLevel = execEntry.level;
+    executiveTitle = execEntry.title;
+    department = execEntry.department;
+    reportsTo = execEntry.reportsTo;
+    if (!roles.includes("super_admin") && Array.isArray(execEntry.permissions)) {
+      permissions = Array.from(new Set(execEntry.permissions));
+    }
+  }
+
   return {
     id: user.id,
     email: user.email,
@@ -154,6 +181,10 @@ async function hydrateFromSupabase(userId: string): Promise<SessionUser | null> 
     emailVerified: Boolean(user.email_verified),
     organisationId: orgId,
     professionalProfileId: prof?.id ?? null,
+    hierarchyLevel,
+    executiveTitle,
+    department,
+    reportsTo,
   };
 }
 
