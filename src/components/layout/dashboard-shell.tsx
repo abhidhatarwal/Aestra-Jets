@@ -56,42 +56,18 @@ export function DashboardShell({
   userName,
   userEmail,
   navItems,
-  isEphemeral = false,
-  ephemeralExpiresAt = null,
   children,
 }: {
   portalLabel: string;
   userName: string;
   userEmail: string;
   navItems: NavItem[];
-  isEphemeral?: boolean;
-  ephemeralExpiresAt?: string | null;
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
   const router = useRouter();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [unread, setUnread] = useState(0);
-
-  // Auto-logout ephemeral .dev preview sessions when their short TTL elapses
-  useEffect(() => {
-    if (!isEphemeral || !ephemeralExpiresAt) return;
-    const msLeft = new Date(ephemeralExpiresAt).getTime() - Date.now();
-    if (msLeft <= 0) {
-      fetch("/api/auth/logout", { method: "POST" }).finally(() => {
-        router.replace("/login");
-        router.refresh();
-      });
-      return;
-    }
-    const timer = setTimeout(() => {
-      fetch("/api/auth/logout", { method: "POST" }).finally(() => {
-        router.replace("/login");
-        router.refresh();
-      });
-    }, msLeft);
-    return () => clearTimeout(timer);
-  }, [isEphemeral, ephemeralExpiresAt, router]);
 
   useEffect(() => {
     fetch("/api/auth/me")
@@ -108,13 +84,13 @@ export function DashboardShell({
 
   const SidebarContent = (
     <div className="flex flex-col h-full">
-      <div className="px-5 py-6 border-b border-border-subtle flex items-center justify-between">
-        <Link href="/" className="hover:opacity-90">
+      <div className="px-4 py-5 border-b border-border-subtle flex items-center justify-between gap-2 overflow-hidden">
+        <Link href="/" className="hover:opacity-90 min-w-0 flex-1">
           <AestraLogo size="sm" showText />
         </Link>
         <button
           type="button"
-          className="lg:hidden text-ivory-muted hover:text-ivory"
+          className="lg:hidden text-ivory-muted hover:text-ivory shrink-0"
           onClick={() => setSidebarOpen(false)}
         >
           <X className="w-5 h-5" />
@@ -173,7 +149,7 @@ export function DashboardShell({
   return (
     <div className="min-h-screen bg-forest-deep flex">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:block w-[268px] shrink-0 border-r border-border-subtle bg-forest-surface sticky top-0 h-screen">
+      <aside className="hidden lg:block w-[276px] shrink-0 border-r border-border-subtle bg-forest-surface sticky top-0 h-screen overflow-hidden">
         {SidebarContent}
       </aside>
 
@@ -181,7 +157,7 @@ export function DashboardShell({
       {sidebarOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div className="fixed inset-0 bg-black/70" onClick={() => setSidebarOpen(false)} />
-          <aside className="relative w-64 max-w-[82vw] bg-forest-surface border-r border-border-subtle h-full z-10">
+          <aside className="relative w-[280px] max-w-[85vw] bg-forest-surface border-r border-border-subtle h-full z-10 overflow-hidden">
             {SidebarContent}
           </aside>
         </div>
@@ -226,16 +202,6 @@ export function DashboardShell({
         </header>
 
         <main className="flex-1 p-5 sm:p-8 max-w-[1440px] w-full mx-auto">
-          {isEphemeral && (
-            <div className="mb-6 border border-gold-antique/45 bg-gold-antique/10 px-4 py-2.5 rounded-[2px] flex flex-wrap items-center justify-between gap-2 text-xs text-gold-champagne">
-              <span>
-                One-Time <code className="font-mono">.dev</code> Preview Session · Read-only · Not stored anywhere in the database
-              </span>
-              <span className="text-[10px] uppercase tracking-[0.14em] text-ivory-muted">
-                Auto-logout active (15 min)
-              </span>
-            </div>
-          )}
           {children}
         </main>
       </div>

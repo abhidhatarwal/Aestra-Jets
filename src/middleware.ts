@@ -33,10 +33,7 @@ export async function middleware(request: NextRequest) {
         const verified = await jwtVerify(token, secret);
         if (verified.payload.ephemeral === true) {
           return NextResponse.json(
-            {
-              error:
-                "Temporary .dev preview sessions are read-only and never store data in the database.",
-            },
+            { error: "This test account does not save changes to the database." },
             { status: 403 }
           );
         }

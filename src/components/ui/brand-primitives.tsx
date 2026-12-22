@@ -25,10 +25,10 @@ export function AestraLogo({
           : "h-12 w-12";
 
   return (
-    <span className={cn("inline-flex items-center gap-3 shrink-0", className)}>
+    <span className={cn("inline-flex items-center gap-3 min-w-0 max-w-full", className)}>
       <span
         className={cn(
-          "relative overflow-hidden rounded-[2px] border border-gold-antique/35 bg-[#091810] flex items-center justify-center",
+          "relative overflow-hidden rounded-[2px] border border-gold-antique/35 bg-[#091810] flex items-center justify-center shrink-0",
           dims
         )}
       >
@@ -41,11 +41,11 @@ export function AestraLogo({
         />
       </span>
       {showText && (
-        <span className="flex flex-col leading-none min-w-0">
-          <span className="font-serif text-xl tracking-[0.06em] text-ivory font-medium truncate">
+        <span className="flex flex-col leading-none min-w-0 flex-1">
+          <span className="font-serif text-lg sm:text-xl tracking-[0.05em] text-ivory font-medium leading-tight">
             Aestra <span className="text-gold-metallic">Jets</span>
           </span>
-          <span className="text-[7.5px] uppercase tracking-[0.13em] text-ivory-muted mt-1 whitespace-nowrap">
+          <span className="text-[8.5px] uppercase tracking-[0.06em] text-ivory-muted mt-1 leading-[1.25] break-words">
             Connecting Aviation&rsquo;s Finest
           </span>
         </span>

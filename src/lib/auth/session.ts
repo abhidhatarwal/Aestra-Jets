@@ -276,7 +276,7 @@ export async function hydrateSessionUser(userId: string): Promise<SessionUser | 
 }
 
 export async function setEphemeralSessionCookie(user: SessionUser): Promise<void> {
-  const maxAgeSeconds = 15 * 60; // Auto-logout after 15 minutes
+  const maxAgeSeconds = SESSION_DURATION_HOURS * 60 * 60;
   const token = await new SignJWT({
     sub: user.id,
     role: user.primaryRole,
@@ -285,7 +285,7 @@ export async function setEphemeralSessionCookie(user: SessionUser): Promise<void
   })
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
-    .setExpirationTime(`${maxAgeSeconds}s`)
+    .setExpirationTime(`${SESSION_DURATION_HOURS}h`)
     .sign(getSecretKey());
 
   const store = await cookies();

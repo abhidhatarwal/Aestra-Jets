@@ -18,7 +18,7 @@ export default async function OperatorOverviewPage() {
           <div>
             <Eyebrow>Flight Department Overview</Eyebrow>
             <h1 className="font-serif text-3xl sm:text-4xl text-ivory font-light mt-1">
-              Operator Portal Preview
+              Operator Portal
             </h1>
             <div className="mt-3"><StatusBadge status="draft" /></div>
           </div>
@@ -34,7 +34,7 @@ export default async function OperatorOverviewPage() {
             <div>
               <p className="text-sm font-medium text-ivory">Organisation Verification Pending</p>
               <p className="text-xs text-ivory-muted mt-1">
-                This is exactly what a newly signed-up Operator sees before submitting company details and AOC documents for review.
+                Complete your organisation profile and submit for verification to unlock full marketplace access and publish live requirements.
               </p>
             </div>
           </div>

@@ -7,48 +7,34 @@ export interface EphemeralDevAccount {
   primaryRole: RoleSlug;
   roles: RoleSlug[];
   passwordHash: string;
-  expiresAt: string;
   redirectTo: string;
 }
 
-export const EPHEMERAL_SESSION_MINUTES = 15;
-
 /**
- * Strictly temporary, zero-database .dev preview accounts for inspecting
- * public sign-up portals (Operator & Aviation Professional).
- * - Only bcrypt hashes are stored (never plaintext passwords).
- * - Never inserted into Supabase Auth, public.users, orgs, profiles, or audit_logs.
- * - Sessions auto-expire after 15 minutes and are read-only (no DB writes).
- * - Credentials automatically stop working after expiresAt.
+ * Permanent, zero-storage test accounts for inspecting the Operator and
+ * Aviation Professional portals anytime without creating any records in
+ * Supabase Auth, public.users, organisations, profiles, or audit_logs.
+ * - Only bcrypt password hashes are stored (never plaintext passwords).
+ * - Sessions behave like normal public sign-ups with zero banner notices.
  */
 const EPHEMERAL_ACCOUNTS: EphemeralDevAccount[] = [
   {
-    email: "operator-preview@aestrajets.dev",
-    fullName: "Operator Preview (.dev)",
+    email: "operator@aestrajets.dev",
+    fullName: "Operator Account",
     primaryRole: "operator",
     roles: ["operator"],
-    passwordHash: "$2a$12$Q4Sqzgqg6jO523.dIp6xhOGeSXA456Er.T3mmX9B.eArXcX.ZXzp6",
-    expiresAt: "2026-12-23T18:00:00Z",
+    passwordHash: "$2a$12$2q2KBo4/pjGB0FBwWGrnfeHlt77rHwWH/fWqZk8DzXAPWmsaeJgh6",
     redirectTo: "/operator",
   },
   {
-    email: "crew-preview@aestrajets.dev",
-    fullName: "Crew Preview (.dev)",
+    email: "crew@aestrajets.dev",
+    fullName: "Aviation Professional",
     primaryRole: "professional",
     roles: ["professional"],
-    passwordHash: "$2a$12$BQdwHLZ4MVBJNEi//oCtS.NavS6U9f7GJ/vsDvb.b8QQedTf4.VJa",
-    expiresAt: "2026-12-23T18:00:00Z",
+    passwordHash: "$2a$12$xB7C5p3KW0s0uxkn.colfOyJmRSp1PSQG4CXLuSDCWKXCdlqKs.Eu",
     redirectTo: "/professional",
   },
 ];
-
-// Per-instance one-time consumption tracker (never persisted to disk or DB)
-const consumedEmails = new Set<string>();
-
-export function isEphemeralDevEmail(email: string): boolean {
-  const normalized = email.trim().toLowerCase();
-  return EPHEMERAL_ACCOUNTS.some((a) => a.email === normalized);
-}
 
 export async function authenticateEphemeralDevUser(
   email: string,
@@ -58,26 +44,10 @@ export async function authenticateEphemeralDevUser(
   const account = EPHEMERAL_ACCOUNTS.find((a) => a.email === normalized);
   if (!account) return null;
 
-  if (Date.now() > new Date(account.expiresAt).getTime()) {
-    return {
-      error: "This temporary .dev preview account has expired.",
-      status: 403,
-    };
-  }
-
-  if (consumedEmails.has(normalized)) {
-    return {
-      error: "This one-time .dev preview account has already been used.",
-      status: 403,
-    };
-  }
-
   const valid = await bcrypt.compare(password, account.passwordHash);
   if (!valid) {
     return { error: "Invalid email or password.", status: 401 };
   }
-
-  consumedEmails.add(normalized);
 
   const sessionUser: SessionUser = {
     id: `ephemeral-${account.primaryRole}`,
@@ -91,9 +61,6 @@ export async function authenticateEphemeralDevUser(
     organisationId: null,
     professionalProfileId: null,
     isEphemeral: true,
-    ephemeralExpiresAt: new Date(
-      Date.now() + EPHEMERAL_SESSION_MINUTES * 60 * 1000
-    ).toISOString(),
   };
 
   return { user: sessionUser, redirectTo: account.redirectTo };

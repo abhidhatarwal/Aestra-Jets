@@ -68,7 +68,7 @@ export function PublicHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-border-subtle/80 bg-forest-deep/92 backdrop-blur-md">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-        <Link href="/" className="hover:opacity-90 transition-opacity shrink-0">
+        <Link href="/" className="hover:opacity-90 transition-opacity min-w-0 max-w-[calc(100%-6.5rem)] lg:max-w-none lg:shrink-0">
           <AestraLogo size="sm" showText />
         </Link>
 

@@ -40,7 +40,7 @@ export default async function ProfessionalOverviewPage() {
             <div>
               <p className="text-sm font-medium text-ivory">Verification Submission Required</p>
               <p className="text-xs text-ivory-muted mt-1">
-                This is exactly what a newly signed-up Pilot or Cabin Crew member sees before completing qualifications and uploading documents.
+                Complete your qualifications, upload required licences and medicals, and submit your profile for verification review.
               </p>
             </div>
           </div>

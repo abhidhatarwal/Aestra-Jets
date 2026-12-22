@@ -18,6 +18,7 @@ html {
   scroll-behavior: smooth;
   background-color: #07140d;
   color: #f2eee3;
+  overflow-x: clip;
 }
 
 body {
@@ -26,6 +27,7 @@ body {
   font-family: var(--font-inter), "Inter", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
 }
 
 .tabular-nums {
