@@ -7,11 +7,14 @@ import { handleApiError } from "@/lib/api/errors";
 export async function GET() {
   try {
     await requirePermission("users.manage");
-    const { data } = await getSupabaseAdmin()
+    const { data, error } = await getSupabaseAdmin()
       .from("users")
-      .select("id, email, full_name, status, email_verified, last_login_at, created_at, user_roles(roles(slug))")
+      .select("id, email, full_name, status, email_verified, last_login_at, created_at, user_roles!user_roles_user_id_fkey(roles(slug))")
       .is("deleted_at", null)
       .order("created_at", { ascending: false });
+    if (error) {
+      return NextResponse.json({ error: error.message }, { status: 500 });
+    }
     const users = (data || []).map((u: Record<string, unknown>) => {
       const links = (u.user_roles as Array<{ roles?: { slug?: string } }>) || [];
       return {

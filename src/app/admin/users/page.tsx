@@ -53,25 +53,23 @@ export default function AdminUsersPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="font-serif text-3xl text-ivory">User Management</h1>
-        </div>
-        <div className="flex flex-wrap items-center gap-3">
+        <h1 className="font-serif text-3xl text-ivory whitespace-nowrap">User Management</h1>
+        <div className="flex items-center gap-3 w-full sm:w-auto shrink-0">
+          <input
+            className="aestra-input !w-full sm:!w-64 h-10 !py-0 text-sm"
+            placeholder="Search users or roles..."
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
           {isCeo && (
             <Link
               href="/admin/users/advisors"
-              className="aestra-btn-primary !py-2.5 !px-4 whitespace-nowrap"
+              className="aestra-btn-primary h-10 !py-0 !px-4 shrink-0 whitespace-nowrap"
             >
               <Award className="w-4 h-4 shrink-0" />
               Advisory Board
             </Link>
           )}
-          <input
-            className="aestra-input max-w-xs"
-            placeholder="Search users or roles..."
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
         </div>
       </div>
 
