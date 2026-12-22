@@ -73,7 +73,7 @@ export default function AdminOverviewPage() {
     ? { href: "/admin/verifications", label: `Open Verification Queue (${m.pendingProfessionals + m.pendingOperators})` }
     : canFinance
       ? { href: "/admin/finance", label: "Open Financial Oversight" }
-      : { href: "/admin/cms", label: "Manage Website" };
+      : { href: "/admin/profile", label: "View Profile" };
 
   return (
     <div className="space-y-8">

@@ -3,11 +3,12 @@ import type { SessionUser } from "@/types";
 export interface AdminRouteRule {
   href: string;
   label: string;
-  icon: "dashboard" | "org" | "verify" | "users" | "payments" | "cms" | "settings" | "audit";
+  icon: "dashboard" | "profile" | "org" | "verify" | "users" | "payments" | "cms" | "settings" | "audit";
   allowed: (user: SessionUser) => boolean;
 }
 
 const isCeo = (u: SessionUser) => u.roles.includes("super_admin") || u.hierarchyLevel === 1;
+const isLevel1Or2 = (u: SessionUser) => isCeo(u) || u.hierarchyLevel === 2;
 const has = (u: SessionUser, perm: string) => isCeo(u) || u.permissions.includes(perm);
 
 export const ADMIN_NAV_RULES: AdminRouteRule[] = [
@@ -18,10 +19,16 @@ export const ADMIN_NAV_RULES: AdminRouteRule[] = [
     allowed: () => true,
   },
   {
+    href: "/admin/profile",
+    label: "Profile",
+    icon: "profile",
+    allowed: () => true,
+  },
+  {
     href: "/admin/team",
     label: "Org Chart & Team",
     icon: "org",
-    allowed: (u) => isCeo(u) || u.hierarchyLevel === 2 || u.hierarchyLevel === 3,
+    allowed: (u) => isLevel1Or2(u) || u.hierarchyLevel === 3,
   },
   {
     href: "/admin/verifications",
@@ -42,16 +49,18 @@ export const ADMIN_NAV_RULES: AdminRouteRule[] = [
     allowed: (u) => has(u, "finance.view") || has(u, "finance.manage"),
   },
   {
+    // Strictly Level 1 (CEO) and Level 2 (COO) only
     href: "/admin/cms",
     label: "Website",
     icon: "cms",
-    allowed: (u) => has(u, "cms.manage"),
+    allowed: (u) => isLevel1Or2(u),
   },
   {
+    // Strictly Level 1 (CEO: Settings + Audit) and Level 2 (COO: Audit Logs read-only)
     href: "/admin/settings",
     label: "Settings & Audit Logs",
     icon: "settings",
-    allowed: (u) => has(u, "settings.manage") || has(u, "audit.view"),
+    allowed: (u) => isLevel1Or2(u),
   },
   {
     href: "/admin/notifications",
@@ -64,7 +73,6 @@ export const ADMIN_NAV_RULES: AdminRouteRule[] = [
 export function getAllowedAdminNav(user: SessionUser) {
   return ADMIN_NAV_RULES.filter((rule) => rule.allowed(user)).map((rule) => ({
     href: rule.href,
-    // Non-CEO roles without settings.manage see "Audit Logs" instead of "Settings & Audit Logs"
     label:
       rule.href === "/admin/settings" && !has(user, "settings.manage")
         ? "Audit Logs"
@@ -74,7 +82,13 @@ export function getAllowedAdminNav(user: SessionUser) {
 }
 
 export function canAccessAdminPath(user: SessionUser, pathname: string): boolean {
-  if (pathname === "/admin" || pathname === "/admin/notifications") return true;
+  if (
+    pathname === "/admin" ||
+    pathname === "/admin/profile" ||
+    pathname === "/admin/notifications"
+  ) {
+    return true;
+  }
   const matched = ADMIN_NAV_RULES.find(
     (r) => r.href !== "/admin" && pathname.startsWith(r.href)
   );

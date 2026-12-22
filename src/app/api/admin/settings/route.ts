@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
-import { requireRoles, requirePermission } from "@/lib/auth/session";
+import { requirePermission } from "@/lib/auth/session";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import { logAudit } from "@/lib/audit";
 import { handleApiError } from "@/lib/api/errors";
 
 export async function GET() {
   try {
-    await requireRoles(["super_admin", "admin_staff"]);
+    await requirePermission("settings.manage");
     const { data } = await getSupabaseAdmin().from("system_settings").select("*").order("category").order("key");
     return NextResponse.json({
       settings: (data || []).map((r) => ({
