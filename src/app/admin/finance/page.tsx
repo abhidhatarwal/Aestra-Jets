@@ -20,9 +20,6 @@ export default function AdminFinancePage() {
     <div className="space-y-8">
       <div>
         <h1 className="font-serif text-3xl text-ivory">Financial Oversight</h1>
-        <p className="text-xs text-ivory-muted mt-1">
-          Mode: <span className="text-gold-champagne uppercase">{data.gatewayStatus?.mode || "development"}</span> · Stripe: {data.gatewayStatus?.stripeConfigured ? "Live" : "Unconfigured"} · Razorpay: {data.gatewayStatus?.razorpayConfigured ? "Live" : "Unconfigured"}.
-        </p>
       </div>
 
       <div className="aestra-card overflow-x-auto">

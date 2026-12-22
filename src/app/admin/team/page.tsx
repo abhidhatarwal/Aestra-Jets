@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { Eyebrow, GoldDivider } from "@/components/ui/brand-primitives";
-import { ShieldCheck, Users, Building2, User } from "lucide-react";
+import { ShieldCheck, Users, Building2, User, ChevronDown } from "lucide-react";
 
 interface Member {
   email: string | null;
@@ -18,6 +18,7 @@ interface Member {
 export default function AdminTeamPage() {
   const [members, setMembers] = useState<Member[]>([]);
   const [counts, setCounts] = useState({ professionals: 0, operators: 0 });
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -31,6 +32,10 @@ export default function AdminTeamPage() {
       .catch(() => setLoading(false));
   }, []);
 
+  const toggleExpand = (roleKey: string) => {
+    setExpanded((prev) => ({ ...prev, [roleKey]: !prev[roleKey] }));
+  };
+
   const ceo = members.find((m) => m.level === 1);
   const coo = members.find((m) => m.level === 2);
   const vpOps = members.find((m) => m.level === 3);
@@ -42,9 +47,10 @@ export default function AdminTeamPage() {
   const renderCard = (m: Member | undefined, accent = false, badge?: string) => {
     if (!m) return null;
     const vacant = !m.email;
+    const isOpen = Boolean(expanded[m.roleKey]);
     return (
       <div
-        className={`w-full min-w-0 h-full rounded-[2px] border p-5 flex flex-col justify-between ${
+        className={`w-full min-w-0 rounded-[2px] border p-5 flex flex-col transition-all ${
           accent
             ? "luxury-frame bg-emerald-dark border-gold-antique/60"
             : vacant
@@ -83,19 +89,33 @@ export default function AdminTeamPage() {
           )}
         </div>
 
-        <div className="flex flex-wrap gap-1.5 mt-4 pt-3 border-t border-border-subtle/70">
-          {m.permissions.slice(0, 4).map((p) => (
-            <span
-              key={p}
-              className="px-2 py-0.5 text-[9px] uppercase tracking-[0.08em] bg-forest-deep border border-border-subtle text-ivory-muted rounded-[2px] whitespace-nowrap"
-            >
-              {p}
-            </span>
-          ))}
-          {m.permissions.length > 4 && (
-            <span className="px-1.5 py-0.5 text-[9px] text-gold-metallic">
-              +{m.permissions.length - 4} more
-            </span>
+        {/* Interactive Dropdown revealing ALL roles/permissions */}
+        <div className="mt-4 pt-3 border-t border-border-subtle/70">
+          <button
+            type="button"
+            onClick={() => toggleExpand(m.roleKey)}
+            className="w-full flex items-center justify-between gap-2 text-[10px] uppercase tracking-[0.16em] text-gold-champagne hover:text-ivory transition-colors"
+            aria-expanded={isOpen}
+          >
+            <span>Roles &amp; Permissions ({m.permissions.length})</span>
+            <ChevronDown
+              className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${
+                isOpen ? "rotate-180" : ""
+              }`}
+            />
+          </button>
+
+          {isOpen && (
+            <div className="flex flex-wrap gap-1.5 mt-3">
+              {m.permissions.map((p) => (
+                <span
+                  key={p}
+                  className="px-2 py-1 text-[10px] uppercase tracking-[0.08em] bg-forest-deep border border-gold-antique/30 text-ivory rounded-[2px]"
+                >
+                  {p}
+                </span>
+              ))}
+            </div>
           )}
         </div>
       </div>
@@ -117,7 +137,6 @@ export default function AdminTeamPage() {
         <div className="aestra-card p-10 text-sm text-ivory-muted">Loading organisation chart...</div>
       ) : (
         <div className="space-y-10">
-          {/* Clean, non-overlapping responsive tree chart */}
           <div className="bg-forest-surface/40 border border-border-subtle rounded-[2px] p-5 sm:p-8">
             {/* LEVEL 1: CEO */}
             <div className="flex flex-col items-center">
@@ -131,7 +150,7 @@ export default function AdminTeamPage() {
               <div className="w-px h-7 bg-gold-antique/50" />
             </div>
 
-            {/* Connector bar splitting COO -> VP Ops (left) and AVP Compliance (right) */}
+            {/* Connector bar splitting COO -> VP Ops (left) & AVP Compliance (right) */}
             <div className="hidden md:block max-w-3xl mx-auto px-[25%]">
               <div className="h-px w-full bg-gold-antique/50" />
               <div className="flex justify-between">
@@ -140,18 +159,14 @@ export default function AdminTeamPage() {
               </div>
             </div>
 
-            {/* LEVEL 3 + Independent Compliance Line (balanced 2-column row — zero overlap) */}
-            <div className="max-w-3xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-              <div className="flex flex-col items-center">
-                {renderCard(vpOps)}
-              </div>
-              <div className="flex flex-col items-center">
-                {renderCard(avpCompliance, false, "Independent Safety Line → COO")}
-              </div>
+            {/* LEVEL 3 + Independent Compliance Line */}
+            <div className="max-w-3xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+              <div>{renderCard(vpOps)}</div>
+              <div>{renderCard(avpCompliance, false, "Independent Safety Line → COO")}</div>
             </div>
 
             {/* Stem down from VP Ops to Level 4 departments */}
-            <div className="flex flex-col items-center mt-0">
+            <div className="flex flex-col items-center">
               <div className="hidden md:grid max-w-3xl w-full grid-cols-2 gap-6">
                 <div className="flex justify-center">
                   <div className="w-px h-7 bg-gold-antique/50" />
@@ -161,14 +176,14 @@ export default function AdminTeamPage() {
               <div className="md:hidden w-px h-7 bg-gold-antique/50" />
             </div>
 
-            {/* Horizontal distribution bar for the 3 Level-4 departments under VP Ops */}
+            {/* Level 4 departments under VP Ops */}
             <div className="border-t border-gold-antique/45 pt-6">
               <p className="text-[10px] uppercase tracking-[0.22em] text-ivory-subtle text-center mb-5">
                 Departments Reporting to VP Ops
               </p>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-start">
                 {vpDirectReports.map((m) => (
-                  <div key={m.roleKey} className="min-w-0 flex">
+                  <div key={m.roleKey} className="min-w-0">
                     {renderCard(m)}
                   </div>
                 ))}
@@ -205,7 +220,7 @@ export default function AdminTeamPage() {
             </div>
           </div>
 
-          {/* Clean Executive Accounts Directory Table */}
+          {/* Executive Accounts Directory Table */}
           <div className="aestra-card overflow-x-auto">
             <div className="p-5 border-b border-border-subtle flex items-center gap-2 font-serif text-xl text-ivory">
               <User className="w-4 h-4 text-gold-metallic" /> Executive Accounts Directory

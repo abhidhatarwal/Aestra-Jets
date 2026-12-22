@@ -13,11 +13,11 @@ import {
 } from "recharts";
 import { StatCard, Eyebrow, GoldDivider } from "@/components/ui/brand-primitives";
 import { formatCurrency, formatDateTime, humanizeStatus } from "@/lib/utils";
+import { Activity, ShieldCheck, Plane, Users, Clock, CreditCard } from "lucide-react";
 
 export default function AdminOverviewPage() {
   const [data, setData] = useState<{
     metrics: Record<string, number>;
-    recentAudit: Array<Record<string, unknown>>;
     byCategory: Array<{ category: string; count: number }>;
     inquiries: Array<Record<string, unknown>>;
   } | null>(null);
@@ -29,7 +29,7 @@ export default function AdminOverviewPage() {
   }, []);
 
   if (!data) {
-    return <div className="aestra-card p-10 text-sm text-ivory-muted">Loading live platform telemetry...</div>;
+    return <div className="aestra-card p-10 text-sm text-ivory-muted">Loading dashboard...</div>;
   }
 
   const m = data.metrics;
@@ -37,6 +37,15 @@ export default function AdminOverviewPage() {
     name: humanizeStatus(c.category),
     count: Number(c.count),
   }));
+
+  const opsItems = [
+    { icon: Plane, label: "Open Crew Requirements", value: m.activeRequirements, status: m.activeRequirements > 0 ? "Active" : "Standby" },
+    { icon: Activity, label: "Active Bookings / Missions", value: m.activeBookings, status: m.activeBookings > 0 ? "Live" : "Idle" },
+    { icon: ShieldCheck, label: "Pending Verifications", value: m.pendingDocuments + m.pendingProfessionals + m.pendingOperators, status: m.pendingDocuments + m.pendingProfessionals + m.pendingOperators > 0 ? "Action Needed" : "Clear" },
+    { icon: Users, label: "Ready Approved Crew", value: m.approvedProfessionals, status: `${m.totalProfessionals} Total` },
+    { icon: CreditCard, label: "Pending Payments", value: m.pendingPayments, status: formatCurrency(m.confirmedRevenue, "USD") },
+    { icon: Clock, label: "Completed Missions", value: m.completedAssignments, status: "All Time" },
+  ];
 
   return (
     <div className="space-y-8">
@@ -46,11 +55,8 @@ export default function AdminOverviewPage() {
           <h1 className="font-serif text-3xl sm:text-4xl text-ivory font-light mt-1">
             Admin Control Dashboard
           </h1>
-          <p className="text-xs text-ivory-muted mt-1">
-            All metrics reflect live relational database records. Confirmed revenue counts webhook-verified payments only.
-          </p>
         </div>
-        <Link href="/admin/verifications" className="aestra-btn-primary">
+        <Link href="/admin/verifications" className="aestra-btn-primary whitespace-nowrap">
           Open Verification Queue ({m.pendingProfessionals + m.pendingOperators})
         </Link>
       </div>
@@ -64,16 +70,16 @@ export default function AdminOverviewPage() {
         <StatCard label="Pending Doc Reviews" value={m.pendingDocuments} hint={`${m.pendingProfessionals} crew awaiting approval`} />
         <StatCard label="Active Requirements" value={m.activeRequirements} />
         <StatCard label="Active Bookings" value={m.activeBookings} hint={`${m.completedAssignments} completed`} />
-        <StatCard label="Confirmed Revenue" value={formatCurrency(m.confirmedRevenue, "USD")} hint="Webhook-verified only" />
+        <StatCard label="Confirmed Revenue" value={formatCurrency(m.confirmedRevenue, "USD")} />
         <StatCard label="Pending Payments" value={m.pendingPayments} hint={`${m.openInquiries} new contact enquiries`} />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-7 aestra-card p-6">
+        <div className="lg:col-span-6 aestra-card p-6">
           <h2 className="font-serif text-2xl text-ivory mb-4">Professionals by Category</h2>
           <div className="h-72 w-full">
             {chartData.length === 0 ? (
-              <p className="text-xs text-ivory-muted py-20 text-center">No professional records yet.</p>
+              <p className="text-xs text-ivory-muted py-24 text-center">No professional records yet.</p>
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={chartData}>
@@ -95,23 +101,43 @@ export default function AdminOverviewPage() {
           </div>
         </div>
 
-        <div className="lg:col-span-5 aestra-card p-6 space-y-4">
-          <h2 className="font-serif text-2xl text-ivory">Recent Audit Trail</h2>
-          <div className="space-y-3 max-h-72 overflow-y-auto pr-1">
-            {data.recentAudit.length === 0 ? (
-              <p className="text-xs text-ivory-muted">No audit events recorded yet.</p>
-            ) : (
-              data.recentAudit.map((log) => (
-                <div key={String(log.id)} className="border-b border-border-subtle pb-2.5 text-xs">
-                  <div className="flex justify-between gap-2">
-                    <span className="text-gold-champagne font-medium">{String(log.action)}</span>
-                    <span className="text-ivory-subtle tabular-nums">{formatDateTime(String(log.created_at))}</span>
-                  </div>
-                  <p className="text-ivory-muted mt-0.5">{String(log.actor_name || log.actor_email || "System")} · {String(log.entity_type)}</p>
-                </div>
-              ))
-            )}
+        {/* Live Operations Dashboard (replaces Recent Audit Trail) */}
+        <div className="lg:col-span-6 aestra-card p-6 flex flex-col justify-between gap-5">
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="font-serif text-2xl text-ivory">Operations Dashboard</h2>
+            <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.16em] text-gold-champagne border border-gold-antique/40 bg-gold-antique/10 px-2.5 py-1 rounded-[2px]">
+              <span className="h-1.5 w-1.5 rounded-full bg-gold-champagne" />
+              {m.activeBookings > 0 || m.activeRequirements > 0 ? "Live" : "Standby"}
+            </span>
           </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {opsItems.map((item) => (
+              <div
+                key={item.label}
+                className="border border-border-subtle bg-forest-deep p-3.5 rounded-[2px] flex items-center justify-between gap-3"
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <item.icon className="w-4 h-4 text-gold-metallic shrink-0" />
+                  <div className="min-w-0">
+                    <p className="text-[11px] text-ivory-muted truncate">{item.label}</p>
+                    <p className="text-[10px] uppercase tracking-[0.12em] text-ivory-subtle mt-0.5">
+                      {item.status}
+                    </p>
+                  </div>
+                </div>
+                <span className="text-xl font-light text-ivory tabular-nums shrink-0">
+                  {item.value}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          {m.activeBookings === 0 && m.activeRequirements === 0 && (
+            <p className="text-[11px] text-ivory-subtle border-t border-border-subtle pt-3">
+              Live dispatch telemetry activates automatically as operators publish crew requirements and confirm bookings.
+            </p>
+          )}
         </div>
       </div>
 

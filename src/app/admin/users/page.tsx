@@ -45,7 +45,6 @@ export default function AdminUsersPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="font-serif text-3xl text-ivory">User Management</h1>
-          <p className="text-xs text-ivory-muted mt-1">Manage platform accounts, suspensions, and reactivations with audit logging.</p>
         </div>
         <input className="aestra-input max-w-xs" placeholder="Search users or roles..." value={query} onChange={(e) => setQuery(e.target.value)} />
       </div>

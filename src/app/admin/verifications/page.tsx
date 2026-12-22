@@ -51,9 +51,6 @@ export default function AdminVerificationsPage() {
     <div className="space-y-6">
       <div>
         <h1 className="font-serif text-3xl text-ivory">Verification & Safety Queue</h1>
-        <p className="text-xs text-ivory-muted mt-1">
-          Manual human review for documents, crew profiles, and operator organisations. Authority validation is not assumed unless integrated.
-        </p>
       </div>
 
       {msg && <p className="text-xs text-gold-champagne border border-gold-antique/40 bg-gold-antique/10 px-4 py-2 rounded-[2px]">{msg}</p>}

@@ -41,11 +41,11 @@ export function AestraLogo({
         />
       </span>
       {showText && (
-        <span className="flex flex-col leading-none">
-          <span className="font-serif text-xl tracking-[0.08em] text-ivory font-medium">
+        <span className="flex flex-col leading-none min-w-0">
+          <span className="font-serif text-xl tracking-[0.06em] text-ivory font-medium truncate">
             Aestra <span className="text-gold-metallic">Jets</span>
           </span>
-          <span className="text-[9px] uppercase tracking-[0.2em] text-ivory-muted mt-1 whitespace-nowrap">
+          <span className="text-[7.5px] uppercase tracking-[0.13em] text-ivory-muted mt-1 whitespace-nowrap">
             Connecting Aviation&rsquo;s Finest
           </span>
         </span>

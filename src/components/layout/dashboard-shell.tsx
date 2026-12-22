@@ -149,7 +149,7 @@ export function DashboardShell({
   return (
     <div className="min-h-screen bg-forest-deep flex">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:block w-64 shrink-0 border-r border-border-subtle bg-forest-surface sticky top-0 h-screen">
+      <aside className="hidden lg:block w-[268px] shrink-0 border-r border-border-subtle bg-forest-surface sticky top-0 h-screen">
         {SidebarContent}
       </aside>
 
