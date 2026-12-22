@@ -13,6 +13,13 @@ export async function GET() {
     const gatewayStatus = getPaymentGatewayStatus();
 
     if (user.roles.includes("super_admin") || user.roles.includes("admin_staff")) {
+      if (
+        !user.roles.includes("super_admin") &&
+        !user.permissions.includes("finance.view") &&
+        !user.permissions.includes("finance.manage")
+      ) {
+        return NextResponse.json({ error: "Financial oversight permission required." }, { status: 403 });
+      }
       const [pRes, iRes, poRes] = await Promise.all([
         sb.from("payments").select("*, bookings(booking_reference), operator_organisations(company_name)").order("created_at", { ascending: false }),
         sb.from("invoices").select("*, bookings(booking_reference), operator_organisations(company_name)").order("created_at", { ascending: false }),

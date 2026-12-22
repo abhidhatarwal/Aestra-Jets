@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { Menu, X, User } from "lucide-react";
 import { AestraLogo } from "@/components/ui/brand-primitives";
@@ -17,9 +17,47 @@ const NAV_LINKS = [
   { href: "/contact", label: "Contact" },
 ];
 
+interface CurrentUserInfo {
+  fullName: string;
+  primaryRole: string;
+  executiveTitle?: string | null;
+}
+
+function getInitials(name: string): string {
+  const parts = (name || "").trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "AJ";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
+function dashboardFor(role: string): string {
+  if (role === "super_admin" || role === "admin_staff") return "/admin";
+  if (role === "operator") return "/operator";
+  return "/professional";
+}
+
 export function PublicHeader() {
   const [open, setOpen] = useState(false);
+  const [sessionUser, setSessionUser] = useState<CurrentUserInfo | null>(null);
   const pathname = usePathname();
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/auth/me", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d) => {
+        if (active && d?.user) setSessionUser(d.user);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [pathname]);
+
+  const targetHref = sessionUser ? dashboardFor(sessionUser.primaryRole) : "/login";
+  const targetLabel = sessionUser
+    ? `${sessionUser.executiveTitle || sessionUser.fullName} — Open Dashboard`
+    : "Sign In";
 
   return (
     <header className="sticky top-0 z-50 border-b border-border-subtle/80 bg-forest-deep/92 backdrop-blur-md">
@@ -47,12 +85,21 @@ export function PublicHeader() {
 
         <div className="flex items-center gap-2.5 shrink-0">
           <Link
-            href="/login"
-            aria-label="Sign In"
-            title="Sign In"
-            className="h-10 w-10 flex items-center justify-center rounded-full border border-gold-antique/55 bg-forest-rich/70 text-gold-champagne hover:bg-gold-antique hover:text-forest-deep hover:border-gold-champagne transition-colors"
+            href={targetHref}
+            aria-label={targetLabel}
+            title={targetLabel}
+            className={cn(
+              "h-10 w-10 flex items-center justify-center rounded-full border transition-colors",
+              sessionUser
+                ? "border-gold-antique bg-gold-antique text-forest-deep font-semibold text-xs tracking-wider hover:bg-gold-champagne"
+                : "border-gold-antique/55 bg-forest-rich/70 text-gold-champagne hover:bg-gold-antique hover:text-forest-deep hover:border-gold-champagne"
+            )}
           >
-            <User className="w-4 h-4 stroke-[1.75]" />
+            {sessionUser ? (
+              <span>{getInitials(sessionUser.fullName)}</span>
+            ) : (
+              <User className="w-4 h-4 stroke-[1.75]" />
+            )}
           </Link>
 
           <button

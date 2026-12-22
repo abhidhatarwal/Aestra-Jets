@@ -1,17 +1,8 @@
 import { redirect } from "next/navigation";
+import { headers } from "next/headers";
 import { getSessionUser } from "@/lib/auth/session";
-import { DashboardShell, type NavItem } from "@/components/layout/dashboard-shell";
-
-const NAV_ITEMS: NavItem[] = [
-  { href: "/admin", label: "Overview & Analytics", icon: "dashboard" },
-  { href: "/admin/team", label: "Org Chart & Team", icon: "org" },
-  { href: "/admin/verifications", label: "Verification Queue", icon: "verify" },
-  { href: "/admin/users", label: "User Management", icon: "users" },
-  { href: "/admin/finance", label: "Financial Oversight", icon: "payments" },
-  { href: "/admin/cms", label: "Website", icon: "cms" },
-  { href: "/admin/settings", label: "Settings & Audit Logs", icon: "settings" },
-  { href: "/admin/notifications", label: "Notifications", icon: "audit" },
-];
+import { getAllowedAdminNav, canAccessAdminPath } from "@/lib/auth/admin-access";
+import { DashboardShell } from "@/components/layout/dashboard-shell";
 
 export default async function AdminLayout({
   children,
@@ -24,16 +15,24 @@ export default async function AdminLayout({
     redirect("/");
   }
 
+  const navItems = getAllowedAdminNav(user);
   const label =
     user.executiveTitle ||
     (user.roles.includes("super_admin") ? "CEO" : "Operations Staff");
+
+  // Extra header-based route protection when available
+  const reqHeaders = await headers();
+  const currentPath = reqHeaders.get("x-invoke-path") || reqHeaders.get("next-url") || "";
+  if (currentPath.startsWith("/admin") && !canAccessAdminPath(user, currentPath)) {
+    redirect("/admin");
+  }
 
   return (
     <DashboardShell
       portalLabel={label}
       userName={user.fullName}
       userEmail={user.email}
-      navItems={NAV_ITEMS}
+      navItems={navItems}
     >
       {children}
     </DashboardShell>

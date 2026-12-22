@@ -20,13 +20,18 @@ export default function AdminTeamPage() {
   const [counts, setCounts] = useState({ professionals: 0, operators: 0 });
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     fetch("/api/admin/team")
-      .then((r) => r.json())
-      .then((d) => {
-        setMembers(d.members || []);
-        setCounts(d.level5Counts || { professionals: 0, operators: 0 });
+      .then(async (r) => {
+        const d = await r.json();
+        if (!r.ok) {
+          setError(d.error || "Access denied.");
+        } else {
+          setMembers(d.members || []);
+          setCounts(d.level5Counts || { professionals: 0, operators: 0 });
+        }
         setLoading(false);
       })
       .catch(() => setLoading(false));
@@ -133,7 +138,9 @@ export default function AdminTeamPage() {
 
       <GoldDivider />
 
-      {loading ? (
+      {error ? (
+        <div className="aestra-card p-8 text-sm text-red-200 border-red-800/50">{error}</div>
+      ) : loading ? (
         <div className="aestra-card p-10 text-sm text-ivory-muted">Loading organisation chart...</div>
       ) : (
         <div className="space-y-10">

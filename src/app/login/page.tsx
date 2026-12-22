@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AestraLogo, Eyebrow, GoldDivider } from "@/components/ui/brand-primitives";
@@ -12,6 +12,24 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  // Keep already-authenticated users logged in and send them straight to their portal
+  useEffect(() => {
+    fetch("/api/auth/me", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d) => {
+        const role = d?.user?.primaryRole;
+        if (!role) return;
+        const dest =
+          role === "super_admin" || role === "admin_staff"
+            ? "/admin"
+            : role === "operator"
+              ? "/operator"
+              : "/professional";
+        router.replace(dest);
+      })
+      .catch(() => {});
+  }, [router]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();

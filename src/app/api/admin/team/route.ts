@@ -5,7 +5,18 @@ import { handleApiError } from "@/lib/api/errors";
 
 export async function GET() {
   try {
-    await requireRoles(["super_admin", "admin_staff"]);
+    const user = await requireRoles(["super_admin", "admin_staff"]);
+    const allowed =
+      user.roles.includes("super_admin") ||
+      user.hierarchyLevel === 1 ||
+      user.hierarchyLevel === 2 ||
+      user.hierarchyLevel === 3;
+    if (!allowed) {
+      return NextResponse.json(
+        { error: "Organisation Chart access is restricted to CEO, COO, and VP Ops." },
+        { status: 403 }
+      );
+    }
     const sb = getSupabaseAdmin();
 
     const [{ data: setting }, { count: profCount }, { count: opCount }] = await Promise.all([
