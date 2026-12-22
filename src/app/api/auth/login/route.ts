@@ -82,10 +82,17 @@ export async function POST(req: Request) {
         userAgent: req.headers.get("user-agent"),
       });
 
+      const isAdminPortal =
+        session.primaryRole === "super_admin" || session.primaryRole === "admin_staff";
+      const redirectTo =
+        isAdminPortal && session.mustChangePassword
+          ? "/admin/onboarding"
+          : getDashboardPathForRole(session.primaryRole);
+
       return NextResponse.json({
         ok: true,
         user: session,
-        redirectTo: getDashboardPathForRole(session.primaryRole),
+        redirectTo,
       });
     }
 

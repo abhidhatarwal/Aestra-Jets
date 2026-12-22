@@ -132,6 +132,8 @@ export interface SessionUser {
   executiveTitle?: string | null;
   department?: string | null;
   reportsTo?: string | null;
+  mustChangePassword?: boolean;
+  onboardingCompleted?: boolean;
 }
 
 export interface OrgHierarchyMember {

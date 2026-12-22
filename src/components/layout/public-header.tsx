@@ -21,6 +21,7 @@ interface CurrentUserInfo {
   fullName: string;
   primaryRole: string;
   executiveTitle?: string | null;
+  mustChangePassword?: boolean;
 }
 
 function getInitials(name: string): string {
@@ -54,7 +55,12 @@ export function PublicHeader() {
     };
   }, [pathname]);
 
-  const targetHref = sessionUser ? dashboardFor(sessionUser.primaryRole) : "/login";
+  const targetHref = sessionUser
+    ? sessionUser.mustChangePassword &&
+      (sessionUser.primaryRole === "super_admin" || sessionUser.primaryRole === "admin_staff")
+      ? "/admin/onboarding"
+      : dashboardFor(sessionUser.primaryRole)
+    : "/login";
   const targetLabel = sessionUser
     ? `${sessionUser.executiveTitle || sessionUser.fullName} — Open Dashboard`
     : "Sign In";

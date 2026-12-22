@@ -23,6 +23,8 @@ interface AdminProfileData {
   fullName: string;
   phone: string;
   birthday: string;
+  location?: string;
+  preferredContactMethod?: string;
   status: string;
   emailVerified: boolean;
   timezone: string;
@@ -55,6 +57,8 @@ export default function AdminProfilePage() {
     fullName: "",
     phone: "",
     birthday: "",
+    location: "",
+    preferredContactMethod: "email",
     timezone: "UTC",
     preferredLanguage: "en",
     emailNotif: true,
@@ -79,6 +83,8 @@ export default function AdminProfilePage() {
       fullName: p.fullName || "",
       phone: p.phone || "",
       birthday: p.birthday || "",
+      location: p.location || "",
+      preferredContactMethod: p.preferredContactMethod || "email",
       timezone: p.timezone || "UTC",
       preferredLanguage: p.preferredLanguage || "en",
       emailNotif: p.notificationPreferences?.email !== false,
@@ -104,6 +110,8 @@ export default function AdminProfilePage() {
         fullName: form.fullName,
         phone: form.phone,
         birthday: form.birthday,
+        location: form.location,
+        preferredContactMethod: form.preferredContactMethod,
         timezone: form.timezone,
         preferredLanguage: form.preferredLanguage,
         notificationPreferences: {
@@ -208,6 +216,28 @@ export default function AdminProfilePage() {
               />
             </div>
             <div>
+              <label className="aestra-label">Location</label>
+              <input
+                type="text"
+                className="aestra-input"
+                placeholder="City, Country"
+                value={form.location}
+                onChange={(e) => setForm({ ...form, location: e.target.value })}
+              />
+            </div>
+            <div>
+              <label className="aestra-label">Preferred Contact Method</label>
+              <select
+                className="aestra-input"
+                value={form.preferredContactMethod}
+                onChange={(e) => setForm({ ...form, preferredContactMethod: e.target.value })}
+              >
+                <option value="email">Email</option>
+                <option value="phone">Phone</option>
+                <option value="both">Both Email &amp; Phone</option>
+              </select>
+            </div>
+            <div>
               <label className="aestra-label">Official Email (Locked)</label>
               <input className="aestra-input opacity-70 cursor-not-allowed" value={profile.email} readOnly />
             </div>
@@ -294,6 +324,12 @@ export default function AdminProfilePage() {
                 <Cake className="w-4 h-4 text-gold-metallic shrink-0 mt-0.5" />
                 <div><p className="text-ivory-subtle uppercase tracking-[0.12em] text-[10px]">Birthday</p><p className="text-ivory mt-0.5 tabular-nums">{profile.birthday ? formatDate(profile.birthday) : "Not added yet"}</p></div>
               </div>
+              {profile.location && (
+                <div className="flex items-start gap-3">
+                  <Globe className="w-4 h-4 text-gold-metallic shrink-0 mt-0.5" />
+                  <div><p className="text-ivory-subtle uppercase tracking-[0.12em] text-[10px]">Location</p><p className="text-ivory mt-0.5">{profile.location}</p></div>
+                </div>
+              )}
               <div className="flex items-start gap-3">
                 <ShieldCheck className="w-4 h-4 text-gold-metallic shrink-0 mt-0.5" />
                 <div>

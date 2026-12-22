@@ -85,6 +85,7 @@ export function canAccessAdminPath(user: SessionUser, pathname: string): boolean
   if (
     pathname === "/admin" ||
     pathname === "/admin/profile" ||
+    pathname === "/admin/onboarding" ||
     pathname === "/admin/notifications"
   ) {
     return true;

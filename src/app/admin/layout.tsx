@@ -20,9 +20,23 @@ export default async function AdminLayout({
     user.executiveTitle ||
     (user.roles.includes("super_admin") ? "CEO" : "Operations Staff");
 
-  // Extra header-based route protection when available
   const reqHeaders = await headers();
   const currentPath = reqHeaders.get("x-invoke-path") || reqHeaders.get("next-url") || "";
+  const isOnboardingPage = currentPath === "/admin/onboarding" || currentPath.startsWith("/admin/onboarding/");
+
+  // Enforce mandatory first-login password change & profile setup before accessing any admin module
+  if (user.mustChangePassword) {
+    if (!isOnboardingPage) {
+      redirect("/admin/onboarding");
+    }
+    return <>{children}</>;
+  }
+
+  // Already onboarded admins don't need to revisit onboarding
+  if (isOnboardingPage) {
+    redirect("/admin");
+  }
+
   if (currentPath.startsWith("/admin") && !canAccessAdminPath(user, currentPath)) {
     redirect("/admin");
   }

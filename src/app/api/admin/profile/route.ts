@@ -9,6 +9,8 @@ const updateProfileSchema = z.object({
   fullName: z.string().trim().min(2, "Full name is required.").max(120),
   phone: z.string().trim().max(40).optional().nullable(),
   birthday: z.string().trim().max(20).optional().nullable(),
+  location: z.string().trim().max(120).optional().nullable(),
+  preferredContactMethod: z.enum(["email", "phone", "both"]).optional(),
   timezone: z.string().trim().max(80).optional().default("UTC"),
   preferredLanguage: z.string().trim().max(16).optional().default("en"),
   notificationPreferences: z
@@ -91,6 +93,11 @@ export async function GET() {
         phone: dbUser.phone || "",
         birthday:
           (dbUser.notification_preferences as { date_of_birth?: string } | null)?.date_of_birth || "",
+        location:
+          (dbUser.notification_preferences as { location?: string } | null)?.location || "",
+        preferredContactMethod:
+          (dbUser.notification_preferences as { preferred_contact_method?: string } | null)
+            ?.preferred_contact_method || "email",
         avatarUrl: dbUser.avatar_url || null,
         status: dbUser.status,
         emailVerified: Boolean(dbUser.email_verified),
@@ -140,6 +147,10 @@ export async function PATCH(req: Request) {
       }),
       ...(parsed.notificationPreferences || {}),
       date_of_birth: parsed.birthday || null,
+      ...(parsed.location !== undefined ? { location: parsed.location || null } : {}),
+      ...(parsed.preferredContactMethod
+        ? { preferred_contact_method: parsed.preferredContactMethod }
+        : {}),
     };
 
     const { error } = await sb

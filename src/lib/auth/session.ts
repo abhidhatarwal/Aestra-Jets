@@ -83,7 +83,7 @@ async function hydrateFromSupabase(userId: string): Promise<SessionUser | null> 
   const sb = getSupabaseAdmin();
   const { data: user, error } = await sb
     .from("users")
-    .select("id, email, full_name, status, email_verified, deleted_at")
+    .select("id, email, full_name, status, email_verified, notification_preferences, deleted_at")
     .eq("id", userId)
     .maybeSingle();
 
@@ -170,6 +170,13 @@ async function hydrateFromSupabase(userId: string): Promise<SessionUser | null> 
     }
   }
 
+  const prefs = (user.notification_preferences || {}) as Record<string, unknown>;
+  const mustChangePassword = Boolean(prefs.must_change_password);
+  const onboardingCompleted =
+    prefs.onboarding_completed === undefined
+      ? !mustChangePassword
+      : Boolean(prefs.onboarding_completed);
+
   return {
     id: user.id,
     email: user.email,
@@ -185,6 +192,8 @@ async function hydrateFromSupabase(userId: string): Promise<SessionUser | null> 
     executiveTitle,
     department,
     reportsTo,
+    mustChangePassword,
+    onboardingCompleted,
   };
 }
 

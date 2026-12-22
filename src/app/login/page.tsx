@@ -18,11 +18,14 @@ export default function LoginPage() {
     fetch("/api/auth/me", { cache: "no-store" })
       .then((r) => r.json())
       .then((d) => {
-        const role = d?.user?.primaryRole;
+        const user = d?.user;
+        const role = user?.primaryRole;
         if (!role) return;
         const dest =
           role === "super_admin" || role === "admin_staff"
-            ? "/admin"
+            ? user.mustChangePassword
+              ? "/admin/onboarding"
+              : "/admin"
             : role === "operator"
               ? "/operator"
               : "/professional";

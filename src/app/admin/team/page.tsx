@@ -1,9 +1,19 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Eyebrow, GoldDivider } from "@/components/ui/brand-primitives";
 import { formatPermissionLabel } from "@/lib/utils";
-import { ShieldCheck, Users, Building2, User, ChevronDown } from "lucide-react";
+import {
+  ShieldCheck,
+  Users,
+  Building2,
+  User,
+  ChevronDown,
+  KeyRound,
+  Copy,
+  Check,
+  X,
+} from "lucide-react";
 
 interface Member {
   email: string | null;
@@ -14,33 +24,103 @@ interface Member {
   department: string;
   reportsTo: string | null;
   permissions: string[];
+  hasAccount?: boolean;
+  mustChangePassword?: boolean;
+  onboardingCompleted?: boolean;
+}
+
+interface IssuedCredentials {
+  title: string;
+  email: string;
+  tempPassword: string;
 }
 
 export default function AdminTeamPage() {
   const [members, setMembers] = useState<Member[]>([]);
   const [counts, setCounts] = useState({ professionals: 0, operators: 0 });
+  const [canManageTeam, setCanManageTeam] = useState(false);
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  useEffect(() => {
-    fetch("/api/admin/team")
-      .then(async (r) => {
-        const d = await r.json();
-        if (!r.ok) {
-          setError(d.error || "Access denied.");
-        } else {
-          setMembers(d.members || []);
-          setCounts(d.level5Counts || { professionals: 0, operators: 0 });
-        }
-        setLoading(false);
-      })
-      .catch(() => setLoading(false));
+  // Provision / reset onboarding modal state
+  const [activeSeat, setActiveSeat] = useState<Member | null>(null);
+  const [formEmail, setFormEmail] = useState("");
+  const [formName, setFormName] = useState("");
+  const [formTempPwd, setFormTempPwd] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [modalErr, setModalErr] = useState("");
+  const [issued, setIssued] = useState<IssuedCredentials | null>(null);
+  const [copied, setCopied] = useState(false);
+
+  const load = useCallback(async () => {
+    try {
+      const r = await fetch("/api/admin/team", { cache: "no-store" });
+      const d = await r.json();
+      if (!r.ok) {
+        setError(d.error || "Access denied.");
+      } else {
+        setMembers(d.members || []);
+        setCounts(d.level5Counts || { professionals: 0, operators: 0 });
+        setCanManageTeam(Boolean(d.canManageTeam));
+      }
+    } finally {
+      setLoading(false);
+    }
   }, []);
+
+  useEffect(() => {
+    load();
+  }, [load]);
 
   const toggleExpand = (roleKey: string) => {
     setExpanded((prev) => ({ ...prev, [roleKey]: !prev[roleKey] }));
   };
+
+  function openProvisionModal(m: Member) {
+    setActiveSeat(m);
+    setFormEmail(m.email || "");
+    setFormName(m.fullName && m.fullName !== m.title ? m.fullName : "");
+    setFormTempPwd("");
+    setModalErr("");
+    setIssued(null);
+    setCopied(false);
+  }
+
+  async function handleProvision(e: React.FormEvent) {
+    e.preventDefault();
+    if (!activeSeat) return;
+    setSubmitting(true);
+    setModalErr("");
+    try {
+      const res = await fetch("/api/admin/team", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          roleKey: activeSeat.roleKey,
+          email: formEmail,
+          fullName: formName || undefined,
+          tempPassword: formTempPwd.trim() || undefined,
+        }),
+      });
+      const out = await res.json();
+      if (!res.ok) throw new Error(out.error || "Unable to issue temporary credentials.");
+      setIssued(out.credentials);
+      await load();
+    } catch (err) {
+      setModalErr(err instanceof Error ? err.message : "Operation failed.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  async function copyCredentials() {
+    if (!issued) return;
+    const text = `Aestra Jets (${issued.title})\nEmail: ${issued.email}\nTemporary Password: ${issued.tempPassword}\nLogin: https://www.aestrajets.com/login\n(You will be asked to create your own password and complete your profile on first login.)`;
+    await navigator.clipboard.writeText(text);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
+  }
 
   const ceo = members.find((m) => m.level === 1);
   const coo = members.find((m) => m.level === 2);
@@ -71,10 +151,14 @@ export default function AdminTeamPage() {
             </span>
             <span
               className={`text-[10px] uppercase tracking-[0.14em] whitespace-nowrap ${
-                vacant ? "text-ivory-subtle" : "text-gold-champagne/90"
+                vacant
+                  ? "text-ivory-subtle"
+                  : m.mustChangePassword
+                    ? "text-amber-300"
+                    : "text-gold-champagne/90"
               }`}
             >
-              {vacant ? "Vacant" : "Active"}
+              {vacant ? "Vacant" : m.mustChangePassword ? "Setup Pending" : "Active"}
             </span>
           </div>
           <h3 className="font-serif text-2xl text-ivory leading-snug">{m.title}</h3>
@@ -92,6 +176,16 @@ export default function AdminTeamPage() {
               <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
               {badge}
             </p>
+          )}
+          {canManageTeam && (
+            <button
+              type="button"
+              onClick={() => openProvisionModal(m)}
+              className="mt-3 inline-flex items-center gap-1.5 px-2.5 py-1 text-[10px] uppercase tracking-[0.12em] border border-gold-antique/40 text-gold-champagne hover:bg-gold-antique/15 rounded-[2px] transition-colors"
+            >
+              <KeyRound className="w-3 h-3 shrink-0" />
+              {vacant ? "Assign & Set Temp Password" : "Reset Onboarding"}
+            </button>
           )}
         </div>
 
@@ -240,6 +334,7 @@ export default function AdminTeamPage() {
                   <th className="p-4">Title</th>
                   <th className="p-4">Department</th>
                   <th className="p-4">Email</th>
+                  <th className="p-4">Status</th>
                   <th className="p-4">Reports To</th>
                 </tr>
               </thead>
@@ -250,11 +345,127 @@ export default function AdminTeamPage() {
                     <td className="p-4 text-ivory font-medium">{m.title}</td>
                     <td className="p-4 text-ivory-muted">{m.department}</td>
                     <td className="p-4 text-ivory">{m.email || "— Vacant —"}</td>
+                    <td className="p-4">
+                      {!m.email ? (
+                        <span className="text-ivory-subtle">Vacant</span>
+                      ) : m.mustChangePassword ? (
+                        <span className="text-amber-300">Setup Pending</span>
+                      ) : (
+                        <span className="text-gold-champagne">Onboarded</span>
+                      )}
+                    </td>
                     <td className="p-4 text-ivory-subtle">{m.reportsTo || "Executive Owner"}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
+          </div>
+        </div>
+      )}
+
+      {activeSeat && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75">
+          <div className="w-full max-w-md luxury-frame bg-emerald-dark p-6 sm:p-8 relative space-y-5">
+            <button
+              type="button"
+              onClick={() => setActiveSeat(null)}
+              aria-label="Close"
+              className="absolute top-4 right-4 h-8 w-8 flex items-center justify-center rounded-full border border-border-subtle text-ivory-muted hover:text-gold-champagne"
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.2em] text-gold-metallic">
+                Level {activeSeat.level} · {activeSeat.department}
+              </p>
+              <h2 className="font-serif text-2xl text-ivory mt-1">{activeSeat.title}</h2>
+            </div>
+
+            {issued ? (
+              <div className="space-y-4">
+                <div className="border border-gold-antique/50 bg-forest-deep p-4 rounded-[2px] space-y-2 text-xs">
+                  <p className="text-[10px] uppercase tracking-[0.16em] text-gold-metallic">
+                    One-Time Onboarding Credentials
+                  </p>
+                  <p className="text-ivory">
+                    <span className="text-ivory-subtle">Email:</span>{" "}
+                    <span className="text-gold-champagne">{issued.email}</span>
+                  </p>
+                  <p className="text-ivory">
+                    <span className="text-ivory-subtle">Temporary Password:</span>{" "}
+                    <code className="text-gold-champagne font-mono bg-forest-rich px-1.5 py-0.5 rounded-[2px]">
+                      {issued.tempPassword}
+                    </code>
+                  </p>
+                  <p className="text-[11px] text-ivory-muted pt-1 leading-relaxed">
+                    Share these securely. On first login, they will be forced to create their own password and complete their profile.
+                  </p>
+                </div>
+                <div className="flex gap-3">
+                  <button
+                    type="button"
+                    onClick={copyCredentials}
+                    className="aestra-btn-primary flex-1 inline-flex items-center justify-center gap-2"
+                  >
+                    {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                    {copied ? "Copied" : "Copy Credentials"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveSeat(null)}
+                    className="aestra-btn-secondary"
+                  >
+                    Done
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleProvision} className="space-y-4">
+                <div>
+                  <label className="aestra-label">Executive Email *</label>
+                  <input
+                    type="email"
+                    required
+                    className="aestra-input"
+                    value={formEmail}
+                    onChange={(e) => setFormEmail(e.target.value)}
+                    placeholder="name@aestrajets.com"
+                  />
+                </div>
+                <div>
+                  <label className="aestra-label">Display Name (optional)</label>
+                  <input
+                    type="text"
+                    className="aestra-input"
+                    value={formName}
+                    onChange={(e) => setFormName(e.target.value)}
+                    placeholder="Updated by member on first login"
+                  />
+                </div>
+                <div>
+                  <label className="aestra-label">Preset Temporary Password (optional)</label>
+                  <input
+                    type="text"
+                    minLength={10}
+                    className="aestra-input font-mono text-xs"
+                    value={formTempPwd}
+                    onChange={(e) => setFormTempPwd(e.target.value)}
+                    placeholder="Leave blank to auto-generate securely"
+                  />
+                </div>
+
+                {modalErr && (
+                  <p className="text-xs text-red-200 border border-red-800/60 bg-red-950/50 px-3 py-2 rounded-[2px]">
+                    {modalErr}
+                  </p>
+                )}
+
+                <button type="submit" disabled={submitting} className="aestra-btn-primary w-full">
+                  {submitting ? "Issuing Credentials..." : "Issue Temporary Password"}
+                </button>
+              </form>
+            )}
           </div>
         </div>
       )}

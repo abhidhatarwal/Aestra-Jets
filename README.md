@@ -17,7 +17,7 @@ Aestra Jets is a full-stack private aviation workforce marketplace, verification
 
 ```mermaid
 flowchart TD
-  L1["Level 1 — CEO (abhi@aestrajets.com)\nFull ownership & unrestricted control"]
+  L1["Level 1 — CEO (ceo@aestrajets.com)\nFull ownership & unrestricted control"]
   L2["Level 2 — COO (coo@aestrajets.com)\nStrictly 1 active account · All ops, people, CMS & audit"]
   L3["Level 3 — VP Ops (vpops@aestrajets.com)\nDaily marketplace & department operations"]
   L4C["Level 4 — AVP Compliance (avpcomplaince@aestrajets.com)\nIndependent safety, licence & AOC verification → COO"]
@@ -41,15 +41,15 @@ flowchart TD
 
 | Level | Title | Department | Reports To | Email |
 |---|---|---|---|---|
-| **L1** | **CEO** | Executive Board | Executive Owner | `abhi@aestrajets.com` |
-| **L2** | **COO** *(max 1 active)* | Executive Operations | `abhi@aestrajets.com` | `coo@aestrajets.com` |
+| **L1** | **CEO** | Executive Board | Executive Owner | `ceo@aestrajets.com` |
+| **L2** | **COO** *(max 1 active)* | Executive Operations | `ceo@aestrajets.com` | `coo@aestrajets.com` |
 | **L3** | **VP Ops** | Operations | `coo@aestrajets.com` | `vpops@aestrajets.com` |
 | **L4** | **AVP Compliance** | Compliance & Safety | `coo@aestrajets.com` | `avpcomplaince@aestrajets.com` |
 | **L4** | **AVP Aviation** | Aviation Talent & Crew | `vpops@aestrajets.com` | `avpaviation@aestrajets.com` |
 | **L4** | **AVP Ops** | General Operations | `vpops@aestrajets.com` | `avpops@aestrajets.com` |
 | **L4** | **AVP Finance** | Finance & Billing | `vpops@aestrajets.com` | `avpfinance@aestrajets.com` |
 
-> **Security:** Passwords are never stored in source control. Executives can reset their password anytime at **https://www.aestrajets.com/forgot-password**. Zero demo public signup accounts exist in production.
+> **First-Time Executive Onboarding:** Executive accounts are provisioned with a preset email and one-time temporary password (never stored in source control). On first login at **https://www.aestrajets.com/login**, admins are automatically routed to `/admin/onboarding`, where they must create their own permanent password and complete their profile before accessing the portal. The CEO can assign new seats or issue a fresh temporary password anytime from `/admin/team`. Zero demo public signup accounts exist in production.
 
 ---
 
