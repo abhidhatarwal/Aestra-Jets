@@ -15,7 +15,12 @@ import {
   X,
   Award,
   ShieldCheck,
+  Mail,
 } from "lucide-react";
+import {
+  EmailComposerModal,
+  type EmailComposerTarget,
+} from "@/components/admin/email-composer-modal";
 
 interface AdvisorRow {
   userId: string;
@@ -81,6 +86,8 @@ export default function AdvisoryBoardPage() {
   // One-time credentials popup
   const [issued, setIssued] = useState<IssuedCredentials | null>(null);
   const [copied, setCopied] = useState(false);
+  const [emailOpen, setEmailOpen] = useState(false);
+  const [emailTarget, setEmailTarget] = useState<EmailComposerTarget | null>(null);
 
   const [submitting, setSubmitting] = useState(false);
   const [modalErr, setModalErr] = useState("");
@@ -346,6 +353,21 @@ export default function AdvisoryBoardPage() {
                   </td>
                   <td className="p-4">
                     <div className="flex items-center justify-end gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEmailTarget({
+                            to: a.email,
+                            recipientLabel: a.fullName,
+                            defaultFrom: "ceo@aestrajets.com",
+                          });
+                          setEmailOpen(true);
+                        }}
+                        title="Email Advisor"
+                        className="p-2 border border-border-subtle rounded-[2px] text-ivory-muted hover:text-gold-champagne hover:border-gold-antique/50 transition-colors"
+                      >
+                        <Mail className="w-3.5 h-3.5" />
+                      </button>
                       <button
                         type="button"
                         onClick={() => openEdit(a)}
@@ -747,6 +769,12 @@ export default function AdvisoryBoardPage() {
           </div>
         </div>
       )}
+      <EmailComposerModal
+        open={emailOpen}
+        target={emailTarget}
+        onClose={() => setEmailOpen(false)}
+        onSent={(summary) => setMsg(summary)}
+      />
     </div>
   );
 }

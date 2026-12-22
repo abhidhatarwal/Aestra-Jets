@@ -4,14 +4,23 @@ import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { StatusBadge } from "@/components/ui/brand-primitives";
 import { formatDate } from "@/lib/utils";
-import { Award } from "lucide-react";
+import { Award, Mail } from "lucide-react";
+import {
+  EmailComposerModal,
+  type EmailComposerTarget,
+} from "@/components/admin/email-composer-modal";
 
 export default function AdminUsersPage() {
   const [users, setUsers] = useState<Array<Record<string, unknown>>>([]);
   const [isCeo, setIsCeo] = useState(false);
+  const [canManageUsers, setCanManageUsers] = useState(false);
+  const [canSendEmail, setCanSendEmail] = useState(false);
+  const [myEmail, setMyEmail] = useState("fly@aestrajets.com");
   const [query, setQuery] = useState("");
   const [msg, setMsg] = useState("");
   const [err, setErr] = useState("");
+  const [emailTarget, setEmailTarget] = useState<EmailComposerTarget | null>(null);
+  const [emailOpen, setEmailOpen] = useState(false);
 
   const load = useCallback(async () => {
     const [res, meRes] = await Promise.all([
@@ -19,11 +28,21 @@ export default function AdminUsersPage() {
       fetch("/api/auth/me", { cache: "no-store" }),
     ]);
     const d = await res.json();
-    const me = await meRes.json();
+    const meData = await meRes.json();
+    const u = meData?.user;
     setUsers(d.users || []);
-    setIsCeo(
-      Boolean(me?.user?.roles?.includes("super_admin") || me?.user?.hierarchyLevel === 1)
-    );
+    const ceo = Boolean(u?.roles?.includes("super_admin") || u?.hierarchyLevel === 1);
+    const manage = ceo || Boolean(u?.permissions?.includes("users.manage"));
+    const sendMail =
+      Boolean(u) &&
+      !u.isAdvisor &&
+      (ceo || u.hierarchyLevel === 2 || u.hierarchyLevel === 3);
+    setIsCeo(ceo);
+    setCanManageUsers(manage);
+    setCanSendEmail(sendMail);
+    if (u?.email && String(u.email).endsWith("@aestrajets.com")) {
+      setMyEmail(String(u.email));
+    }
   }, []);
 
   useEffect(() => {
@@ -46,21 +65,36 @@ export default function AdminUsersPage() {
     }
   }
 
+  function openEmail(target?: EmailComposerTarget) {
+    setEmailTarget({ defaultFrom: myEmail, ...(target || {}) });
+    setEmailOpen(true);
+  }
+
   const filtered = users.filter((u) =>
     `${u.full_name} ${u.email} ${u.role_slugs}`.toLowerCase().includes(query.toLowerCase())
   );
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <h1 className="font-serif text-3xl text-ivory whitespace-nowrap">User Management</h1>
-        <div className="flex items-center gap-3 w-full sm:w-auto shrink-0">
+        <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 w-full lg:w-auto">
           <input
-            className="aestra-input !w-full sm:!w-64 h-10 !py-0 text-sm"
+            className="aestra-input !w-full sm:!w-60 h-10 !py-0 text-sm"
             placeholder="Search users or roles..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
+          {canSendEmail && (
+            <button
+              type="button"
+              onClick={() => openEmail()}
+              className="aestra-btn-secondary h-10 !py-0 !px-4 shrink-0 whitespace-nowrap"
+            >
+              <Mail className="w-4 h-4 shrink-0" />
+              Send Email
+            </button>
+          )}
           {isCeo && (
             <Link
               href="/admin/users/advisors"
@@ -73,8 +107,16 @@ export default function AdminUsersPage() {
         </div>
       </div>
 
-      {msg && <p className="text-xs text-gold-champagne border border-gold-antique/40 bg-gold-antique/10 px-4 py-2 rounded-[2px]">{msg}</p>}
-      {err && <p className="text-xs text-red-200 border border-red-800/60 bg-red-950/50 px-4 py-2 rounded-[2px]">{err}</p>}
+      {msg && (
+        <p className="text-xs text-gold-champagne border border-gold-antique/40 bg-gold-antique/10 px-4 py-2 rounded-[2px]">
+          {msg}
+        </p>
+      )}
+      {err && (
+        <p className="text-xs text-red-200 border border-red-800/60 bg-red-950/50 px-4 py-2 rounded-[2px]">
+          {err}
+        </p>
+      )}
 
       <div className="aestra-card overflow-x-auto">
         <table className="w-full text-left text-sm min-w-[720px]">
@@ -99,24 +141,64 @@ export default function AdminUsersPage() {
                     .replace(/super_admin/g, "CEO")
                     .replace(/admin_staff/g, "Executive Staff")}
                 </td>
-                <td className="p-4 text-xs text-ivory-muted tabular-nums">{formatDate(String(u.created_at))}</td>
-                <td className="p-4"><StatusBadge status={String(u.status)} /></td>
-                <td className="p-4 text-right space-x-2">
-                  {u.status === "active" ? (
-                    <button type="button" onClick={() => setStatus(String(u.id), "suspended")} className="aestra-btn-secondary !py-1 !px-3 !text-[10px]">
-                      Suspend
-                    </button>
-                  ) : (
-                    <button type="button" onClick={() => setStatus(String(u.id), "active")} className="aestra-btn-primary !py-1 !px-3 !text-[10px]">
-                      Reactivate
-                    </button>
-                  )}
+                <td className="p-4 text-xs text-ivory-muted tabular-nums">
+                  {formatDate(String(u.created_at))}
+                </td>
+                <td className="p-4">
+                  <StatusBadge status={String(u.status)} />
+                </td>
+                <td className="p-4">
+                  <div className="flex items-center justify-end gap-2">
+                    {canSendEmail && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openEmail({
+                            to: String(u.email),
+                            recipientLabel: String(u.full_name),
+                          })
+                        }
+                        title={`Email ${String(u.full_name)}`}
+                        className="p-2 border border-border-subtle rounded-[2px] text-ivory-muted hover:text-gold-champagne hover:border-gold-antique/50 transition-colors"
+                      >
+                        <Mail className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                    {canManageUsers &&
+                      (u.status === "active" ? (
+                        <button
+                          type="button"
+                          onClick={() => setStatus(String(u.id), "suspended")}
+                          className="aestra-btn-secondary !py-1 !px-3 !text-[10px]"
+                        >
+                          Suspend
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setStatus(String(u.id), "active")}
+                          className="aestra-btn-primary !py-1 !px-3 !text-[10px]"
+                        >
+                          Reactivate
+                        </button>
+                      ))}
+                  </div>
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
+
+      <EmailComposerModal
+        open={emailOpen}
+        target={emailTarget}
+        onClose={() => setEmailOpen(false)}
+        onSent={(summary) => {
+          setErr("");
+          setMsg(summary);
+        }}
+      />
     </div>
   );
 }

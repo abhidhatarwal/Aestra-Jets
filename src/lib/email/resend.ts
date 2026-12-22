@@ -108,6 +108,7 @@ export async function sendEmail(params: {
   html: string;
   text?: string;
   replyTo?: string;
+  from?: string;
 }): Promise<SendEmailResult> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
   if (!apiKey) {
@@ -122,7 +123,7 @@ export async function sendEmail(params: {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: getFromAddress(),
+        from: params.from?.trim() || getFromAddress(),
         to: Array.isArray(params.to) ? params.to : [params.to],
         subject: params.subject,
         html: params.html,

@@ -40,7 +40,8 @@ export const ADMIN_NAV_RULES: AdminRouteRule[] = [
     href: "/admin/users",
     label: "User Management",
     icon: "users",
-    allowed: (u) => has(u, "users.manage"),
+    // Level 1 (CEO) & Level 2 (COO) manage users + email; Level 3 (VP Ops) views & sends manual emails
+    allowed: (u) => !u.isAdvisor && (has(u, "users.manage") || u.hierarchyLevel === 3),
   },
   {
     href: "/admin/finance",

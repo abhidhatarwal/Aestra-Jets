@@ -13,7 +13,12 @@ import {
   Copy,
   Check,
   X,
+  Mail,
 } from "lucide-react";
+import {
+  EmailComposerModal,
+  type EmailComposerTarget,
+} from "@/components/admin/email-composer-modal";
 
 interface Member {
   email: string | null;
@@ -52,6 +57,9 @@ export default function AdminTeamPage() {
   const [modalErr, setModalErr] = useState("");
   const [issued, setIssued] = useState<IssuedCredentials | null>(null);
   const [copied, setCopied] = useState(false);
+  const [emailOpen, setEmailOpen] = useState(false);
+  const [emailTarget, setEmailTarget] = useState<EmailComposerTarget | null>(null);
+  const [mailMsg, setMailMsg] = useState("");
 
   const load = useCallback(async () => {
     try {
@@ -177,16 +185,34 @@ export default function AdminTeamPage() {
               {badge}
             </p>
           )}
-          {canManageTeam && (
-            <button
-              type="button"
-              onClick={() => openProvisionModal(m)}
-              className="mt-3 inline-flex items-center gap-1.5 px-2.5 py-1 text-[10px] uppercase tracking-[0.12em] border border-gold-antique/40 text-gold-champagne hover:bg-gold-antique/15 rounded-[2px] transition-colors"
-            >
-              <KeyRound className="w-3 h-3 shrink-0" />
-              {vacant ? "Assign & Set Temp Password" : "Reset Onboarding"}
-            </button>
-          )}
+          <div className="flex flex-wrap gap-2 mt-3">
+            {canManageTeam && (
+              <button
+                type="button"
+                onClick={() => openProvisionModal(m)}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[10px] uppercase tracking-[0.12em] border border-gold-antique/40 text-gold-champagne hover:bg-gold-antique/15 rounded-[2px] transition-colors"
+              >
+                <KeyRound className="w-3 h-3 shrink-0" />
+                {vacant ? "Assign & Set Temp Password" : "Reset Onboarding"}
+              </button>
+            )}
+            {m.email && (
+              <button
+                type="button"
+                onClick={() => {
+                  setEmailTarget({
+                    to: m.email || "",
+                    recipientLabel: m.title,
+                  });
+                  setEmailOpen(true);
+                }}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[10px] uppercase tracking-[0.12em] border border-border-subtle text-ivory-muted hover:text-gold-champagne hover:border-gold-antique/45 rounded-[2px] transition-colors"
+              >
+                <Mail className="w-3 h-3 shrink-0" />
+                Email
+              </button>
+            )}
+          </div>
         </div>
 
         {/* Interactive Dropdown revealing ALL roles/permissions */}
@@ -232,6 +258,12 @@ export default function AdminTeamPage() {
       </div>
 
       <GoldDivider />
+
+      {mailMsg && (
+        <p className="text-xs text-gold-champagne border border-gold-antique/40 bg-gold-antique/10 px-4 py-2 rounded-[2px]">
+          {mailMsg}
+        </p>
+      )}
 
       {error ? (
         <div className="aestra-card p-8 text-sm text-red-200 border-red-800/50">{error}</div>
@@ -336,6 +368,7 @@ export default function AdminTeamPage() {
                   <th className="p-4">Email</th>
                   <th className="p-4">Status</th>
                   <th className="p-4">Reports To</th>
+                  <th className="p-4 text-right">Mail</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border-subtle">
@@ -355,6 +388,23 @@ export default function AdminTeamPage() {
                       )}
                     </td>
                     <td className="p-4 text-ivory-subtle">{m.reportsTo || "Executive Owner"}</td>
+                    <td className="p-4 text-right">
+                      {m.email ? (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEmailTarget({ to: m.email || "", recipientLabel: m.title });
+                            setEmailOpen(true);
+                          }}
+                          title={`Email ${m.title}`}
+                          className="p-1.5 border border-border-subtle rounded-[2px] text-ivory-muted hover:text-gold-champagne hover:border-gold-antique/50 transition-colors"
+                        >
+                          <Mail className="w-3.5 h-3.5" />
+                        </button>
+                      ) : (
+                        <span className="text-ivory-subtle">—</span>
+                      )}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -469,6 +519,12 @@ export default function AdminTeamPage() {
           </div>
         </div>
       )}
+      <EmailComposerModal
+        open={emailOpen}
+        target={emailTarget}
+        onClose={() => setEmailOpen(false)}
+        onSent={(summary) => setMailMsg(summary)}
+      />
     </div>
   );
 }

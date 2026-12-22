@@ -1,12 +1,22 @@
 import { NextResponse } from "next/server";
-import { requirePermission, invalidateSessionCache } from "@/lib/auth/session";
+import { requireRoles, requirePermission, invalidateSessionCache } from "@/lib/auth/session";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import { logAudit } from "@/lib/audit";
 import { handleApiError } from "@/lib/api/errors";
 
 export async function GET() {
   try {
-    await requirePermission("users.manage");
+    const user = await requireRoles(["super_admin", "admin_staff"]);
+    const allowed =
+      !user.isAdvisor &&
+      (user.roles.includes("super_admin") ||
+        user.permissions.includes("users.manage") ||
+        user.hierarchyLevel === 1 ||
+        user.hierarchyLevel === 2 ||
+        user.hierarchyLevel === 3);
+    if (!allowed) {
+      return NextResponse.json({ error: "Access denied." }, { status: 403 });
+    }
     const { data, error } = await getSupabaseAdmin()
       .from("users")
       .select("id, email, full_name, status, email_verified, last_login_at, created_at, user_roles!user_roles_user_id_fkey(roles(slug))")
