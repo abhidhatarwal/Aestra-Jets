@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { Menu, X, User } from "lucide-react";
 import { AestraLogo } from "@/components/ui/brand-primitives";
 import { cn } from "@/lib/utils";
 
@@ -45,30 +45,29 @@ export function PublicHeader() {
           ))}
         </nav>
 
-        <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+        <div className="flex items-center gap-2.5 shrink-0">
           <Link
             href="/login"
-            className="px-3 py-2 text-[11px] uppercase tracking-[0.14em] text-ivory hover:text-gold-champagne whitespace-nowrap transition-colors"
+            aria-label="Sign In"
+            title="Sign In"
+            className="h-10 w-10 flex items-center justify-center rounded-full border border-gold-antique/55 bg-forest-rich/70 text-gold-champagne hover:bg-gold-antique hover:text-forest-deep hover:border-gold-champagne transition-colors"
           >
-            Sign In
+            <User className="w-4 h-4 stroke-[1.75]" />
           </Link>
-          <Link href="/register" className="aestra-btn-primary !py-2.5 !px-4 whitespace-nowrap">
-            Join Network
-          </Link>
-        </div>
 
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          className="lg:hidden p-2 text-ivory-muted hover:text-gold-champagne border border-border-subtle rounded-[2px]"
-          aria-label="Toggle navigation"
-        >
-          {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            className="lg:hidden h-10 w-10 flex items-center justify-center text-ivory-muted hover:text-gold-champagne border border-border-subtle rounded-[2px]"
+            aria-label="Toggle navigation"
+          >
+            {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
       </div>
 
       {open && (
-        <div className="lg:hidden border-t border-border-subtle bg-forest-rich px-5 py-6 space-y-4">
+        <div className="lg:hidden border-t border-border-subtle bg-forest-rich px-5 py-6">
           <nav className="flex flex-col space-y-3">
             {NAV_LINKS.map((item) => (
               <Link
@@ -81,14 +80,6 @@ export function PublicHeader() {
               </Link>
             ))}
           </nav>
-          <div className="pt-4 border-t border-border-subtle flex flex-col gap-3">
-            <Link href="/login" onClick={() => setOpen(false)} className="aestra-btn-secondary w-full">
-              Sign In
-            </Link>
-            <Link href="/register" onClick={() => setOpen(false)} className="aestra-btn-primary w-full">
-              Join Network
-            </Link>
-          </div>
         </div>
       )}
     </header>
