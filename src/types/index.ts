@@ -134,8 +134,23 @@ export interface SessionUser {
   reportsTo?: string | null;
   mustChangePassword?: boolean;
   onboardingCompleted?: boolean;
+  isAdvisor?: boolean;
   isEphemeral?: boolean;
   ephemeralExpiresAt?: string | null;
+}
+
+export interface AdvisorMember {
+  userId: string;
+  email: string;
+  fullName: string;
+  title: string;
+  specialty: string;
+  termEndDate: string | null;
+  notes: string | null;
+  status: "active" | "suspended";
+  permissions: string[];
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface OrgHierarchyMember {

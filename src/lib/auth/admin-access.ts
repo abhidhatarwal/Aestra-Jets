@@ -8,7 +8,7 @@ export interface AdminRouteRule {
 }
 
 const isCeo = (u: SessionUser) => u.roles.includes("super_admin") || u.hierarchyLevel === 1;
-const isLevel1Or2 = (u: SessionUser) => isCeo(u) || u.hierarchyLevel === 2;
+const isLevel1Or2 = (u: SessionUser) => !u.isAdvisor && (isCeo(u) || u.hierarchyLevel === 2);
 const has = (u: SessionUser, perm: string) => isCeo(u) || u.permissions.includes(perm);
 
 export const ADMIN_NAV_RULES: AdminRouteRule[] = [
@@ -28,7 +28,7 @@ export const ADMIN_NAV_RULES: AdminRouteRule[] = [
     href: "/admin/team",
     label: "Org Chart & Team",
     icon: "org",
-    allowed: (u) => isLevel1Or2(u) || u.hierarchyLevel === 3,
+    allowed: (u) => !u.isAdvisor && (isLevel1Or2(u) || u.hierarchyLevel === 3),
   },
   {
     href: "/admin/verifications",
@@ -89,6 +89,10 @@ export function canAccessAdminPath(user: SessionUser, pathname: string): boolean
     pathname === "/admin/notifications"
   ) {
     return true;
+  }
+  // Advisory Board management page is strictly CEO-only
+  if (pathname.startsWith("/admin/users/advisors")) {
+    return isCeo(user);
   }
   const matched = ADMIN_NAV_RULES.find(
     (r) => r.href !== "/admin" && pathname.startsWith(r.href)

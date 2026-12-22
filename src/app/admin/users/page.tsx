@@ -1,19 +1,29 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import Link from "next/link";
 import { StatusBadge } from "@/components/ui/brand-primitives";
 import { formatDate } from "@/lib/utils";
+import { Award } from "lucide-react";
 
 export default function AdminUsersPage() {
   const [users, setUsers] = useState<Array<Record<string, unknown>>>([]);
+  const [isCeo, setIsCeo] = useState(false);
   const [query, setQuery] = useState("");
   const [msg, setMsg] = useState("");
   const [err, setErr] = useState("");
 
   const load = useCallback(async () => {
-    const res = await fetch("/api/admin/users");
+    const [res, meRes] = await Promise.all([
+      fetch("/api/admin/users"),
+      fetch("/api/auth/me", { cache: "no-store" }),
+    ]);
     const d = await res.json();
+    const me = await meRes.json();
     setUsers(d.users || []);
+    setIsCeo(
+      Boolean(me?.user?.roles?.includes("super_admin") || me?.user?.hierarchyLevel === 1)
+    );
   }, []);
 
   useEffect(() => {
@@ -46,7 +56,23 @@ export default function AdminUsersPage() {
         <div>
           <h1 className="font-serif text-3xl text-ivory">User Management</h1>
         </div>
-        <input className="aestra-input max-w-xs" placeholder="Search users or roles..." value={query} onChange={(e) => setQuery(e.target.value)} />
+        <div className="flex flex-wrap items-center gap-3">
+          {isCeo && (
+            <Link
+              href="/admin/users/advisors"
+              className="aestra-btn-primary !py-2.5 !px-4 whitespace-nowrap"
+            >
+              <Award className="w-4 h-4 shrink-0" />
+              Advisory Board
+            </Link>
+          )}
+          <input
+            className="aestra-input max-w-xs"
+            placeholder="Search users or roles..."
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </div>
       </div>
 
       {msg && <p className="text-xs text-gold-champagne border border-gold-antique/40 bg-gold-antique/10 px-4 py-2 rounded-[2px]">{msg}</p>}

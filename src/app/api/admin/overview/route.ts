@@ -5,7 +5,11 @@ import { handleApiError } from "@/lib/api/errors";
 
 export async function GET() {
   try {
-    await requireRoles(["super_admin", "admin_staff"]);
+    const user = await requireRoles(["super_admin", "admin_staff"]);
+    const isCeo = user.roles.includes("super_admin") || user.hierarchyLevel === 1;
+    const canSeeFinance = isCeo || user.permissions.includes("finance.view") || user.permissions.includes("finance.manage");
+    const canSeeAudit = !user.isAdvisor && (isCeo || user.hierarchyLevel === 2 || user.permissions.includes("audit.view"));
+    const canSeeInquiries = !user.isAdvisor && (isCeo || user.hierarchyLevel === 2 || user.hierarchyLevel === 3);
     const sb = getSupabaseAdmin();
 
     const [
@@ -50,18 +54,20 @@ export async function GET() {
         activeBookings: bActCnt.count ?? 0,
         completedAssignments: bDoneCnt.count ?? 0,
         pendingDocuments: dPendCnt.count ?? 0,
-        confirmedRevenue,
-        confirmedFees,
-        pendingPayments: pendPayRes.count ?? 0,
-        openInquiries: inqCnt.count ?? 0,
+        confirmedRevenue: canSeeFinance ? confirmedRevenue : 0,
+        confirmedFees: canSeeFinance ? confirmedFees : 0,
+        pendingPayments: canSeeFinance ? (pendPayRes.count ?? 0) : 0,
+        openInquiries: canSeeInquiries ? (inqCnt.count ?? 0) : 0,
       },
-      recentAudit: (auditRes.data || []).map((l: Record<string, unknown>) => ({
-        ...l,
-        actor_name: (l.users as { full_name?: string } | null)?.full_name || null,
-        actor_email: (l.users as { email?: string } | null)?.email || null,
-      })),
+      recentAudit: canSeeAudit
+        ? (auditRes.data || []).map((l: Record<string, unknown>) => ({
+            ...l,
+            actor_name: (l.users as { full_name?: string } | null)?.full_name || null,
+            actor_email: (l.users as { email?: string } | null)?.email || null,
+          }))
+        : [],
       byCategory: Object.entries(catMap).map(([category, count]) => ({ category, count })),
-      inquiries: inqRes.data || [],
+      inquiries: canSeeInquiries ? (inqRes.data || []) : [],
     });
   } catch (err) {
     return handleApiError(err);

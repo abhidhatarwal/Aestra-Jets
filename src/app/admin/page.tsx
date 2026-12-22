@@ -19,6 +19,7 @@ interface MeInfo {
   fullName: string;
   executiveTitle?: string | null;
   hierarchyLevel?: number;
+  isAdvisor?: boolean;
   roles: string[];
   permissions: string[];
 }
@@ -46,13 +47,14 @@ export default function AdminOverviewPage() {
   }
 
   const isCeo = me.roles.includes("super_admin") || me.hierarchyLevel === 1;
+  const isAdvisor = Boolean(me.isAdvisor);
   const has = (perm: string) => isCeo || me.permissions.includes(perm);
-  const isTopExec = isCeo || me.hierarchyLevel === 2 || me.hierarchyLevel === 3;
+  const isTopExec = !isAdvisor && (isCeo || me.hierarchyLevel === 2 || me.hierarchyLevel === 3);
 
-  const canVerify = has("verifications.review") || has("operators.verify");
+  const canVerify = !isAdvisor && (has("verifications.review") || has("operators.verify"));
   const canFinance = has("finance.view") || has("finance.manage");
-  const canUsers = has("users.manage");
-  const canOps = has("marketplace.moderate") || isTopExec;
+  const canUsers = !isAdvisor && has("users.manage");
+  const canOps = isAdvisor || has("marketplace.moderate") || isTopExec;
 
   const m = data.metrics;
   const chartData = (data.byCategory || []).map((c) => ({

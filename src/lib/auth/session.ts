@@ -160,6 +160,7 @@ async function hydrateFromSupabase(userId: string): Promise<SessionUser | null> 
     (m) => m.email && m.email.toLowerCase() === String(user.email).toLowerCase()
   );
 
+  let isAdvisor = false;
   if (execEntry) {
     hierarchyLevel = execEntry.level;
     executiveTitle = execEntry.title;
@@ -167,6 +168,45 @@ async function hydrateFromSupabase(userId: string): Promise<SessionUser | null> 
     reportsTo = execEntry.reportsTo;
     if (!roles.includes("super_admin") && Array.isArray(execEntry.permissions)) {
       permissions = Array.from(new Set(execEntry.permissions));
+    }
+  } else if (!roles.includes("super_admin")) {
+    // Check Advisory Board registry (strictly read-only, non-executive seats)
+    const { data: advisorRow } = await sb
+      .from("system_settings")
+      .select("value_json")
+      .eq("key", "advisory_board")
+      .maybeSingle();
+
+    const advisors =
+      (
+        advisorRow?.value_json as {
+          advisors?: Array<{
+            userId?: string;
+            email: string;
+            title?: string;
+            specialty?: string;
+            permissions?: string[];
+          }>;
+        } | null
+      )?.advisors || [];
+
+    const advisorEntry = advisors.find(
+      (a) =>
+        (a.userId && a.userId === user.id) ||
+        (a.email && a.email.toLowerCase() === String(user.email).toLowerCase())
+    );
+
+    if (advisorEntry) {
+      isAdvisor = true;
+      hierarchyLevel = 4;
+      executiveTitle = advisorEntry.title || "Strategic Advisor";
+      department = "Advisory Board";
+      reportsTo = "CEO";
+      // Strictly whitelist only read-only advisor permissions (never inherit admin_staff write perms)
+      const allowedAdvisorPerms = new Set(["finance.view"]);
+      permissions = Array.isArray(advisorEntry.permissions)
+        ? Array.from(new Set(advisorEntry.permissions.filter((p) => allowedAdvisorPerms.has(p))))
+        : [];
     }
   }
 
@@ -192,6 +232,7 @@ async function hydrateFromSupabase(userId: string): Promise<SessionUser | null> 
     executiveTitle,
     department,
     reportsTo,
+    isAdvisor,
     mustChangePassword,
     onboardingCompleted,
   };
