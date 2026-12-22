@@ -47,7 +47,7 @@ export default function AdminSettingsPage() {
       <div>
         <h1 className="font-serif text-3xl text-ivory">System Settings & Audit Logs</h1>
         <p className="text-xs text-ivory-muted mt-1">
-          Configure transparent matching weights and commercial fee models (Super Admin permission required).
+          Configure transparent matching weights and commercial fee models (CEO permission required).
         </p>
       </div>
       {msg && <p className="text-xs text-gold-champagne border border-gold-antique/40 bg-gold-antique/10 px-4 py-2 rounded-[2px]">{msg}</p>}

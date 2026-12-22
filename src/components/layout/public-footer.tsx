@@ -1,35 +1,45 @@
 import Link from "next/link";
 import { AestraLogo } from "@/components/ui/brand-primitives";
+import type { HomepageContent } from "@/lib/cms/homepage-schema";
 
-export function PublicFooter() {
+export function PublicFooter({
+  footerContent,
+}: {
+  footerContent?: HomepageContent["footer"];
+}) {
+  const tagline = footerContent?.tagline || "Redefining Aviation Workforce.";
+  const description =
+    footerContent?.description ||
+    "Aestra Jets is a private aviation workforce infrastructure platform connecting verified pilots, cabin crew, and aviation professionals with discerning operators. We do not operate aircraft or sell flights.";
+  const email = footerContent?.email || "fly@aestrajets.com";
+  const websiteText = footerContent?.websiteText || "www.aestrajets.com";
+  const bottomTagline =
+    footerContent?.bottomTagline || "Verified Pilots · Verified Crew · Global Standards";
+  const copyright =
+    footerContent?.copyright || `© ${new Date().getFullYear()} Aestra Jets. All rights reserved.`;
+
   return (
     <footer className="border-t border-gold-antique/25 bg-forest-deep text-ivory-muted">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
           <div className="lg:col-span-2 space-y-5">
             <AestraLogo size="md" showText />
-            <p className="font-serif italic text-gold-metallic text-lg">
-              Redefining Aviation Workforce.
-            </p>
-            <p className="text-xs leading-relaxed max-w-sm text-ivory-muted">
-              Aestra Jets is a private aviation workforce infrastructure platform connecting
-              verified pilots, cabin crew, and aviation professionals with discerning operators.
-              We do not operate aircraft or sell flights.
-            </p>
+            <p className="font-serif italic text-gold-metallic text-lg">{tagline}</p>
+            <p className="text-xs leading-relaxed max-w-sm text-ivory-muted">{description}</p>
             <div className="pt-2 space-y-1.5 text-xs">
               <p>
                 <span className="text-[10px] uppercase tracking-[0.2em] text-gold-metallic mr-2">
                   Enquiries
                 </span>
-                <a href="mailto:fly@aestrajets.com" className="text-ivory hover:text-gold-champagne">
-                  fly@aestrajets.com
+                <a href={`mailto:${email}`} className="text-ivory hover:text-gold-champagne">
+                  {email}
                 </a>
               </p>
               <p>
                 <span className="text-[10px] uppercase tracking-[0.2em] text-gold-metallic mr-2">
                   Online
                 </span>
-                <span className="text-ivory">www.aestrajets.com</span>
+                <span className="text-ivory">{websiteText}</span>
               </p>
             </div>
           </div>
@@ -79,10 +89,8 @@ export function PublicFooter() {
 
         <div className="gold-rule mt-12 mb-6" />
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-ivory-subtle">
-          <p>© {new Date().getFullYear()} Aestra Jets. All rights reserved.</p>
-          <p className="tracking-[0.14em] uppercase text-[10px]">
-            Verified Pilots · Verified Crew · Global Standards
-          </p>
+          <p>{copyright}</p>
+          <p className="tracking-[0.14em] uppercase text-[10px]">{bottomTagline}</p>
         </div>
       </div>
     </footer>

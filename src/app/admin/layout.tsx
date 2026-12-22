@@ -8,7 +8,7 @@ const NAV_ITEMS: NavItem[] = [
   { href: "/admin/verifications", label: "Verification Queue", icon: "verify" },
   { href: "/admin/users", label: "User Management", icon: "users" },
   { href: "/admin/finance", label: "Financial Oversight", icon: "payments" },
-  { href: "/admin/cms", label: "Website CMS & FAQs", icon: "cms" },
+  { href: "/admin/cms", label: "Website", icon: "cms" },
   { href: "/admin/settings", label: "Settings & Audit Logs", icon: "settings" },
   { href: "/admin/notifications", label: "Notifications", icon: "audit" },
 ];
@@ -26,7 +26,7 @@ export default async function AdminLayout({
 
   const label =
     user.executiveTitle ||
-    (user.roles.includes("super_admin") ? "CEO & Super Admin" : "Operations Staff");
+    (user.roles.includes("super_admin") ? "CEO" : "Operations Staff");
 
   return (
     <DashboardShell

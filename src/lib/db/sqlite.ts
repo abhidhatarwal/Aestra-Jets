@@ -704,7 +704,7 @@ function ensureSystemRolesAndDefaults(db: DatabaseSyncInstance): void {
     professional: newId(),
   };
 
-  insertRole.run(roleIds.super_admin, "super_admin", "Super Administrator", "Full platform control, settings, roles, finance, CMS & verification", ts);
+  insertRole.run(roleIds.super_admin, "super_admin", "CEO", "Full platform control, settings, roles, finance, CMS & verification", ts);
   insertRole.run(roleIds.admin_staff, "admin_staff", "Administrator / Operations Staff", "Verification, operations, marketplace moderation & support", ts);
   insertRole.run(roleIds.operator, "operator", "Aviation Operator", "Charter operators, corporate flight departments, aircraft owners & managers", ts);
   insertRole.run(roleIds.professional, "professional", "Aviation Professional", "Pilots, cabin crew and qualified aviation specialists", ts);
@@ -766,7 +766,7 @@ function ensureSystemRolesAndDefaults(db: DatabaseSyncInstance): void {
       taxRatePct: 0,
       note: "Configure commercial fee structure before enabling live gateway settlements.",
     }),
-    "Platform commercial model configuration (must be confirmed by Super Admin)",
+    "Platform commercial model configuration (must be confirmed by CEO)",
     ts
   );
   insertSetting.run(

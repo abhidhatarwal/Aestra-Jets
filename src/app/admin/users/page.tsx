@@ -71,7 +71,11 @@ export default function AdminUsersPage() {
                   <p className="text-ivory font-medium">{String(u.full_name)}</p>
                   <p className="text-xs text-ivory-subtle">{String(u.email)}</p>
                 </td>
-                <td className="p-4 text-xs text-gold-metallic uppercase tracking-[0.1em]">{String(u.role_slugs || "—")}</td>
+                <td className="p-4 text-xs text-gold-metallic uppercase tracking-[0.1em]">
+                  {String(u.role_slugs || "—")
+                    .replace(/super_admin/g, "CEO")
+                    .replace(/admin_staff/g, "Executive Staff")}
+                </td>
                 <td className="p-4 text-xs text-ivory-muted tabular-nums">{formatDate(String(u.created_at))}</td>
                 <td className="p-4"><StatusBadge status={String(u.status)} /></td>
                 <td className="p-4 text-right space-x-2">
