@@ -3,7 +3,7 @@ import type { SessionUser } from "@/types";
 export interface AdminRouteRule {
   href: string;
   label: string;
-  icon: "dashboard" | "profile" | "org" | "verify" | "users" | "payments" | "cms" | "settings" | "audit";
+  icon: "dashboard" | "profile" | "org" | "verify" | "users" | "payments" | "cms" | "settings" | "audit" | "messages";
   allowed: (user: SessionUser) => boolean;
 }
 
@@ -63,6 +63,12 @@ export const ADMIN_NAV_RULES: AdminRouteRule[] = [
     allowed: (u) => isLevel1Or2(u),
   },
   {
+    href: "/admin/messages",
+    label: "Messages",
+    icon: "messages",
+    allowed: () => true,
+  },
+  {
     href: "/admin/notifications",
     label: "Notifications",
     icon: "audit",
@@ -86,6 +92,7 @@ export function canAccessAdminPath(user: SessionUser, pathname: string): boolean
     pathname === "/admin" ||
     pathname === "/admin/profile" ||
     pathname === "/admin/onboarding" ||
+    pathname === "/admin/messages" ||
     pathname === "/admin/notifications"
   ) {
     return true;

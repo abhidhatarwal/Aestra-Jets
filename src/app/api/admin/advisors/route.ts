@@ -455,7 +455,19 @@ export async function DELETE(req: Request) {
     await saveAdvisors(sb, remaining, actor.id);
 
     await sb.from("user_roles").delete().eq("user_id", userId);
-    await sb.from("users").delete().eq("id", userId);
+    const { error: hardDelErr } = await sb.from("users").delete().eq("id", userId);
+    if (hardDelErr) {
+      // Preserve historical internal messages/audit FK integrity by soft-deleting & disabling login
+      await sb
+        .from("users")
+        .update({
+          status: "deactivated",
+          deleted_at: nowIso(),
+          auth_user_id: null,
+          updated_at: nowIso(),
+        })
+        .eq("id", userId);
+    }
     if (dbUser?.auth_user_id) {
       await sb.auth.admin.deleteUser(dbUser.auth_user_id).catch(() => {});
     }
