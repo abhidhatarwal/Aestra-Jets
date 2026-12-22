@@ -275,6 +275,29 @@ export async function hydrateSessionUser(userId: string): Promise<SessionUser | 
   return hydrateSessionUserSync(userId);
 }
 
+export async function setEphemeralSessionCookie(user: SessionUser): Promise<void> {
+  const maxAgeSeconds = 15 * 60; // Auto-logout after 15 minutes
+  const token = await new SignJWT({
+    sub: user.id,
+    role: user.primaryRole,
+    ephemeral: true,
+    devUser: user,
+  })
+    .setProtectedHeader({ alg: "HS256" })
+    .setIssuedAt()
+    .setExpirationTime(`${maxAgeSeconds}s`)
+    .sign(getSecretKey());
+
+  const store = await cookies();
+  store.set(SESSION_COOKIE_NAME, token, {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: isSecureCookie(),
+    path: "/",
+    maxAge: maxAgeSeconds,
+  });
+}
+
 export async function getSessionUser(): Promise<SessionUser | null> {
   try {
     const store = await cookies();
@@ -282,6 +305,10 @@ export async function getSessionUser(): Promise<SessionUser | null> {
     if (!token) return null;
 
     const verified = await jwtVerify(token, getSecretKey());
+    if (verified.payload.ephemeral === true && verified.payload.devUser) {
+      const devUser = verified.payload.devUser as SessionUser;
+      return { ...devUser, isEphemeral: true };
+    }
     const userId = verified.payload.sub;
     if (!userId || typeof userId !== "string") return null;
 

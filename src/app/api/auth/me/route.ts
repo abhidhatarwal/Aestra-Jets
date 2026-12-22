@@ -9,6 +9,15 @@ export async function GET() {
     return NextResponse.json({ user: null }, { status: 200 });
   }
 
+  if (user.isEphemeral) {
+    return NextResponse.json({
+      user,
+      unreadNotifications: 0,
+      orgVerificationStatus: user.primaryRole === "operator" ? "draft" : null,
+      profVerificationStatus: user.primaryRole === "professional" ? "draft" : null,
+    });
+  }
+
   if (isSupabaseMode()) {
     const sb = getSupabaseAdmin();
     const { count } = await sb

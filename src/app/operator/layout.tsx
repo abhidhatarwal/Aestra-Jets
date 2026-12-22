@@ -30,6 +30,8 @@ export default async function OperatorLayout({
       userName={user.fullName}
       userEmail={user.email}
       navItems={NAV_ITEMS}
+      isEphemeral={user.isEphemeral}
+      ephemeralExpiresAt={user.ephemeralExpiresAt}
     >
       {children}
     </DashboardShell>

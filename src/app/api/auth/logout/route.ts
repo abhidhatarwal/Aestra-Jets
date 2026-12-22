@@ -5,7 +5,7 @@ import { logAudit } from "@/lib/audit";
 export async function POST() {
   const user = await getSessionUser();
   await clearSessionCookie();
-  if (user) {
+  if (user && !user.isEphemeral) {
     logAudit({
       actorUserId: user.id,
       action: "user.logout",

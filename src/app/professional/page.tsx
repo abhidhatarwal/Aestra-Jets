@@ -9,7 +9,64 @@ export const dynamic = "force-dynamic";
 
 export default async function ProfessionalOverviewPage() {
   const user = await getSessionUser();
-  if (!user || !user.professionalProfileId) return null;
+  if (!user) return null;
+
+  if (user.isEphemeral) {
+    return (
+      <div className="space-y-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <Eyebrow>Welcome Back</Eyebrow>
+            <h1 className="font-serif text-3xl sm:text-4xl text-ivory font-light mt-1">{user.fullName}</h1>
+            <div className="flex flex-wrap items-center gap-3 mt-3">
+              <StatusBadge status="draft" />
+              <StatusBadge status="available" />
+            </div>
+          </div>
+          <Link href="/professional/profile" className="aestra-btn-primary">
+            Update Profile &amp; Qualifications <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+        <GoldDivider />
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <StatCard label="Profile Completion" value="0%" hint="40% minimum to submit for review" accent />
+          <StatCard label="Open Opportunities" value={0} hint="Published assignments accepting applications" />
+          <StatCard label="My Applications" value={0} hint="0 pending invitation(s)" />
+          <StatCard label="Total Flight Hours" value="0" hint="0 PIC hrs" />
+        </div>
+        <div className="border border-gold-antique/45 bg-gold-antique/10 p-5 rounded-[2px] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="flex items-start gap-3">
+            <AlertTriangle className="w-5 h-5 text-gold-champagne shrink-0 mt-0.5" />
+            <div>
+              <p className="text-sm font-medium text-ivory">Verification Submission Required</p>
+              <p className="text-xs text-ivory-muted mt-1">
+                This is exactly what a newly signed-up Pilot or Cabin Crew member sees before completing qualifications and uploading documents.
+              </p>
+            </div>
+          </div>
+          <Link href="/professional/profile" className="aestra-btn-secondary shrink-0 !py-2">Complete Onboarding</Link>
+        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="aestra-card p-6 space-y-4">
+            <div className="flex items-center justify-between">
+              <h2 className="font-serif text-2xl text-ivory">Active &amp; Upcoming Assignments</h2>
+              <Link href="/professional/assignments" className="text-xs text-gold-champagne hover:underline">View All</Link>
+            </div>
+            <p className="text-xs text-ivory-muted py-6">No active assignments scheduled yet.</p>
+          </div>
+          <div className="aestra-card p-6 space-y-4">
+            <div className="flex items-center justify-between">
+              <h2 className="font-serif text-2xl text-ivory">Document Expiry Monitor</h2>
+              <Link href="/professional/documents" className="text-xs text-gold-champagne hover:underline">Manage Docs</Link>
+            </div>
+            <p className="text-xs text-ivory-muted py-6">Upload licences and medicals to enable expiry tracking.</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!user.professionalProfileId) return null;
 
   const sb = getSupabaseAdmin();
   const [profRes, oppRes, appRes, bookRes, docRes, invRes] = await Promise.all([

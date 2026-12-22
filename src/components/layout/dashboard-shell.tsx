@@ -56,18 +56,42 @@ export function DashboardShell({
   userName,
   userEmail,
   navItems,
+  isEphemeral = false,
+  ephemeralExpiresAt = null,
   children,
 }: {
   portalLabel: string;
   userName: string;
   userEmail: string;
   navItems: NavItem[];
+  isEphemeral?: boolean;
+  ephemeralExpiresAt?: string | null;
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
   const router = useRouter();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [unread, setUnread] = useState(0);
+
+  // Auto-logout ephemeral .dev preview sessions when their short TTL elapses
+  useEffect(() => {
+    if (!isEphemeral || !ephemeralExpiresAt) return;
+    const msLeft = new Date(ephemeralExpiresAt).getTime() - Date.now();
+    if (msLeft <= 0) {
+      fetch("/api/auth/logout", { method: "POST" }).finally(() => {
+        router.replace("/login");
+        router.refresh();
+      });
+      return;
+    }
+    const timer = setTimeout(() => {
+      fetch("/api/auth/logout", { method: "POST" }).finally(() => {
+        router.replace("/login");
+        router.refresh();
+      });
+    }, msLeft);
+    return () => clearTimeout(timer);
+  }, [isEphemeral, ephemeralExpiresAt, router]);
 
   useEffect(() => {
     fetch("/api/auth/me")
@@ -202,6 +226,16 @@ export function DashboardShell({
         </header>
 
         <main className="flex-1 p-5 sm:p-8 max-w-[1440px] w-full mx-auto">
+          {isEphemeral && (
+            <div className="mb-6 border border-gold-antique/45 bg-gold-antique/10 px-4 py-2.5 rounded-[2px] flex flex-wrap items-center justify-between gap-2 text-xs text-gold-champagne">
+              <span>
+                One-Time <code className="font-mono">.dev</code> Preview Session · Read-only · Not stored anywhere in the database
+              </span>
+              <span className="text-[10px] uppercase tracking-[0.14em] text-ivory-muted">
+                Auto-logout active (15 min)
+              </span>
+            </div>
+          )}
           {children}
         </main>
       </div>

@@ -134,6 +134,8 @@ export interface SessionUser {
   reportsTo?: string | null;
   mustChangePassword?: boolean;
   onboardingCompleted?: boolean;
+  isEphemeral?: boolean;
+  ephemeralExpiresAt?: string | null;
 }
 
 export interface OrgHierarchyMember {

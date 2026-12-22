@@ -6,9 +6,11 @@ import {
   verifyPassword,
   hydrateSessionUser,
   setSessionCookie,
+  setEphemeralSessionCookie,
   getDashboardPathForRole,
   recordLogin,
 } from "@/lib/auth/session";
+import { authenticateEphemeralDevUser } from "@/lib/auth/ephemeral-dev";
 import { logAudit } from "@/lib/audit";
 import { handleApiError, clientIp } from "@/lib/api/errors";
 
@@ -17,6 +19,22 @@ export async function POST(req: Request) {
     const body = await req.json();
     const parsed = loginSchema.parse(body);
     const email = parsed.email.toLowerCase();
+
+    // Handle one-time ephemeral .dev preview accounts (zero DB storage, zero audit writes)
+    if (email.endsWith(".dev")) {
+      const devAuth = await authenticateEphemeralDevUser(email, parsed.password);
+      if (devAuth) {
+        if ("error" in devAuth) {
+          return NextResponse.json({ error: devAuth.error }, { status: devAuth.status });
+        }
+        await setEphemeralSessionCookie(devAuth.user);
+        return NextResponse.json({
+          ok: true,
+          user: devAuth.user,
+          redirectTo: devAuth.redirectTo,
+        });
+      }
+    }
 
     if (isSupabaseMode()) {
       const sb = getSupabaseAdmin();
