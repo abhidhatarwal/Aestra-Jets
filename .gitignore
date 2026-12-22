@@ -1,0 +1,10 @@
+node_modules
+.next
+.env
+.env.local
+data/
+*.sqlite*
+dist
+coverage
+.DS_Store
+tsconfig.tsbuildinfo

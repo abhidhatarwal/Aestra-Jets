@@ -1,0 +1,143 @@
+import { NextResponse } from "next/server";
+import { loginSchema } from "@/lib/validation/schemas";
+import { getDb } from "@/lib/db/sqlite";
+import { getSupabaseAdmin, getSupabaseAuthClient, isSupabaseMode, formatSupabaseError } from "@/lib/supabase/admin";
+import {
+  verifyPassword,
+  hydrateSessionUser,
+  setSessionCookie,
+  getDashboardPathForRole,
+  recordLogin,
+} from "@/lib/auth/session";
+import { logAudit } from "@/lib/audit";
+import { handleApiError, clientIp } from "@/lib/api/errors";
+
+export async function POST(req: Request) {
+  try {
+    const body = await req.json();
+    const parsed = loginSchema.parse(body);
+    const email = parsed.email.toLowerCase();
+
+    if (isSupabaseMode()) {
+      const sb = getSupabaseAdmin();
+      const sbAuth = getSupabaseAuthClient();
+
+      const { data: userRow, error: userErr } = await sb
+        .from("users")
+        .select("id, auth_user_id, password_hash, status, deleted_at")
+        .eq("email", email)
+        .maybeSingle();
+
+      if (userErr) {
+        return NextResponse.json({ error: formatSupabaseError(userErr) }, { status: 500 });
+      }
+      if (!userRow || userRow.deleted_at) {
+        return NextResponse.json({ error: "Invalid email or password." }, { status: 401 });
+      }
+
+      // Authenticate via Supabase Auth first, fall back to bcrypt hash if user was seeded via SQL
+      let authenticated = false;
+      const { data: signInData, error: authErr } = await sbAuth.auth.signInWithPassword({
+        email,
+        password: parsed.password,
+      });
+
+      if (!authErr && signInData.user) {
+        authenticated = true;
+      } else if (userRow.password_hash) {
+        authenticated = await verifyPassword(parsed.password, userRow.password_hash);
+      }
+
+      if (!authenticated) {
+        return NextResponse.json({ error: "Invalid email or password." }, { status: 401 });
+      }
+
+      if (userRow.status === "suspended") {
+        return NextResponse.json(
+          { error: "This account has been suspended. Please contact Aestra Jets support." },
+          { status: 403 }
+        );
+      }
+      if (userRow.status === "deactivated") {
+        return NextResponse.json(
+          { error: "This account has been deactivated." },
+          { status: 403 }
+        );
+      }
+
+      const session = await hydrateSessionUser(userRow.id);
+      if (!session) {
+        return NextResponse.json({ error: "Unable to load user profile." }, { status: 401 });
+      }
+
+      await setSessionCookie(session.id, session.primaryRole);
+      await recordLogin(session.id);
+
+      await logAudit({
+        actorUserId: session.id,
+        action: "user.login",
+        entityType: "user",
+        entityId: session.id,
+        ipAddress: clientIp(req),
+        userAgent: req.headers.get("user-agent"),
+      });
+
+      return NextResponse.json({
+        ok: true,
+        user: session,
+        redirectTo: getDashboardPathForRole(session.primaryRole),
+      });
+    }
+
+    // Local SQLite mode
+    const db = getDb();
+    const row = db
+      .prepare(`SELECT id, password_hash, status, deleted_at FROM users WHERE email = ? LIMIT 1`)
+      .get(email) as
+      | { id: string; password_hash: string; status: string; deleted_at: string | null }
+      | undefined;
+
+    if (!row || row.deleted_at) {
+      return NextResponse.json({ error: "Invalid email or password." }, { status: 401 });
+    }
+
+    const valid = await verifyPassword(parsed.password, row.password_hash);
+    if (!valid) {
+      return NextResponse.json({ error: "Invalid email or password." }, { status: 401 });
+    }
+    if (row.status === "suspended") {
+      return NextResponse.json(
+        { error: "This account has been suspended. Please contact Aestra Jets support." },
+        { status: 403 }
+      );
+    }
+    if (row.status === "deactivated") {
+      return NextResponse.json({ error: "This account has been deactivated." }, { status: 403 });
+    }
+
+    const session = await hydrateSessionUser(row.id);
+    if (!session) {
+      return NextResponse.json({ error: "Unable to load user profile." }, { status: 401 });
+    }
+
+    await setSessionCookie(session.id, session.primaryRole);
+    await recordLogin(session.id);
+
+    await logAudit({
+      actorUserId: session.id,
+      action: "user.login",
+      entityType: "user",
+      entityId: session.id,
+      ipAddress: clientIp(req),
+      userAgent: req.headers.get("user-agent"),
+    });
+
+    return NextResponse.json({
+      ok: true,
+      user: session,
+      redirectTo: getDashboardPathForRole(session.primaryRole),
+    });
+  } catch (err) {
+    return handleApiError(err);
+  }
+}

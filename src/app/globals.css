@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-deep: #07140d;
+  --bg-rich: #102317;
+  --bg-card: #172b1d;
+  --gold-antique: #c49a45;
+  --gold-metallic: #d5ae5b;
+  --gold-champagne: #e6c985;
+  --ivory: #f2eee3;
+  --ivory-muted: #bdb9aa;
+  --border-subtle: #354333;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #07140d;
+  color: #f2eee3;
+}
+
+body {
+  background-color: #07140d;
+  color: #f2eee3;
+  font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature double-line fine gold editorial frame from the Aestra Jets brochures */
+.luxury-frame {
+  position: relative;
+  border: 1px solid rgba(196, 154, 69, 0.35);
+}
+
+.luxury-frame::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(196, 154, 69, 0.16);
+  pointer-events: none;
+}
+
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(196, 154, 69, 0) 0%,
+    rgba(196, 154, 69, 0.55) 50%,
+    rgba(196, 154, 69, 0) 100%
+  );
+}
+
+.gold-rule-left {
+  height: 1px;
+  width: 48px;
+  background: linear-gradient(90deg, #c49a45 0%, rgba(196, 154, 69, 0.15) 100%);
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #07140d;
+}
+::-webkit-scrollbar-thumb {
+  background: #354333;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c49a45;
+}
+
+@layer components {
+  .aestra-input {
+    @apply w-full bg-forest-deep border border-border-subtle text-ivory placeholder:text-ivory-subtle px-3.5 py-2.5 text-sm rounded-[2px] focus:outline-none focus:border-gold-antique transition-colors;
+  }
+  .aestra-label {
+    @apply block text-[11px] uppercase tracking-[0.16em] text-ivory-muted mb-1.5 font-medium;
+  }
+  .aestra-card {
+    @apply bg-emerald-dark border border-border-subtle rounded-[2px];
+  }
+  .aestra-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-gold-antique text-forest-deep text-xs font-semibold uppercase tracking-[0.18em] rounded-[2px] hover:bg-gold-champagne transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .aestra-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 border border-gold-antique/60 text-gold-champagne text-xs font-medium uppercase tracking-[0.18em] rounded-[2px] hover:bg-gold-antique/10 hover:border-gold-champagne transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .aestra-btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-xs text-ivory-muted uppercase tracking-[0.14em] rounded-[2px] hover:text-ivory hover:bg-forest-rich transition-colors;
+  }
+}

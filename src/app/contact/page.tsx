@@ -1,0 +1,156 @@
+"use client";
+
+import { useState } from "react";
+import { PublicHeader } from "@/components/layout/public-header";
+import { PublicFooter } from "@/components/layout/public-footer";
+import { Eyebrow, GoldDivider } from "@/components/ui/brand-primitives";
+import { CheckCircle2, Mail, Globe } from "lucide-react";
+
+export default function ContactPage() {
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    organisation: "",
+    inquiryType: "operator",
+    message: "",
+  });
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [sent, setSent] = useState(false);
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setLoading(true);
+    setError("");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Unable to submit enquiry.");
+      setSent(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Submission failed.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <div className="min-h-screen flex flex-col bg-forest-deep">
+      <PublicHeader />
+      <main className="flex-1 py-20">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div className="lg:col-span-5 space-y-6">
+            <Eyebrow>Begin the Conversation</Eyebrow>
+            <h1 className="font-serif text-4xl sm:text-5xl font-light text-ivory">
+              Connect With Aestra Jets
+            </h1>
+            <GoldDivider />
+            <p className="text-sm text-ivory-muted leading-relaxed">
+              Whether you are sourcing qualified crew for an upcoming rotation, evaluating
+              enterprise workforce governance, or asking about professional verification, our team
+              will respond via official channels.
+            </p>
+            <div className="space-y-4 pt-4">
+              <div className="flex items-center gap-3 text-sm text-ivory">
+                <Mail className="w-4 h-4 text-gold-metallic" />
+                <a href="mailto:fly@aestrajets.com" className="hover:text-gold-champagne">
+                  fly@aestrajets.com
+                </a>
+              </div>
+              <div className="flex items-center gap-3 text-sm text-ivory">
+                <Globe className="w-4 h-4 text-gold-metallic" />
+                <span>www.aestrajets.com</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <div className="luxury-frame bg-emerald-dark p-8 sm:p-10">
+              {sent ? (
+                <div className="py-12 text-center space-y-4">
+                  <CheckCircle2 className="w-10 h-10 text-gold-champagne mx-auto" />
+                  <h2 className="font-serif text-3xl text-ivory">Enquiry Received</h2>
+                  <p className="text-sm text-ivory-muted max-w-md mx-auto">
+                    Your message has been logged in our operations inbox. Our team will follow up
+                    at {form.email}.
+                  </p>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="aestra-label">Full Name *</label>
+                      <input
+                        className="aestra-input"
+                        required
+                        value={form.name}
+                        onChange={(e) => setForm({ ...form, name: e.target.value })}
+                      />
+                    </div>
+                    <div>
+                      <label className="aestra-label">Email Address *</label>
+                      <input
+                        type="email"
+                        className="aestra-input"
+                        required
+                        value={form.email}
+                        onChange={(e) => setForm({ ...form, email: e.target.value })}
+                      />
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="aestra-label">Organisation (Optional)</label>
+                      <input
+                        className="aestra-input"
+                        value={form.organisation}
+                        onChange={(e) => setForm({ ...form, organisation: e.target.value })}
+                      />
+                    </div>
+                    <div>
+                      <label className="aestra-label">Enquiry Type</label>
+                      <select
+                        className="aestra-input"
+                        value={form.inquiryType}
+                        onChange={(e) => setForm({ ...form, inquiryType: e.target.value })}
+                      >
+                        <option value="operator">Operator / Flight Department</option>
+                        <option value="professional">Pilot / Cabin Crew</option>
+                        <option value="enterprise">Enterprise Agreement</option>
+                        <option value="general">General Enquiry</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div>
+                    <label className="aestra-label">Message *</label>
+                    <textarea
+                      rows={5}
+                      className="aestra-input"
+                      required
+                      value={form.message}
+                      onChange={(e) => setForm({ ...form, message: e.target.value })}
+                      placeholder="Share your aircraft type, operational region, timeline, or enquiry..."
+                    />
+                  </div>
+                  {error && (
+                    <p className="text-xs text-red-300 border border-red-800/60 bg-red-950/40 px-3 py-2 rounded-[2px]">
+                      {error}
+                    </p>
+                  )}
+                  <button type="submit" disabled={loading} className="aestra-btn-primary w-full sm:w-auto">
+                    {loading ? "Submitting..." : "Submit Enquiry"}
+                  </button>
+                </form>
+              )}
+            </div>
+          </div>
+        </div>
+      </main>
+      <PublicFooter />
+    </div>
+  );
+}

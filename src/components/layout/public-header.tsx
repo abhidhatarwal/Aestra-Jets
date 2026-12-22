@@ -1,0 +1,96 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { Menu, X } from "lucide-react";
+import { AestraLogo } from "@/components/ui/brand-primitives";
+import { cn } from "@/lib/utils";
+
+const NAV_LINKS = [
+  { href: "/about", label: "About" },
+  { href: "/services", label: "Services" },
+  { href: "/operators", label: "For Operators" },
+  { href: "/professionals", label: "For Crew" },
+  { href: "/how-it-works", label: "How It Works" },
+  { href: "/safety", label: "Safety & Verification" },
+  { href: "/contact", label: "Contact" },
+];
+
+export function PublicHeader() {
+  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-border-subtle/80 bg-forest-deep/90 backdrop-blur-md">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-6">
+        <Link href="/" className="hover:opacity-90 transition-opacity">
+          <AestraLogo size="sm" showText />
+        </Link>
+
+        <nav className="hidden xl:flex items-center gap-7">
+          {NAV_LINKS.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={cn(
+                "text-[11px] uppercase tracking-[0.16em] transition-colors",
+                pathname === item.href
+                  ? "text-gold-champagne"
+                  : "text-ivory-muted hover:text-ivory"
+              )}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="hidden lg:flex items-center gap-3">
+          <Link
+            href="/login"
+            className="px-4 py-2 text-[11px] uppercase tracking-[0.16em] text-ivory hover:text-gold-champagne transition-colors"
+          >
+            Sign In
+          </Link>
+          <Link href="/register" className="aestra-btn-primary !py-2.5 !px-5">
+            Join Network
+          </Link>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          className="xl:hidden p-2 text-ivory-muted hover:text-gold-champagne border border-border-subtle rounded-[2px]"
+          aria-label="Toggle navigation"
+        >
+          {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        </button>
+      </div>
+
+      {open && (
+        <div className="xl:hidden border-t border-border-subtle bg-forest-rich px-5 py-6 space-y-4">
+          <nav className="flex flex-col space-y-3">
+            {NAV_LINKS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className="text-xs uppercase tracking-[0.18em] text-ivory-muted hover:text-gold-champagne py-1.5"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+          <div className="pt-4 border-t border-border-subtle flex flex-col gap-3">
+            <Link href="/login" onClick={() => setOpen(false)} className="aestra-btn-secondary w-full">
+              Sign In
+            </Link>
+            <Link href="/register" onClick={() => setOpen(false)} className="aestra-btn-primary w-full">
+              Join Network
+            </Link>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}
