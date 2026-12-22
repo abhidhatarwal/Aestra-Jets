@@ -39,10 +39,10 @@ export default async function HomePage() {
             alt="Ultra-long-range business jet on tarmac at twilight"
             fill
             priority
-            className="object-cover object-right opacity-65"
+            className="object-cover object-right opacity-80"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-forest-deep/80 via-forest-deep/55 to-forest-deep" />
-          <div className="absolute inset-0 bg-gradient-to-r from-forest-deep/95 via-forest-deep/55 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-b from-forest-deep/75 via-forest-deep/35 to-forest-deep" />
+          <div className="absolute inset-0 bg-gradient-to-r from-forest-deep/90 via-forest-deep/45 to-transparent" />
 
           <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-10 sm:py-12 lg:py-14 w-full">
             <div className="luxury-frame max-w-2xl lg:max-w-[760px] bg-forest-deep/60 backdrop-blur-[2px] p-7 sm:p-10 lg:p-12">

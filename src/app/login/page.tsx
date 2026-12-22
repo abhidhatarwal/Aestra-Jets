@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AestraLogo, Eyebrow, GoldDivider } from "@/components/ui/brand-primitives";
+import { X } from "lucide-react";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -35,7 +36,15 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen bg-forest-deep flex items-center justify-center p-5">
-      <div className="w-full max-w-md luxury-frame bg-emerald-dark p-8 sm:p-10">
+      <div className="w-full max-w-md luxury-frame bg-emerald-dark p-8 sm:p-10 relative">
+        <Link
+          href="/"
+          aria-label="Close and return to homepage"
+          title="Back to Homepage"
+          className="absolute top-4 right-4 z-10 h-9 w-9 flex items-center justify-center rounded-full border border-border-subtle bg-forest-deep/70 text-ivory-muted hover:text-gold-champagne hover:border-gold-antique/60 transition-colors"
+        >
+          <X className="w-4 h-4" />
+        </Link>
         <div className="flex flex-col items-center text-center mb-8">
           <Link href="/">
             <AestraLogo size="lg" />
