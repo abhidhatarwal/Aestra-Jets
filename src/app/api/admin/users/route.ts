@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { requirePermission } from "@/lib/auth/session";
+import { requirePermission, invalidateSessionCache } from "@/lib/auth/session";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import { logAudit } from "@/lib/audit";
 import { handleApiError } from "@/lib/api/errors";
@@ -35,6 +35,7 @@ export async function PATCH(req: Request) {
     if (!["active", "suspended", "deactivated"].includes(status)) return NextResponse.json({ error: "Invalid account status." }, { status: 400 });
     if (userId === admin.id && status !== "active") return NextResponse.json({ error: "You cannot suspend your own administrator account." }, { status: 400 });
     await getSupabaseAdmin().from("users").update({ status }).eq("id", String(userId));
+    invalidateSessionCache(String(userId));
     await logAudit({ actorUserId: admin.id, action: `user.status_${status}`, entityType: "user", entityId: String(userId) });
     return NextResponse.json({ ok: true, status });
   } catch (err) {

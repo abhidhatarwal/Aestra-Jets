@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { requireRoles, hashPassword, setSessionCookie } from "@/lib/auth/session";
+import { requireRoles, hashPassword, setSessionCookie, invalidateGovernanceCache } from "@/lib/auth/session";
 import {
   getSupabaseAdmin,
   getSupabaseAuthClient,
@@ -213,6 +213,7 @@ export async function POST(req: Request) {
       }
     }
 
+    invalidateGovernanceCache();
     await setSessionCookie(user.id, user.primaryRole);
 
     await logAudit({

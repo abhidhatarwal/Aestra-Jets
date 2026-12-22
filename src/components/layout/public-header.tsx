@@ -37,23 +37,33 @@ function dashboardFor(role: string): string {
   return "/professional";
 }
 
+let cachedHeaderUser: { user: CurrentUserInfo | null; expiresAt: number } | null = null;
+
 export function PublicHeader() {
   const [open, setOpen] = useState(false);
-  const [sessionUser, setSessionUser] = useState<CurrentUserInfo | null>(null);
+  const [sessionUser, setSessionUser] = useState<CurrentUserInfo | null>(
+    () => (cachedHeaderUser && Date.now() < cachedHeaderUser.expiresAt ? cachedHeaderUser.user : null)
+  );
   const pathname = usePathname();
 
   useEffect(() => {
+    if (cachedHeaderUser && Date.now() < cachedHeaderUser.expiresAt) {
+      setSessionUser(cachedHeaderUser.user);
+      return;
+    }
     let active = true;
-    fetch("/api/auth/me", { cache: "no-store" })
+    fetch("/api/auth/me")
       .then((r) => r.json())
       .then((d) => {
-        if (active && d?.user) setSessionUser(d.user);
+        const u = d?.user || null;
+        cachedHeaderUser = { user: u, expiresAt: Date.now() + 15_000 };
+        if (active) setSessionUser(u);
       })
       .catch(() => {});
     return () => {
       active = false;
     };
-  }, [pathname]);
+  }, []);
 
   const targetHref = sessionUser
     ? sessionUser.mustChangePassword &&

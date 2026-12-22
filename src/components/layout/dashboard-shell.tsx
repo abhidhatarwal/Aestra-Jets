@@ -70,11 +70,24 @@ export function DashboardShell({
   const [unread, setUnread] = useState(0);
 
   useEffect(() => {
-    fetch("/api/auth/me")
-      .then((r) => r.json())
-      .then((d) => setUnread(Number(d.unreadNotifications || 0)))
-      .catch(() => {});
-  }, [pathname]);
+    let active = true;
+    const fetchUnread = () => {
+      fetch("/api/auth/me")
+        .then((r) => r.json())
+        .then((d) => {
+          if (active) setUnread(Number(d.unreadNotifications || 0));
+        })
+        .catch(() => {});
+    };
+    fetchUnread();
+    const interval = setInterval(() => {
+      if (document.visibilityState === "visible") fetchUnread();
+    }, 60_000);
+    return () => {
+      active = false;
+      clearInterval(interval);
+    };
+  }, []);
 
   async function handleLogout() {
     await fetch("/api/auth/logout", { method: "POST" });

@@ -7,7 +7,18 @@ import {
   type HomepageContent,
 } from "./homepage-schema";
 
+const HOMEPAGE_CACHE_TTL_MS = 60_000;
+let publishedCache: { content: HomepageContent; expiresAt: number } | null = null;
+
+export function invalidateHomepageCache(): void {
+  publishedCache = null;
+}
+
 export async function loadHomepageContent(includeDraft = false): Promise<HomepageContent> {
+  if (!includeDraft && publishedCache && Date.now() < publishedCache.expiresAt) {
+    return publishedCache.content;
+  }
+
   try {
     if (isSupabaseMode()) {
       let query = getSupabaseAdmin()
@@ -16,8 +27,13 @@ export async function loadHomepageContent(includeDraft = false): Promise<Homepag
         .eq("section_key", "homepage_full");
       if (!includeDraft) query = query.eq("status", "published");
       const { data } = await query.maybeSingle();
-      if (data?.body_json) return mergeHomepageContent(data.body_json);
-      return DEFAULT_HOMEPAGE_CONTENT;
+      const content = data?.body_json
+        ? mergeHomepageContent(data.body_json)
+        : DEFAULT_HOMEPAGE_CONTENT;
+      if (!includeDraft) {
+        publishedCache = { content, expiresAt: Date.now() + HOMEPAGE_CACHE_TTL_MS };
+      }
+      return content;
     }
 
     const db = getDb();
@@ -25,8 +41,13 @@ export async function loadHomepageContent(includeDraft = false): Promise<Homepag
       ? (db.prepare("SELECT body_json FROM website_content WHERE section_key = 'homepage_full' LIMIT 1").get() as { body_json: string } | undefined)
       : (db.prepare("SELECT body_json FROM website_content WHERE section_key = 'homepage_full' AND status = 'published' LIMIT 1").get() as { body_json: string } | undefined);
 
-    if (row?.body_json) return mergeHomepageContent(safeJsonParse(row.body_json, {}));
-    return DEFAULT_HOMEPAGE_CONTENT;
+    const content = row?.body_json
+      ? mergeHomepageContent(safeJsonParse(row.body_json, {}))
+      : DEFAULT_HOMEPAGE_CONTENT;
+    if (!includeDraft) {
+      publishedCache = { content, expiresAt: Date.now() + HOMEPAGE_CACHE_TTL_MS };
+    }
+    return content;
   } catch {
     return DEFAULT_HOMEPAGE_CONTENT;
   }

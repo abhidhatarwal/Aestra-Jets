@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { requireRoles, hashPassword } from "@/lib/auth/session";
+import { requireRoles, hashPassword, invalidateGovernanceCache } from "@/lib/auth/session";
 import { getSupabaseAdmin, formatSupabaseError } from "@/lib/supabase/admin";
 import { nowIso } from "@/lib/db/sqlite";
 import { logAudit } from "@/lib/audit";
@@ -314,6 +314,7 @@ export async function POST(req: Request) {
       })
       .eq("key", "org_hierarchy");
 
+    invalidateGovernanceCache();
     await logAudit({
       actorUserId: actor.id,
       action: existingUser ? "admin.temp_password_issued" : "admin.account_provisioned",

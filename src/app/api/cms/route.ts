@@ -6,6 +6,7 @@ import { logAudit } from "@/lib/audit";
 import { handleApiError } from "@/lib/api/errors";
 import { safeJsonParse } from "@/lib/utils";
 import { DEFAULT_CMS_SECTIONS, DEFAULT_FAQS } from "@/lib/cms/defaults";
+import { invalidateHomepageCache } from "@/lib/cms/load-homepage";
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
@@ -129,6 +130,7 @@ export async function PATCH(req: Request) {
         { onConflict: "section_key" }
       );
       if (error) return NextResponse.json({ error: formatSupabaseError(error) }, { status: 500 });
+      invalidateHomepageCache();
       await logAudit({ actorUserId: admin.id, action: "cms.section_updated", entityType: "website_content", entityId: sectionKey });
       return NextResponse.json({ ok: true });
     }

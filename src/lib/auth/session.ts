@@ -9,6 +9,41 @@ import type { RoleSlug, SessionUser, AccountStatus } from "@/types";
 export const SESSION_COOKIE_NAME = "aestra_session";
 const SESSION_DURATION_HOURS = 24 * 7;
 
+// Short-lived in-memory caches to eliminate 7-8 sequential DB trips per click
+const SESSION_CACHE_TTL_MS = 30_000;
+const GOVERNANCE_CACHE_TTL_MS = 60_000;
+
+const sessionCache = new Map<string, { user: SessionUser; expiresAt: number }>();
+let governanceCache: {
+  orgHierarchy: Array<{
+    email: string | null;
+    roleKey: string;
+    title: string;
+    level: number;
+    department: string;
+    reportsTo: string | null;
+    permissions: string[];
+  }>;
+  advisors: Array<{
+    userId?: string;
+    email: string;
+    title?: string;
+    specialty?: string;
+    permissions?: string[];
+  }>;
+  expiresAt: number;
+} | null = null;
+
+export function invalidateSessionCache(userId?: string): void {
+  if (userId) sessionCache.delete(userId);
+  else sessionCache.clear();
+}
+
+export function invalidateGovernanceCache(): void {
+  governanceCache = null;
+  sessionCache.clear();
+}
+
 function getSecretKey(): Uint8Array {
   const raw = process.env.SESSION_SECRET;
   if (raw && raw.length >= 16) {
@@ -79,31 +114,132 @@ function computePrimaryRole(roles: RoleSlug[]): RoleSlug {
   return "professional";
 }
 
+async function loadGovernanceSettings(sb: ReturnType<typeof getSupabaseAdmin>) {
+  if (governanceCache && Date.now() < governanceCache.expiresAt) {
+    return governanceCache;
+  }
+  const { data: rows } = await sb
+    .from("system_settings")
+    .select("key, value_json")
+    .in("key", ["org_hierarchy", "advisory_board"]);
+
+  const orgRow = (rows || []).find((r: { key: string }) => r.key === "org_hierarchy");
+  const advRow = (rows || []).find((r: { key: string }) => r.key === "advisory_board");
+
+  const orgHierarchy =
+    (
+      orgRow?.value_json as {
+        members?: Array<{
+          email: string | null;
+          roleKey: string;
+          title: string;
+          level: number;
+          department: string;
+          reportsTo: string | null;
+          permissions: string[];
+        }>;
+      } | null
+    )?.members || [];
+
+  const advisors =
+    (
+      advRow?.value_json as {
+        advisors?: Array<{
+          userId?: string;
+          email: string;
+          title?: string;
+          specialty?: string;
+          permissions?: string[];
+        }>;
+      } | null
+    )?.advisors || [];
+
+  governanceCache = {
+    orgHierarchy,
+    advisors,
+    expiresAt: Date.now() + GOVERNANCE_CACHE_TTL_MS,
+  };
+  return governanceCache;
+}
+
 async function hydrateFromSupabase(userId: string): Promise<SessionUser | null> {
+  const cached = sessionCache.get(userId);
+  if (cached && Date.now() < cached.expiresAt) {
+    return cached.user;
+  }
+
   const sb = getSupabaseAdmin();
-  const { data: user, error } = await sb
-    .from("users")
-    .select("id, email, full_name, status, email_verified, notification_preferences, deleted_at")
-    .eq("id", userId)
-    .maybeSingle();
 
-  if (error || !user || user.deleted_at || user.status === "deactivated") return null;
+  // Wave 1: run all independent lookups in parallel (1 network round trip instead of 7!)
+  const [userRes, roleLinksRes, orgOwnerRes, orgMemberRes, profRes, gov] = await Promise.all([
+    sb
+      .from("users")
+      .select("id, email, full_name, status, email_verified, notification_preferences, deleted_at")
+      .eq("id", userId)
+      .maybeSingle(),
+    sb
+      .from("user_roles")
+      .select("role_id, roles(slug)")
+      .eq("user_id", userId),
+    sb
+      .from("operator_organisations")
+      .select("id")
+      .eq("owner_user_id", userId)
+      .is("deleted_at", null)
+      .limit(1)
+      .maybeSingle(),
+    sb
+      .from("organisation_members")
+      .select("organisation_id")
+      .eq("user_id", userId)
+      .limit(1)
+      .maybeSingle(),
+    sb
+      .from("professional_profiles")
+      .select("id")
+      .eq("user_id", userId)
+      .is("deleted_at", null)
+      .limit(1)
+      .maybeSingle(),
+    loadGovernanceSettings(sb),
+  ]);
 
-  const { data: roleLinks } = await sb
-    .from("user_roles")
-    .select("role_id, roles(slug)")
-    .eq("user_id", user.id);
+  const user = userRes.data;
+  if (userRes.error || !user || user.deleted_at || user.status === "deactivated") {
+    sessionCache.delete(userId);
+    return null;
+  }
 
   const roles: RoleSlug[] = [];
   const roleIds: string[] = [];
-  for (const rl of (roleLinks || []) as Array<{ role_id: string; roles: { slug: RoleSlug } | Array<{ slug: RoleSlug }> | null }>) {
+  for (const rl of (roleLinksRes.data || []) as Array<{ role_id: string; roles: { slug: RoleSlug } | Array<{ slug: RoleSlug }> | null }>) {
     roleIds.push(rl.role_id);
     const slug = Array.isArray(rl.roles) ? rl.roles[0]?.slug : rl.roles?.slug;
     if (slug) roles.push(slug);
   }
 
   let permissions: string[] = [];
-  if (roleIds.length > 0) {
+  // Wave 2: only fetch role_permissions when user isn't an exec/advisor with explicit scoped perms
+  const execEntry = gov.orgHierarchy.find(
+    (m) => m.email && m.email.toLowerCase() === String(user.email).toLowerCase()
+  );
+  const advisorEntry =
+    !execEntry && !roles.includes("super_admin")
+      ? gov.advisors.find(
+          (a) =>
+            (a.userId && a.userId === user.id) ||
+            (a.email && a.email.toLowerCase() === String(user.email).toLowerCase())
+        )
+      : undefined;
+
+  if (execEntry && !roles.includes("super_admin") && Array.isArray(execEntry.permissions)) {
+    permissions = Array.from(new Set(execEntry.permissions));
+  } else if (advisorEntry) {
+    const allowedAdvisorPerms = new Set(["finance.view"]);
+    permissions = Array.isArray(advisorEntry.permissions)
+      ? Array.from(new Set(advisorEntry.permissions.filter((p) => allowedAdvisorPerms.has(p))))
+      : [];
+  } else if (roleIds.length > 0) {
     const { data: permLinks } = await sb
       .from("role_permissions")
       .select("permissions(code)")
@@ -116,98 +252,25 @@ async function hydrateFromSupabase(userId: string): Promise<SessionUser | null> 
     permissions = Array.from(set);
   }
 
-  const { data: orgOwner } = await sb
-    .from("operator_organisations")
-    .select("id")
-    .eq("owner_user_id", user.id)
-    .is("deleted_at", null)
-    .limit(1)
-    .maybeSingle();
+  const orgId: string | null = orgOwnerRes.data?.id ?? orgMemberRes.data?.organisation_id ?? null;
 
-  let orgId: string | null = orgOwner?.id ?? null;
-  if (!orgId) {
-    const { data: om } = await sb
-      .from("organisation_members")
-      .select("organisation_id")
-      .eq("user_id", user.id)
-      .limit(1)
-      .maybeSingle();
-    orgId = om?.organisation_id ?? null;
-  }
-
-  const { data: prof } = await sb
-    .from("professional_profiles")
-    .select("id")
-    .eq("user_id", user.id)
-    .is("deleted_at", null)
-    .limit(1)
-    .maybeSingle();
-
-  // Apply 5-level executive hierarchy metadata & scoped permissions if configured
   let hierarchyLevel = 5;
   let executiveTitle: string | null = null;
   let department: string | null = null;
   let reportsTo: string | null = null;
-
-  const { data: hierarchyRow } = await sb
-    .from("system_settings")
-    .select("value_json")
-    .eq("key", "org_hierarchy")
-    .maybeSingle();
-
-  const members = (hierarchyRow?.value_json as { members?: Array<{ email: string | null; roleKey: string; title: string; level: number; department: string; reportsTo: string | null; permissions: string[] }> } | null)?.members || [];
-  const execEntry = members.find(
-    (m) => m.email && m.email.toLowerCase() === String(user.email).toLowerCase()
-  );
-
   let isAdvisor = false;
+
   if (execEntry) {
     hierarchyLevel = execEntry.level;
     executiveTitle = execEntry.title;
     department = execEntry.department;
     reportsTo = execEntry.reportsTo;
-    if (!roles.includes("super_admin") && Array.isArray(execEntry.permissions)) {
-      permissions = Array.from(new Set(execEntry.permissions));
-    }
-  } else if (!roles.includes("super_admin")) {
-    // Check Advisory Board registry (strictly read-only, non-executive seats)
-    const { data: advisorRow } = await sb
-      .from("system_settings")
-      .select("value_json")
-      .eq("key", "advisory_board")
-      .maybeSingle();
-
-    const advisors =
-      (
-        advisorRow?.value_json as {
-          advisors?: Array<{
-            userId?: string;
-            email: string;
-            title?: string;
-            specialty?: string;
-            permissions?: string[];
-          }>;
-        } | null
-      )?.advisors || [];
-
-    const advisorEntry = advisors.find(
-      (a) =>
-        (a.userId && a.userId === user.id) ||
-        (a.email && a.email.toLowerCase() === String(user.email).toLowerCase())
-    );
-
-    if (advisorEntry) {
-      isAdvisor = true;
-      hierarchyLevel = 4;
-      executiveTitle = advisorEntry.title || "Strategic Advisor";
-      department = "Advisory Board";
-      reportsTo = "CEO";
-      // Strictly whitelist only read-only advisor permissions (never inherit admin_staff write perms)
-      const allowedAdvisorPerms = new Set(["finance.view"]);
-      permissions = Array.isArray(advisorEntry.permissions)
-        ? Array.from(new Set(advisorEntry.permissions.filter((p) => allowedAdvisorPerms.has(p))))
-        : [];
-    }
+  } else if (advisorEntry) {
+    isAdvisor = true;
+    hierarchyLevel = 4;
+    executiveTitle = advisorEntry.title || "Strategic Advisor";
+    department = "Advisory Board";
+    reportsTo = "CEO";
   }
 
   const prefs = (user.notification_preferences || {}) as Record<string, unknown>;
@@ -217,7 +280,7 @@ async function hydrateFromSupabase(userId: string): Promise<SessionUser | null> 
       ? !mustChangePassword
       : Boolean(prefs.onboarding_completed);
 
-  return {
+  const sessionUser: SessionUser = {
     id: user.id,
     email: user.email,
     fullName: user.full_name,
@@ -227,7 +290,7 @@ async function hydrateFromSupabase(userId: string): Promise<SessionUser | null> 
     status: user.status as AccountStatus,
     emailVerified: Boolean(user.email_verified),
     organisationId: orgId,
-    professionalProfileId: prof?.id ?? null,
+    professionalProfileId: profRes.data?.id ?? null,
     hierarchyLevel,
     executiveTitle,
     department,
@@ -236,6 +299,9 @@ async function hydrateFromSupabase(userId: string): Promise<SessionUser | null> 
     mustChangePassword,
     onboardingCompleted,
   };
+
+  sessionCache.set(userId, { user: sessionUser, expiresAt: Date.now() + SESSION_CACHE_TTL_MS });
+  return sessionUser;
 }
 
 export function hydrateSessionUserSync(userId: string): SessionUser | null {

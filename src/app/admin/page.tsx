@@ -33,13 +33,12 @@ export default function AdminOverviewPage() {
   const [me, setMe] = useState<MeInfo | null>(null);
 
   useEffect(() => {
-    Promise.all([
-      fetch("/api/admin/overview").then((r) => r.json()),
-      fetch("/api/auth/me", { cache: "no-store" }).then((r) => r.json()),
-    ]).then(([ov, meData]) => {
-      setData(ov);
-      setMe(meData.user || null);
-    });
+    fetch("/api/admin/overview")
+      .then((r) => r.json())
+      .then((ov) => {
+        setData(ov);
+        setMe(ov.me || null);
+      });
   }, []);
 
   if (!data || !me) {

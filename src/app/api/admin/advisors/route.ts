@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { requireRoles, hashPassword } from "@/lib/auth/session";
+import { requireRoles, hashPassword, invalidateGovernanceCache } from "@/lib/auth/session";
 import { getSupabaseAdmin, formatSupabaseError } from "@/lib/supabase/admin";
 import { nowIso } from "@/lib/db/sqlite";
 import { logAudit } from "@/lib/audit";
@@ -104,6 +104,7 @@ async function saveAdvisors(
     });
     if (error) throw new Error(formatSupabaseError(error));
   }
+  invalidateGovernanceCache();
 }
 
 export async function GET() {

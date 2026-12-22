@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { requireRoles } from "@/lib/auth/session";
+import { requireRoles, invalidateSessionCache } from "@/lib/auth/session";
 import { getSupabaseAdmin, formatSupabaseError } from "@/lib/supabase/admin";
 import { logAudit } from "@/lib/audit";
 import { handleApiError } from "@/lib/api/errors";
@@ -168,6 +168,7 @@ export async function PATCH(req: Request) {
       return NextResponse.json({ error: formatSupabaseError(error) }, { status: 500 });
     }
 
+    invalidateSessionCache(user.id);
     await logAudit({
       actorUserId: user.id,
       action: "admin.profile_updated",
