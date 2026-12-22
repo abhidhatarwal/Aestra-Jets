@@ -18,6 +18,7 @@ html {
   scroll-behavior: smooth;
   background-color: #07140d;
   color: #f2eee3;
+  color-scheme: dark;
   overflow-x: clip;
 }
 
@@ -80,15 +81,49 @@ body {
   background: #c49a45;
 }
 
+/* Prevent iOS Safari native date/time pickers from overflowing mobile containers */
+.grid > * {
+  min-width: 0;
+}
+
+input[type="date"],
+input[type="datetime-local"],
+input[type="time"],
+input[type="month"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 2.625rem;
+  box-sizing: border-box;
+  line-height: 1.4;
+  text-align: left;
+}
+
+input[type="date"]::-webkit-date-and-time-value {
+  text-align: left;
+  min-height: 1.4em;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.86) sepia(0.28) saturate(0.9) hue-rotate(5deg);
+  opacity: 0.8;
+  cursor: pointer;
+}
+
 @layer components {
   .aestra-input {
-    @apply w-full bg-forest-deep border border-border-subtle text-ivory placeholder:text-ivory-subtle px-3.5 py-2.5 text-sm rounded-[2px] focus:outline-none focus:border-gold-antique transition-colors;
+    @apply block w-full min-w-0 max-w-full box-border bg-forest-deep border border-border-subtle text-ivory placeholder:text-ivory-subtle px-3.5 py-2.5 text-sm rounded-[2px] focus:outline-none focus:border-gold-antique transition-colors;
+  }
+  .aestra-card {
+    @apply bg-emerald-dark border border-border-subtle rounded-[2px] min-w-0;
   }
   .aestra-label {
     @apply block text-[11px] uppercase tracking-[0.16em] text-ivory-muted mb-1.5 font-medium;
-  }
-  .aestra-card {
-    @apply bg-emerald-dark border border-border-subtle rounded-[2px];
   }
   .aestra-btn-primary {
     @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-gold-antique text-forest-deep text-xs font-semibold uppercase tracking-[0.18em] rounded-[2px] hover:bg-gold-champagne transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
