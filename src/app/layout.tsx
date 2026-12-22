@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import "./globals.css";
 
@@ -17,10 +17,40 @@ const inter = Inter({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  themeColor: "#07140D",
+  width: "device-width",
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
-  title: "Aestra Jets — Redefining Aviation Workforce",
+  title: {
+    default: "Aestra Jets — Connecting Aviation's Finest",
+    template: "%s | Aestra Jets",
+  },
   description:
-    "Verified pilots. Verified crew. Global standards. Aestra Jets is a private aviation workforce marketplace connecting verified aviation professionals with discerning operators worldwide.",
+    "Connecting Aviation's Finest. Verified pilots. Verified crew. Global standards. Aestra Jets is a private aviation workforce marketplace connecting verified aviation professionals with discerning operators worldwide.",
+  applicationName: "Aestra Jets",
+  icons: {
+    icon: [
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: [{ url: "/icons/icon-192.png", sizes: "180x180", type: "image/png" }],
+    shortcut: "/favicon-32x32.png",
+  },
+  appleWebApp: {
+    capable: true,
+    title: "Aestra Jets",
+    statusBarStyle: "black-translucent",
+  },
+  openGraph: {
+    title: "Aestra Jets — Connecting Aviation's Finest",
+    description:
+      "Private aviation workforce marketplace connecting verified pilots, cabin crew, and aviation specialists with discerning operators.",
+    siteName: "Aestra Jets",
+    images: [{ url: "/images/aestra-logo.jpg", width: 1024, height: 1024, alt: "Aestra Jets Logo" }],
+  },
 };
 
 export default function RootLayout({

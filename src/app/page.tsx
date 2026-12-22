@@ -33,47 +33,47 @@ export default async function HomePage() {
 
       <main className="flex-1">
         {/* SECTION 1: CINEMATIC HERO */}
-        <section className="relative min-h-[88vh] flex items-center overflow-hidden border-b border-gold-antique/25">
+        <section className="relative min-h-[calc(100svh-5rem)] flex items-center overflow-hidden border-b border-gold-antique/25">
           <Image
             src={c.hero.imageUrl || "/images/hero-jet.jpg"}
             alt="Ultra-long-range business jet on tarmac at twilight"
             fill
             priority
-            className="object-cover object-center opacity-55"
+            className="object-cover object-right opacity-65"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-forest-deep/85 via-forest-deep/65 to-forest-deep" />
-          <div className="absolute inset-0 bg-gradient-to-r from-forest-deep/95 via-forest-deep/60 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-b from-forest-deep/80 via-forest-deep/55 to-forest-deep" />
+          <div className="absolute inset-0 bg-gradient-to-r from-forest-deep/95 via-forest-deep/55 to-transparent" />
 
-          <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-20 w-full">
-            <div className="luxury-frame max-w-3xl bg-forest-deep/55 backdrop-blur-[2px] p-8 sm:p-14">
-              <div className="flex items-center gap-4 mb-8">
-                <AestraLogo size="lg" />
-                <div>
+          <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-10 sm:py-12 lg:py-14 w-full">
+            <div className="luxury-frame max-w-2xl lg:max-w-[760px] bg-forest-deep/60 backdrop-blur-[2px] p-7 sm:p-10 lg:p-12">
+              <div className="flex items-center gap-4 mb-6">
+                <AestraLogo size="md" />
+                <div className="min-w-0">
                   <Eyebrow>{c.hero.eyebrow}</Eyebrow>
-                  <p className="text-xs text-ivory-muted tracking-[0.14em] mt-1">
+                  <p className="text-xs text-ivory-muted tracking-[0.12em] mt-1">
                     {c.hero.supportingTagline}
                   </p>
                 </div>
               </div>
 
-              <h1 className="font-serif text-4xl sm:text-6xl lg:text-[64px] font-light leading-[1.05] text-ivory tracking-[-0.01em]">
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-[58px] font-light leading-[1.06] text-ivory tracking-[-0.01em]">
                 {c.hero.headline}
               </h1>
 
-              <p className="mt-6 text-base sm:text-lg text-ivory-muted font-light leading-relaxed max-w-2xl">
+              <p className="mt-5 text-sm sm:text-base lg:text-lg text-ivory-muted font-light leading-relaxed max-w-2xl">
                 {c.hero.subtitle}
               </p>
 
-              <p className="mt-6 font-serif italic text-gold-metallic text-lg sm:text-xl">
+              <p className="mt-5 font-serif italic text-gold-metallic text-base sm:text-lg lg:text-xl">
                 &ldquo;{c.hero.quote}&rdquo;
               </p>
 
-              <div className="mt-10 flex flex-col sm:flex-row gap-4">
-                <Link href="/register?role=operator" className="aestra-btn-primary">
+              <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap lg:flex-nowrap gap-3.5">
+                <Link href="/register?role=operator" className="aestra-btn-primary sm:whitespace-nowrap">
                   {c.hero.primaryCta}
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 shrink-0" />
                 </Link>
-                <Link href="/register?role=professional" className="aestra-btn-secondary">
+                <Link href="/register?role=professional" className="aestra-btn-secondary sm:whitespace-nowrap">
                   {c.hero.secondaryCta}
                 </Link>
               </div>

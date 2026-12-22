@@ -45,8 +45,8 @@ export function AestraLogo({
           <span className="font-serif text-xl tracking-[0.08em] text-ivory font-medium">
             Aestra <span className="text-gold-metallic">Jets</span>
           </span>
-          <span className="text-[9px] uppercase tracking-[0.26em] text-ivory-muted mt-1">
-            Aviation Workforce
+          <span className="text-[9px] uppercase tracking-[0.2em] text-ivory-muted mt-1 whitespace-nowrap">
+            Connecting Aviation&rsquo;s Finest
           </span>
         </span>
       )}
