@@ -8,6 +8,7 @@ import { handleApiError } from "@/lib/api/errors";
 const updateProfileSchema = z.object({
   fullName: z.string().trim().min(2, "Full name is required.").max(120),
   phone: z.string().trim().max(40).optional().nullable(),
+  birthday: z.string().trim().max(20).optional().nullable(),
   timezone: z.string().trim().max(80).optional().default("UTC"),
   preferredLanguage: z.string().trim().max(16).optional().default("en"),
   notificationPreferences: z
@@ -88,6 +89,8 @@ export async function GET() {
         email: dbUser.email,
         fullName: dbUser.full_name,
         phone: dbUser.phone || "",
+        birthday:
+          (dbUser.notification_preferences as { date_of_birth?: string } | null)?.date_of_birth || "",
         avatarUrl: dbUser.avatar_url || null,
         status: dbUser.status,
         emailVerified: Boolean(dbUser.email_verified),
@@ -122,6 +125,23 @@ export async function PATCH(req: Request) {
     const parsed = updateProfileSchema.parse(await req.json());
     const sb = getSupabaseAdmin();
 
+    const { data: existingPrefs } = await sb
+      .from("users")
+      .select("notification_preferences")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    const mergedPrefs = {
+      ...((existingPrefs?.notification_preferences as Record<string, unknown>) || {
+        email: true,
+        in_app: true,
+        sms: false,
+        expiry_reminders: true,
+      }),
+      ...(parsed.notificationPreferences || {}),
+      date_of_birth: parsed.birthday || null,
+    };
+
     const { error } = await sb
       .from("users")
       .update({
@@ -129,9 +149,7 @@ export async function PATCH(req: Request) {
         phone: parsed.phone || null,
         timezone: parsed.timezone,
         preferred_language: parsed.preferredLanguage,
-        ...(parsed.notificationPreferences
-          ? { notification_preferences: parsed.notificationPreferences }
-          : {}),
+        notification_preferences: mergedPrefs,
       })
       .eq("id", user.id);
 

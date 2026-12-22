@@ -3,18 +3,18 @@
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { Eyebrow, GoldDivider, StatusBadge } from "@/components/ui/brand-primitives";
-import { formatDateTime, formatDate } from "@/lib/utils";
+import { formatDate, formatPermissionLabel } from "@/lib/utils";
 import {
   Mail,
   Phone,
   ShieldCheck,
   Building2,
-  Clock,
   Globe,
   UserCheck,
   Save,
   KeyRound,
   Users,
+  Cake,
 } from "lucide-react";
 
 interface AdminProfileData {
@@ -22,6 +22,7 @@ interface AdminProfileData {
   email: string;
   fullName: string;
   phone: string;
+  birthday: string;
   status: string;
   emailVerified: boolean;
   timezone: string;
@@ -32,9 +33,6 @@ interface AdminProfileData {
     sms?: boolean;
     expiry_reminders?: boolean;
   };
-  lastLoginAt: string | null;
-  createdAt: string;
-  updatedAt: string;
   level: number;
   designation: string;
   department: string;
@@ -56,6 +54,7 @@ export default function AdminProfilePage() {
   const [form, setForm] = useState({
     fullName: "",
     phone: "",
+    birthday: "",
     timezone: "UTC",
     preferredLanguage: "en",
     emailNotif: true,
@@ -79,6 +78,7 @@ export default function AdminProfilePage() {
     setForm({
       fullName: p.fullName || "",
       phone: p.phone || "",
+      birthday: p.birthday || "",
       timezone: p.timezone || "UTC",
       preferredLanguage: p.preferredLanguage || "en",
       emailNotif: p.notificationPreferences?.email !== false,
@@ -103,6 +103,7 @@ export default function AdminProfilePage() {
       body: JSON.stringify({
         fullName: form.fullName,
         phone: form.phone,
+        birthday: form.birthday,
         timezone: form.timezone,
         preferredLanguage: form.preferredLanguage,
         notificationPreferences: {
@@ -145,7 +146,7 @@ export default function AdminProfilePage() {
       {msg && <p className="text-xs text-gold-champagne border border-gold-antique/45 bg-gold-antique/10 px-4 py-2.5 rounded-[2px]">{msg}</p>}
       {err && <p className="text-xs text-red-200 border border-red-800/60 bg-red-950/50 px-4 py-2.5 rounded-[2px]">{err}</p>}
 
-      {/* Executive Identity Header Card */}
+      {/* Executive Identity Header Card — Designation only on right */}
       <div className="luxury-frame bg-emerald-dark p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="flex items-center gap-5 min-w-0">
           <div className="h-16 w-16 sm:h-20 sm:w-20 shrink-0 rounded-full border border-gold-antique bg-gold-antique/15 text-gold-champagne flex items-center justify-center font-serif text-2xl sm:text-3xl">
@@ -154,7 +155,7 @@ export default function AdminProfilePage() {
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2.5 mb-1">
               <span className="text-[10px] uppercase tracking-[0.2em] text-gold-metallic font-semibold">
-                Level {profile.level} · {profile.designation}
+                Level {profile.level}
               </span>
               <StatusBadge status={profile.status} />
             </div>
@@ -163,15 +164,11 @@ export default function AdminProfilePage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 text-xs border-t md:border-t-0 md:border-l border-border-subtle pt-4 md:pt-0 md:pl-6 shrink-0">
-          <div>
-            <p className="text-[10px] uppercase tracking-[0.14em] text-ivory-subtle">Member Since</p>
-            <p className="text-ivory mt-1 tabular-nums">{formatDate(profile.createdAt)}</p>
-          </div>
-          <div>
-            <p className="text-[10px] uppercase tracking-[0.14em] text-ivory-subtle">Last Login</p>
-            <p className="text-ivory mt-1 tabular-nums">{formatDateTime(profile.lastLoginAt)}</p>
-          </div>
+        <div className="border-t md:border-t-0 md:border-l border-border-subtle pt-4 md:pt-0 md:pl-8 shrink-0 md:text-right">
+          <p className="text-[10px] uppercase tracking-[0.18em] text-ivory-subtle">Designation</p>
+          <p className="font-serif text-2xl sm:text-3xl text-gold-champagne mt-1">
+            {profile.designation}
+          </p>
         </div>
       </div>
 
@@ -202,16 +199,17 @@ export default function AdminProfilePage() {
               />
             </div>
             <div>
-              <label className="aestra-label">Official Email (Locked)</label>
-              <input className="aestra-input opacity-70 cursor-not-allowed" value={profile.email} readOnly />
+              <label className="aestra-label">Birthday</label>
+              <input
+                type="date"
+                className="aestra-input"
+                value={form.birthday}
+                onChange={(e) => setForm({ ...form, birthday: e.target.value })}
+              />
             </div>
             <div>
-              <label className="aestra-label">Designation / Level (Locked)</label>
-              <input
-                className="aestra-input opacity-70 cursor-not-allowed"
-                value={`Level ${profile.level} — ${profile.designation}`}
-                readOnly
-              />
+              <label className="aestra-label">Official Email (Locked)</label>
+              <input className="aestra-input opacity-70 cursor-not-allowed" value={profile.email} readOnly />
             </div>
             <div>
               <label className="aestra-label">Timezone</label>
@@ -293,6 +291,10 @@ export default function AdminProfilePage() {
                 <div><p className="text-ivory-subtle uppercase tracking-[0.12em] text-[10px]">Phone</p><p className="text-ivory mt-0.5">{profile.phone || "Not added yet"}</p></div>
               </div>
               <div className="flex items-start gap-3">
+                <Cake className="w-4 h-4 text-gold-metallic shrink-0 mt-0.5" />
+                <div><p className="text-ivory-subtle uppercase tracking-[0.12em] text-[10px]">Birthday</p><p className="text-ivory mt-0.5 tabular-nums">{profile.birthday ? formatDate(profile.birthday) : "Not added yet"}</p></div>
+              </div>
+              <div className="flex items-start gap-3">
                 <ShieldCheck className="w-4 h-4 text-gold-metallic shrink-0 mt-0.5" />
                 <div>
                   <p className="text-ivory-subtle uppercase tracking-[0.12em] text-[10px]">Reports To</p>
@@ -304,10 +306,6 @@ export default function AdminProfilePage() {
               <div className="flex items-start gap-3">
                 <Globe className="w-4 h-4 text-gold-metallic shrink-0 mt-0.5" />
                 <div><p className="text-ivory-subtle uppercase tracking-[0.12em] text-[10px]">Email Verified</p><p className="text-ivory mt-0.5">{profile.emailVerified ? "Verified" : "Pending Verification"}</p></div>
-              </div>
-              <div className="flex items-start gap-3">
-                <Clock className="w-4 h-4 text-gold-metallic shrink-0 mt-0.5" />
-                <div><p className="text-ivory-subtle uppercase tracking-[0.12em] text-[10px]">Account ID</p><p className="text-ivory-muted font-mono text-[11px] mt-0.5 break-all">{profile.id}</p></div>
               </div>
             </div>
           </div>
@@ -331,7 +329,7 @@ export default function AdminProfilePage() {
         </div>
       </div>
 
-      {/* Assigned Permissions List */}
+      {/* Assigned Permissions List — dot-free human labels */}
       <div className="aestra-card p-6 sm:p-8 space-y-4">
         <h3 className="font-serif text-2xl text-ivory border-b border-border-subtle pb-3">
           Assigned Roles &amp; Permissions ({profile.permissions.length})
@@ -339,7 +337,9 @@ export default function AdminProfilePage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
           {profile.permissions.map((perm) => (
             <div key={perm.code} className="border border-border-subtle bg-forest-deep p-4 rounded-[2px]">
-              <p className="text-[11px] uppercase tracking-[0.12em] text-gold-champagne font-medium">{perm.code}</p>
+              <p className="text-[11px] uppercase tracking-[0.12em] text-gold-champagne font-medium">
+                {formatPermissionLabel(perm.code)}
+              </p>
               <p className="text-xs text-ivory-muted mt-1 leading-relaxed">{perm.description}</p>
             </div>
           ))}

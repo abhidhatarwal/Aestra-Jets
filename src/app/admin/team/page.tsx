@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { Eyebrow, GoldDivider } from "@/components/ui/brand-primitives";
+import { formatPermissionLabel } from "@/lib/utils";
 import { ShieldCheck, Users, Building2, User, ChevronDown } from "lucide-react";
 
 interface Member {
@@ -117,7 +118,7 @@ export default function AdminTeamPage() {
                   key={p}
                   className="px-2 py-1 text-[10px] uppercase tracking-[0.08em] bg-forest-deep border border-gold-antique/30 text-ivory rounded-[2px]"
                 >
-                  {p}
+                  {formatPermissionLabel(p)}
                 </span>
               ))}
             </div>

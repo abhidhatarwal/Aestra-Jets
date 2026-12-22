@@ -55,6 +55,26 @@ export function humanizeStatus(status: string): string {
     .replace(/\b\w/g, (m) => m.toUpperCase());
 }
 
+const PERMISSION_LABELS: Record<string, string> = {
+  "users.manage": "Users Manage",
+  "roles.manage": "Roles Manage",
+  "verifications.review": "Verifications Review",
+  "operators.verify": "Operators Verify",
+  "marketplace.moderate": "Marketplace Moderate",
+  "finance.view": "Finance View",
+  "finance.manage": "Finance Manage",
+  "cms.manage": "Website Manage",
+  "settings.manage": "Settings Manage",
+  "audit.view": "Audit View",
+};
+
+export function formatPermissionLabel(code: string): string {
+  if (PERMISSION_LABELS[code]) return PERMISSION_LABELS[code];
+  return code
+    .replace(/[._]/g, " ")
+    .replace(/\b\w/g, (m) => m.toUpperCase());
+}
+
 export function generateReference(prefix: string): string {
   const yr = new Date().getFullYear();
   const rand = Math.random().toString(36).substring(2, 7).toUpperCase();
