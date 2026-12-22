@@ -4,6 +4,7 @@ import { requireRoles } from "@/lib/auth/session";
 import { getSupabaseAdmin, formatSupabaseError } from "@/lib/supabase/admin";
 import { nowIso } from "@/lib/db/sqlite";
 import { handleApiError } from "@/lib/api/errors";
+import { sendCompanyUpdateEmail } from "@/lib/email/resend";
 
 const GROUP_SUBJECT = "[INTERNAL_GROUP] Company Updates";
 const DM_PREFIX = "[INTERNAL_DM] ";
@@ -469,6 +470,21 @@ export async function POST(req: Request) {
           is_read: false,
         }))
       );
+
+      // Email entire team + Advisory Board for official Company Updates group posts (non-blocking)
+      if (isGroup) {
+        const recipientEmails = directory
+          .filter((m) => recipientIds.includes(m.id))
+          .map((m) => m.email);
+        const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://www.aestrajets.com";
+        sendCompanyUpdateEmail({
+          to: recipientEmails,
+          senderName: user.fullName,
+          senderTitle: user.executiveTitle || "Leadership",
+          messagePreview: parsed.body,
+          conversationUrl: `${appUrl}/admin/messages?c=${conv.id}`,
+        }).catch(() => {});
+      }
     }
 
     return NextResponse.json({ ok: true, messageId: message.id, createdAt: message.created_at });

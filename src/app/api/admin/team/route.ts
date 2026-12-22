@@ -6,6 +6,7 @@ import { getSupabaseAdmin, formatSupabaseError } from "@/lib/supabase/admin";
 import { nowIso } from "@/lib/db/sqlite";
 import { logAudit } from "@/lib/audit";
 import { handleApiError, clientIp } from "@/lib/api/errors";
+import { sendOnboardingCredentialsEmail } from "@/lib/email/resend";
 
 interface HierarchyMember {
   email: string | null;
@@ -325,8 +326,18 @@ export async function POST(req: Request) {
       userAgent: req.headers.get("user-agent"),
     });
 
+    const emailResult = await sendOnboardingCredentialsEmail({
+      to: email,
+      fullName: displayName,
+      title: targetSeat.title,
+      tempPassword,
+      isAdvisor: false,
+    });
+
     return NextResponse.json({
       ok: true,
+      emailSent: emailResult.sent,
+      emailSkipped: Boolean(emailResult.skipped),
       credentials: {
         title: targetSeat.title,
         email,

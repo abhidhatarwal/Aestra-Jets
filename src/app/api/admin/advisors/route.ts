@@ -6,6 +6,7 @@ import { getSupabaseAdmin, formatSupabaseError } from "@/lib/supabase/admin";
 import { nowIso } from "@/lib/db/sqlite";
 import { logAudit } from "@/lib/audit";
 import { handleApiError, clientIp } from "@/lib/api/errors";
+import { sendOnboardingCredentialsEmail } from "@/lib/email/resend";
 import type { AdvisorMember } from "@/types";
 
 const ADVISORY_KEY = "advisory_board";
@@ -281,8 +282,18 @@ export async function POST(req: Request) {
       userAgent: req.headers.get("user-agent"),
     });
 
+    const emailResult = await sendOnboardingCredentialsEmail({
+      to: email,
+      fullName: parsed.fullName,
+      title: advisor.title,
+      tempPassword,
+      isAdvisor: true,
+    });
+
     return NextResponse.json({
       ok: true,
+      emailSent: emailResult.sent,
+      emailSkipped: Boolean(emailResult.skipped),
       advisor,
       credentials: {
         title: advisor.title,
@@ -417,8 +428,18 @@ export async function PATCH(req: Request) {
       userAgent: req.headers.get("user-agent"),
     });
 
+    const emailResult = await sendOnboardingCredentialsEmail({
+      to: dbUser.email,
+      fullName: dbUser.full_name,
+      title: target.title,
+      tempPassword,
+      isAdvisor: true,
+    });
+
     return NextResponse.json({
       ok: true,
+      emailSent: emailResult.sent,
+      emailSkipped: Boolean(emailResult.skipped),
       credentials: {
         title: target.title,
         email: dbUser.email,
