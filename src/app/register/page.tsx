@@ -19,6 +19,7 @@ function RegisterForm() {
     phone: "",
     password: "",
     professionalCategory: "captain",
+    customRole: "",
     companyName: "",
     organisationType: "charter_operator",
     country: "",
@@ -152,21 +153,42 @@ function RegisterForm() {
           </div>
 
           {role === "professional" ? (
-            <div>
-              <label className="aestra-label">Primary Category *</label>
-              <select
-                className="aestra-input"
-                value={form.professionalCategory}
-                onChange={(e) => setForm({ ...form, professionalCategory: e.target.value })}
-              >
-                <option value="captain">Captain</option>
-                <option value="first_officer">First Officer</option>
-                <option value="second_officer">Second Officer</option>
-                <option value="senior_cabin_crew">Senior Cabin Crew</option>
-                <option value="cabin_crew">Cabin Crew</option>
-                <option value="flight_instructor">Flight Instructor</option>
-                <option value="other">Other Aviation Specialist</option>
-              </select>
+            <div className="space-y-4">
+              <div>
+                <label className="aestra-label">Primary Category *</label>
+                <select
+                  className="aestra-input"
+                  value={form.professionalCategory}
+                  onChange={(e) =>
+                    setForm({
+                      ...form,
+                      professionalCategory: e.target.value,
+                      ...(e.target.value !== "other" ? { customRole: "" } : {}),
+                    })
+                  }
+                >
+                  <option value="captain">Captain</option>
+                  <option value="first_officer">First Officer</option>
+                  <option value="second_officer">Second Officer</option>
+                  <option value="senior_cabin_crew">Senior Cabin Crew</option>
+                  <option value="cabin_crew">Cabin Crew</option>
+                  <option value="flight_instructor">Flight Instructor</option>
+                  <option value="other">Other Aviation Specialist</option>
+                </select>
+              </div>
+              {form.professionalCategory === "other" && (
+                <div>
+                  <label className="aestra-label">Specify Your Role *</label>
+                  <input
+                    className="aestra-input"
+                    required
+                    maxLength={120}
+                    placeholder="e.g., Flight Engineer, Flight Dispatcher, Aviation Technician"
+                    value={form.customRole}
+                    onChange={(e) => setForm({ ...form, customRole: e.target.value })}
+                  />
+                </div>
+              )}
             </div>
           ) : (
             <div className="space-y-4">
@@ -185,7 +207,13 @@ function RegisterForm() {
                   <select
                     className="aestra-input"
                     value={form.organisationType}
-                    onChange={(e) => setForm({ ...form, organisationType: e.target.value })}
+                    onChange={(e) =>
+                      setForm({
+                        ...form,
+                        organisationType: e.target.value,
+                        ...(e.target.value !== "other" ? { customRole: "" } : {}),
+                      })
+                    }
                   >
                     <option value="charter_operator">Charter Operator</option>
                     <option value="private_aircraft_owner">Private Aircraft Owner</option>
@@ -207,6 +235,19 @@ function RegisterForm() {
                   />
                 </div>
               </div>
+              {form.organisationType === "other" && (
+                <div>
+                  <label className="aestra-label">Specify Organisation Role / Type *</label>
+                  <input
+                    className="aestra-input"
+                    required
+                    maxLength={120}
+                    placeholder="e.g., Aviation Consultancy, Ferry Operations, Ground Support"
+                    value={form.customRole}
+                    onChange={(e) => setForm({ ...form, customRole: e.target.value })}
+                  />
+                </div>
+              )}
             </div>
           )}
 

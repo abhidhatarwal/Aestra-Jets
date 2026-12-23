@@ -18,6 +18,7 @@ import { PublicHeader } from "@/components/layout/public-header";
 import { PublicFooter } from "@/components/layout/public-footer";
 import { AestraLogo, Eyebrow, GoldDivider } from "@/components/ui/brand-primitives";
 import { loadHomepageContent } from "@/lib/cms/load-homepage";
+import { BENEFITS_COLUMNS } from "@/lib/cms/defaults";
 
 export const dynamic = "force-dynamic";
 
@@ -198,7 +199,7 @@ export default async function HomePage() {
               {c.trustSplit.body}
             </p>
             <div>
-              <Link href="/safety" className="aestra-btn-secondary">
+              <Link href="/about#safety" className="aestra-btn-secondary">
                 {c.trustSplit.ctaLabel}
               </Link>
             </div>
@@ -230,6 +231,46 @@ export default async function HomePage() {
                   </div>
                 );
               })}
+            </div>
+          </div>
+        </section>
+
+        {/* FOR PILOTS & CABIN CREW (Integrated from Crew page) */}
+        <section id="crew" className="py-24 bg-forest-surface border-b border-border-subtle scroll-mt-20">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-6 space-y-5">
+              <Eyebrow>For Pilots &amp; Cabin Crew</Eyebrow>
+              <h2 className="font-serif text-3xl sm:text-5xl font-light text-ivory leading-tight">
+                Fly Further, On Your Own Terms.
+              </h2>
+              <GoldDivider className="my-5" />
+              <p className="text-base text-ivory-muted leading-relaxed max-w-xl">
+                Manage your licences, aircraft type ratings, medical certificates, and availability
+                calendar inside a single discreet portal built for business aviation professionals.
+                Sensitive documents and licence numbers are never exposed publicly.
+              </p>
+              <div className="pt-3 flex flex-wrap gap-4">
+                <Link href="/register?role=professional" className="aestra-btn-primary">
+                  Create Crew Profile
+                </Link>
+                <Link href="/login" className="aestra-btn-secondary">
+                  Crew Portal Sign In
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 luxury-frame bg-emerald-dark p-8 sm:p-10">
+              <h3 className="font-serif text-2xl sm:text-3xl text-ivory mb-6">
+                Built Around Your Career
+              </h3>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-ivory-muted">
+                {BENEFITS_COLUMNS[1].items.map((item) => (
+                  <li key={item} className="flex items-center gap-3">
+                    <span className="text-gold-antique shrink-0">◆</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>

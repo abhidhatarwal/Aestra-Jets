@@ -43,13 +43,14 @@ export async function GET() {
   try {
     const user = await requireRoles(["super_admin", "admin_staff"]);
     const allowed =
+      Boolean(user.isAdvisor) ||
       user.roles.includes("super_admin") ||
       user.hierarchyLevel === 1 ||
       user.hierarchyLevel === 2 ||
       user.hierarchyLevel === 3;
     if (!allowed) {
       return NextResponse.json(
-        { error: "Organisation Chart access is restricted to CEO, COO, and VP Ops." },
+        { error: "Organisation Chart access is restricted to CEO, COO, VP Ops, and Advisory Board." },
         { status: 403 }
       );
     }
@@ -96,13 +97,21 @@ export async function GET() {
     });
 
     const canManageTeam =
-      user.roles.includes("super_admin") || user.permissions.includes("roles.manage");
+      !user.isAdvisor &&
+      (user.roles.includes("super_admin") || user.permissions.includes("roles.manage"));
+    const canSendEmail =
+      !user.isAdvisor &&
+      (user.roles.includes("super_admin") ||
+        user.hierarchyLevel === 1 ||
+        user.hierarchyLevel === 2 ||
+        user.hierarchyLevel === 3);
 
     return NextResponse.json({
       maxActiveCoo: val.maxActiveCoo ?? 1,
       members: enrichedMembers,
       updatedAt: val.updatedAt ?? null,
       canManageTeam,
+      canSendEmail,
       level5Counts: {
         professionals: profCount ?? 0,
         operators: opCount ?? 0,

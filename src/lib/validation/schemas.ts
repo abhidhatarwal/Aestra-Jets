@@ -38,6 +38,7 @@ export const registerSchema = z.object({
       "other",
     ])
     .optional(),
+  customRole: z.string().trim().max(120).optional(),
 });
 
 export const loginSchema = z.object({

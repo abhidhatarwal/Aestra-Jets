@@ -69,6 +69,17 @@ export async function POST(req: Request) {
       const authUserId = authCreated.user.id;
       const passwordHash = await hashPassword(parsed.password);
 
+      const customRole = parsed.customRole?.trim() || null;
+      if (
+        (parsed.role === "professional" && parsed.professionalCategory === "other" && !customRole) ||
+        (parsed.role === "operator" && parsed.organisationType === "other" && !customRole)
+      ) {
+        return NextResponse.json(
+          { error: "Please specify your role when selecting Other." },
+          { status: 400 }
+        );
+      }
+
       // 3. Create public.users row
       const { data: userRow, error: userErr } = await sb
         .from("users")
@@ -80,6 +91,9 @@ export async function POST(req: Request) {
           phone: parsed.phone || null,
           status: "active",
           email_verified: true,
+          ...(customRole
+            ? { notification_preferences: { email: true, in_app: true, sms: false, expiry_reminders: true, custom_role: customRole } }
+            : {}),
         })
         .select("id")
         .single();
@@ -102,6 +116,7 @@ export async function POST(req: Request) {
         await sb.from("professional_profiles").insert({
           user_id: userId,
           category: parsed.professionalCategory || "captain",
+          headline: parsed.professionalCategory === "other" ? customRole : null,
           verification_status: "draft",
           availability_status: "available",
           profile_completion_pct: 15,

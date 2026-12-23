@@ -28,7 +28,7 @@ export const ADMIN_NAV_RULES: AdminRouteRule[] = [
     href: "/admin/team",
     label: "Org Chart & Team",
     icon: "org",
-    allowed: (u) => !u.isAdvisor && (isLevel1Or2(u) || u.hierarchyLevel === 3),
+    allowed: (u) => Boolean(u.isAdvisor) || isLevel1Or2(u) || u.hierarchyLevel === 3,
   },
   {
     href: "/admin/verifications",

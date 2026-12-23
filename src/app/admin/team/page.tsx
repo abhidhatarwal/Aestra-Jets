@@ -46,6 +46,7 @@ export default function AdminTeamPage() {
   const [members, setMembers] = useState<Member[]>([]);
   const [counts, setCounts] = useState({ professionals: 0, operators: 0 });
   const [canManageTeam, setCanManageTeam] = useState(false);
+  const [canSendEmail, setCanSendEmail] = useState(false);
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -74,6 +75,7 @@ export default function AdminTeamPage() {
         setMembers(d.members || []);
         setCounts(d.level5Counts || { professionals: 0, operators: 0 });
         setCanManageTeam(Boolean(d.canManageTeam));
+        setCanSendEmail(Boolean(d.canSendEmail));
       }
     } finally {
       setLoading(false);
@@ -212,7 +214,7 @@ export default function AdminTeamPage() {
                 {vacant ? "Assign & Set Temp Password" : "Reset Onboarding"}
               </button>
             )}
-            {m.email && (
+            {canSendEmail && m.email && (
               <button
                 type="button"
                 onClick={() => {
@@ -384,7 +386,7 @@ export default function AdminTeamPage() {
                   <th className="p-4">Email</th>
                   <th className="p-4">Status</th>
                   <th className="p-4">Reports To</th>
-                  <th className="p-4 text-right">Mail</th>
+                  {canSendEmail && <th className="p-4 text-right">Mail</th>}
                 </tr>
               </thead>
               <tbody className="divide-y divide-border-subtle">
@@ -416,23 +418,25 @@ export default function AdminTeamPage() {
                       )}
                     </td>
                     <td className="p-4 text-ivory-subtle">{m.reportsTo || "Executive Owner"}</td>
-                    <td className="p-4 text-right">
-                      {m.email ? (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setEmailTarget({ to: m.email || "", recipientLabel: m.title });
-                            setEmailOpen(true);
-                          }}
-                          title={`Email ${m.title}`}
-                          className="p-1.5 border border-border-subtle rounded-[2px] text-ivory-muted hover:text-gold-champagne hover:border-gold-antique/50 transition-colors"
-                        >
-                          <Mail className="w-3.5 h-3.5" />
-                        </button>
-                      ) : (
-                        <span className="text-ivory-subtle">—</span>
-                      )}
-                    </td>
+                    {canSendEmail && (
+                      <td className="p-4 text-right">
+                        {m.email ? (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setEmailTarget({ to: m.email || "", recipientLabel: m.title });
+                              setEmailOpen(true);
+                            }}
+                            title={`Email ${m.title}`}
+                            className="p-1.5 border border-border-subtle rounded-[2px] text-ivory-muted hover:text-gold-champagne hover:border-gold-antique/50 transition-colors"
+                          >
+                            <Mail className="w-3.5 h-3.5" />
+                          </button>
+                        ) : (
+                          <span className="text-ivory-subtle">—</span>
+                        )}
+                      </td>
+                    )}
                   </tr>
                 ))}
               </tbody>

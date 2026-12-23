@@ -51,8 +51,8 @@ export function PublicFooter({
             <ul className="space-y-2.5 text-xs">
               <li><Link href="/about" className="hover:text-ivory transition-colors">About Aestra Jets</Link></li>
               <li><Link href="/services" className="hover:text-ivory transition-colors">Our Services</Link></li>
-              <li><Link href="/how-it-works" className="hover:text-ivory transition-colors">How It Works</Link></li>
-              <li><Link href="/safety" className="hover:text-ivory transition-colors">Safety & Verification</Link></li>
+              <li><Link href="/about#how-it-works" className="hover:text-ivory transition-colors">How It Works</Link></li>
+              <li><Link href="/about#safety" className="hover:text-ivory transition-colors">Safety &amp; Verification</Link></li>
               <li><Link href="/careers" className="hover:text-ivory transition-colors">Careers</Link></li>
               <li><Link href="/faq" className="hover:text-ivory transition-colors">FAQ</Link></li>
               <li><Link href="/contact" className="hover:text-ivory transition-colors">Contact Us</Link></li>
@@ -65,7 +65,7 @@ export function PublicFooter({
             </h4>
             <ul className="space-y-2.5 text-xs">
               <li><Link href="/operators" className="hover:text-ivory transition-colors">For Operators</Link></li>
-              <li><Link href="/professionals" className="hover:text-ivory transition-colors">For Pilots & Cabin Crew</Link></li>
+              <li><Link href="/#crew" className="hover:text-ivory transition-colors">For Pilots &amp; Cabin Crew</Link></li>
               <li><Link href="/register?role=operator" className="hover:text-ivory transition-colors">Register Organisation</Link></li>
               <li><Link href="/register?role=professional" className="hover:text-ivory transition-colors">Register as Crew</Link></li>
               <li><Link href="/login" className="hover:text-ivory transition-colors">Portal Sign In</Link></li>
