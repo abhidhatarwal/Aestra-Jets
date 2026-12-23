@@ -9,6 +9,7 @@ import {
   EmailComposerModal,
   type EmailComposerTarget,
 } from "@/components/admin/email-composer-modal";
+import { MemberProfileModal } from "@/components/admin/member-profile-modal";
 
 export default function AdminUsersPage() {
   const [users, setUsers] = useState<Array<Record<string, unknown>>>([]);
@@ -21,6 +22,7 @@ export default function AdminUsersPage() {
   const [err, setErr] = useState("");
   const [emailTarget, setEmailTarget] = useState<EmailComposerTarget | null>(null);
   const [emailOpen, setEmailOpen] = useState(false);
+  const [profileUserId, setProfileUserId] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     const [res, meRes] = await Promise.all([
@@ -133,8 +135,16 @@ export default function AdminUsersPage() {
             {filtered.map((u) => (
               <tr key={String(u.id)}>
                 <td className="p-4">
-                  <p className="text-ivory font-medium">{String(u.full_name)}</p>
-                  <p className="text-xs text-ivory-subtle">{String(u.email)}</p>
+                  <button
+                    type="button"
+                    onClick={() => setProfileUserId(String(u.id))}
+                    className="text-left group"
+                  >
+                    <p className="text-ivory font-medium group-hover:text-gold-champagne group-hover:underline transition-colors">
+                      {String(u.full_name)}
+                    </p>
+                    <p className="text-xs text-ivory-subtle">{String(u.email)}</p>
+                  </button>
                 </td>
                 <td className="p-4 text-xs text-gold-metallic uppercase tracking-[0.1em]">
                   {String(u.role_slugs || "—")
@@ -198,6 +208,12 @@ export default function AdminUsersPage() {
           setErr("");
           setMsg(summary);
         }}
+      />
+
+      <MemberProfileModal
+        userId={profileUserId}
+        onClose={() => setProfileUserId(null)}
+        onEmail={(email, fullName) => openEmail({ to: email, recipientLabel: fullName })}
       />
     </div>
   );

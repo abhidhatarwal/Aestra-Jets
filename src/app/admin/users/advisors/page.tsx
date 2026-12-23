@@ -21,6 +21,7 @@ import {
   EmailComposerModal,
   type EmailComposerTarget,
 } from "@/components/admin/email-composer-modal";
+import { MemberProfileModal } from "@/components/admin/member-profile-modal";
 
 interface AdvisorRow {
   userId: string;
@@ -88,6 +89,7 @@ export default function AdvisoryBoardPage() {
   const [copied, setCopied] = useState(false);
   const [emailOpen, setEmailOpen] = useState(false);
   const [emailTarget, setEmailTarget] = useState<EmailComposerTarget | null>(null);
+  const [profileUserId, setProfileUserId] = useState<string | null>(null);
 
   const [submitting, setSubmitting] = useState(false);
   const [modalErr, setModalErr] = useState("");
@@ -317,8 +319,16 @@ export default function AdvisoryBoardPage() {
               {advisors.map((a) => (
                 <tr key={a.userId}>
                   <td className="p-4">
-                    <p className="text-sm text-ivory font-medium">{a.fullName}</p>
-                    <p className="text-xs text-gold-champagne mt-0.5">{a.email}</p>
+                    <button
+                      type="button"
+                      onClick={() => setProfileUserId(a.userId)}
+                      className="text-left group"
+                    >
+                      <p className="text-sm text-ivory font-medium group-hover:text-gold-champagne group-hover:underline transition-colors">
+                        {a.fullName}
+                      </p>
+                      <p className="text-xs text-gold-champagne mt-0.5">{a.email}</p>
+                    </button>
                   </td>
                   <td className="p-4">
                     <p className="text-ivory">{a.title}</p>
@@ -774,6 +784,15 @@ export default function AdvisoryBoardPage() {
         target={emailTarget}
         onClose={() => setEmailOpen(false)}
         onSent={(summary) => setMsg(summary)}
+      />
+
+      <MemberProfileModal
+        userId={profileUserId}
+        onClose={() => setProfileUserId(null)}
+        onEmail={(email, fullName) => {
+          setEmailTarget({ to: email, recipientLabel: fullName, defaultFrom: "ceo@aestrajets.com" });
+          setEmailOpen(true);
+        }}
       />
     </div>
   );

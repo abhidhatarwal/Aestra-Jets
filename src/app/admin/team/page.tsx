@@ -19,8 +19,10 @@ import {
   EmailComposerModal,
   type EmailComposerTarget,
 } from "@/components/admin/email-composer-modal";
+import { MemberProfileModal } from "@/components/admin/member-profile-modal";
 
 interface Member {
+  userId?: string | null;
   email: string | null;
   fullName: string;
   roleKey: string;
@@ -60,6 +62,7 @@ export default function AdminTeamPage() {
   const [emailOpen, setEmailOpen] = useState(false);
   const [emailTarget, setEmailTarget] = useState<EmailComposerTarget | null>(null);
   const [mailMsg, setMailMsg] = useState("");
+  const [profileUserId, setProfileUserId] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -169,7 +172,20 @@ export default function AdminTeamPage() {
               {vacant ? "Vacant" : m.mustChangePassword ? "Setup Pending" : "Active"}
             </span>
           </div>
-          <h3 className="font-serif text-2xl text-ivory leading-snug">{m.title}</h3>
+          {m.userId ? (
+            <button
+              type="button"
+              onClick={() => setProfileUserId(m.userId || null)}
+              className="text-left group"
+              title={`View ${m.title}'s profile`}
+            >
+              <h3 className="font-serif text-2xl text-ivory group-hover:text-gold-champagne transition-colors leading-snug">
+                {m.title}
+              </h3>
+            </button>
+          ) : (
+            <h3 className="font-serif text-2xl text-ivory leading-snug">{m.title}</h3>
+          )}
           <p className="text-xs text-ivory-muted mt-0.5">{m.department}</p>
           <p className="text-xs text-gold-champagne mt-2.5 break-all">
             {m.email || "No email assigned yet"}
@@ -375,7 +391,19 @@ export default function AdminTeamPage() {
                 {members.map((m) => (
                   <tr key={m.roleKey}>
                     <td className="p-4 text-gold-champagne tabular-nums">L{m.level}</td>
-                    <td className="p-4 text-ivory font-medium">{m.title}</td>
+                    <td className="p-4 text-ivory font-medium">
+                      {m.userId ? (
+                        <button
+                          type="button"
+                          onClick={() => setProfileUserId(m.userId || null)}
+                          className="hover:text-gold-champagne hover:underline text-left transition-colors"
+                        >
+                          {m.title}
+                        </button>
+                      ) : (
+                        m.title
+                      )}
+                    </td>
                     <td className="p-4 text-ivory-muted">{m.department}</td>
                     <td className="p-4 text-ivory">{m.email || "— Vacant —"}</td>
                     <td className="p-4">
@@ -524,6 +552,15 @@ export default function AdminTeamPage() {
         target={emailTarget}
         onClose={() => setEmailOpen(false)}
         onSent={(summary) => setMailMsg(summary)}
+      />
+
+      <MemberProfileModal
+        userId={profileUserId}
+        onClose={() => setProfileUserId(null)}
+        onEmail={(email, fullName) => {
+          setEmailTarget({ to: email, recipientLabel: fullName });
+          setEmailOpen(true);
+        }}
       />
     </div>
   );

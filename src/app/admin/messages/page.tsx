@@ -12,7 +12,9 @@ import {
   Megaphone,
   ShieldAlert,
   Award,
+  User as UserIcon,
 } from "lucide-react";
+import { MemberProfileModal } from "@/components/admin/member-profile-modal";
 
 interface DirectoryMember {
   id: string;
@@ -75,6 +77,7 @@ function MessagesWorkspace() {
   const [sending, setSending] = useState(false);
   const [err, setErr] = useState("");
   const [mobileShowChat, setMobileShowChat] = useState(Boolean(initialConvParam));
+  const [profileUserId, setProfileUserId] = useState<string | null>(null);
   const endRef = useRef<HTMLDivElement | null>(null);
 
   const load = useCallback(async (convId?: string | null, silent = false) => {
@@ -196,17 +199,19 @@ function MessagesWorkspace() {
     const active = Boolean(dm && dm.id === activeConvId);
     const unread = dm?.unreadCount || 0;
     return (
-      <button
+      <div
         key={m.id}
-        type="button"
-        onClick={() => openDirectChat(m)}
-        className={`w-full text-left px-3 py-2.5 rounded-[2px] border transition-colors flex items-center justify-between gap-2.5 ${
+        className={`w-full px-3 py-2.5 rounded-[2px] border transition-colors flex items-center justify-between gap-2 ${
           active
             ? "bg-emerald-dark border-gold-antique/50 text-ivory"
             : "border-transparent hover:bg-forest-rich text-ivory-muted hover:text-ivory"
         }`}
       >
-        <div className="flex items-center gap-2.5 min-w-0">
+        <button
+          type="button"
+          onClick={() => openDirectChat(m)}
+          className="flex items-center gap-2.5 min-w-0 flex-1 text-left"
+        >
           <div
             className={`h-8 w-8 rounded-full shrink-0 flex items-center justify-center text-[10px] font-semibold border ${
               m.isAdvisor
@@ -222,13 +227,24 @@ function MessagesWorkspace() {
               {m.title} · {m.department}
             </p>
           </div>
+        </button>
+        <div className="flex items-center gap-1.5 shrink-0">
+          {unread > 0 && (
+            <span className="h-5 min-w-[20px] px-1.5 rounded-full bg-gold-antique text-forest-deep text-[10px] font-bold flex items-center justify-center shrink-0 tabular-nums">
+              {unread > 9 ? "9+" : unread}
+            </span>
+          )}
+          <button
+            type="button"
+            onClick={() => setProfileUserId(m.id)}
+            title={`View ${m.fullName}'s profile`}
+            aria-label={`View ${m.fullName}'s profile`}
+            className="p-1.5 rounded-[2px] text-ivory-subtle hover:text-gold-champagne hover:bg-forest-deep/70 transition-colors"
+          >
+            <UserIcon className="w-3.5 h-3.5" />
+          </button>
         </div>
-        {unread > 0 && (
-          <span className="h-5 min-w-[20px] px-1.5 rounded-full bg-gold-antique text-forest-deep text-[10px] font-bold flex items-center justify-center shrink-0 tabular-nums">
-            {unread > 9 ? "9+" : unread}
-          </span>
-        )}
-      </button>
+      </div>
     );
   };
 
@@ -354,14 +370,19 @@ function MessagesWorkspace() {
                     </p>
                   </div>
                 ) : activePerson ? (
-                  <div className="min-w-0">
-                    <h2 className="font-serif text-xl text-ivory truncate">
+                  <button
+                    type="button"
+                    onClick={() => setProfileUserId(activePerson.id)}
+                    className="min-w-0 text-left group"
+                    title="View profile"
+                  >
+                    <h2 className="font-serif text-xl text-ivory group-hover:text-gold-champagne transition-colors truncate">
                       {activePerson.fullName}
                     </h2>
                     <p className="text-[11px] text-ivory-muted truncate">
                       {activePerson.title} · {activePerson.department}
                     </p>
-                  </div>
+                  </button>
                 ) : (
                   <h2 className="font-serif text-xl text-ivory">Select a conversation</h2>
                 )}
@@ -408,9 +429,13 @@ function MessagesWorkspace() {
                     >
                       {(isGroupActive || !msg.isMine) && (
                         <div className="flex flex-wrap items-center gap-2 mb-1">
-                          <span className="text-[11px] font-medium text-gold-champagne">
+                          <button
+                            type="button"
+                            onClick={() => setProfileUserId(msg.senderId)}
+                            className="text-[11px] font-medium text-gold-champagne hover:underline text-left"
+                          >
                             {msg.isMine ? "You" : msg.senderName}
-                          </span>
+                          </button>
                           <span className="text-[10px] uppercase tracking-[0.1em] text-ivory-subtle">
                             {msg.senderTitle}
                           </span>
@@ -476,6 +501,14 @@ function MessagesWorkspace() {
           </section>
         </div>
       )}
+      <MemberProfileModal
+        userId={profileUserId}
+        onClose={() => setProfileUserId(null)}
+        onMessage={(targetId) => {
+          const member = directory.find((m) => m.id === targetId);
+          if (member) openDirectChat(member);
+        }}
+      />
     </div>
   );
 }

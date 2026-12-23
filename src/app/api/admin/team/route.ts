@@ -86,6 +86,7 @@ export async function GET() {
         : false;
       return {
         ...m,
+        userId: dbUser?.id || m.userId || null,
         fullName: dbUser?.full_name || m.fullName || m.title,
         hasAccount: Boolean(dbUser),
         accountStatus: dbUser?.status || null,
