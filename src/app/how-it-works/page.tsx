@@ -22,20 +22,12 @@ export default function HowItWorksPage() {
             <GoldDivider className="my-7" />
             <div className="space-y-5 mt-10">
               {WORKFLOW_STEPS.map((step, i) => (
-                <div
-                  key={step.num}
-                  className="aestra-card p-7 flex flex-col sm:flex-row gap-6 items-start"
-                >
-                  <span className="font-serif text-4xl text-gold-metallic w-14 shrink-0 tabular-nums">
-                    {step.num}.
-                  </span>
-                  <div>
-                    <p className="text-[10px] uppercase tracking-[0.2em] text-ivory-subtle mb-1">
-                      Stage {String(i + 1).padStart(2, "0")}
-                    </p>
-                    <h2 className="font-serif text-2xl text-ivory mb-2">{step.title}</h2>
-                    <p className="text-sm text-ivory-muted leading-relaxed">{step.desc}</p>
-                  </div>
+                <div key={step.num} className="aestra-card p-7 space-y-2">
+                  <p className="text-xs font-bold uppercase tracking-[0.22em] text-gold-metallic tabular-nums">
+                    Stage {String(i + 1).padStart(2, "0")}
+                  </p>
+                  <h2 className="font-serif text-2xl sm:text-3xl text-ivory">{step.title}</h2>
+                  <p className="text-sm text-ivory-muted leading-relaxed">{step.desc}</p>
                 </div>
               ))}
             </div>
