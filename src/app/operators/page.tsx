@@ -23,7 +23,6 @@ export default function OperatorsInfoPage() {
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link href="/register?role=operator" className="aestra-btn-primary">Register Organisation</Link>
-              <Link href="/login" className="aestra-btn-secondary">Operator Portal Sign In</Link>
             </div>
           </div>
 

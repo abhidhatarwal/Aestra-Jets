@@ -181,9 +181,6 @@ export default async function HomePage() {
                 <Link href="/register?role=professional" className="aestra-btn-primary">
                   Create Crew Profile
                 </Link>
-                <Link href="/login" className="aestra-btn-secondary">
-                  Crew Portal Sign In
-                </Link>
               </div>
             </div>
 

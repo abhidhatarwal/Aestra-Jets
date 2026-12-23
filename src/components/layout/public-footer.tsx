@@ -60,11 +60,9 @@ export function PublicFooter({
               Portals
             </h4>
             <ul className="space-y-2.5 text-xs">
-              <li><Link href="/operators" className="hover:text-ivory transition-colors">For Operators</Link></li>
               <li><Link href="/#crew" className="hover:text-ivory transition-colors">For Pilots &amp; Cabin Crew</Link></li>
               <li><Link href="/register?role=operator" className="hover:text-ivory transition-colors">Register Organisation</Link></li>
               <li><Link href="/register?role=professional" className="hover:text-ivory transition-colors">Register as Crew</Link></li>
-              <li><Link href="/login" className="hover:text-ivory transition-colors">Portal Sign In</Link></li>
             </ul>
           </div>
 
