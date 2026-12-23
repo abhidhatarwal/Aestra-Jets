@@ -31,6 +31,15 @@ body {
   overflow-x: clip;
 }
 
+/* Eliminate awkward single-word orphan lines across all headings & paragraphs */
+h1, h2, h3, h4 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }

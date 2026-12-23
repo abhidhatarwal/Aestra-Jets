@@ -16,9 +16,9 @@ export default async function AboutPage() {
       <PublicHeader />
       <main className="flex-1">
         <section className="border-b border-border-subtle py-20 bg-forest-rich">
-          <div className="max-w-5xl mx-auto px-5 sm:px-8">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8">
             <Eyebrow>About Aestra Jets</Eyebrow>
-            <h1 className="font-serif text-4xl sm:text-6xl font-light text-ivory mt-3">
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-[52px] font-light text-ivory mt-3">
               The Infrastructure Behind Every Exceptional Flight
             </h1>
             <GoldDivider className="my-7" />
@@ -60,9 +60,9 @@ export default async function AboutPage() {
 
         {/* HOW IT WORKS (Integrated into About Us) */}
         <section id="how-it-works" className="py-20 border-b border-border-subtle bg-forest-rich scroll-mt-20">
-          <div className="max-w-5xl mx-auto px-5 sm:px-8">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8">
             <Eyebrow>How It Works</Eyebrow>
-            <h2 className="font-serif text-3xl sm:text-5xl font-light text-ivory mt-3">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-ivory mt-3 lg:whitespace-nowrap">
               A Streamlined Path to Every Mission
             </h2>
             <GoldDivider className="my-7" />
@@ -91,10 +91,10 @@ export default async function AboutPage() {
 
         {/* SAFETY & VERIFICATION (Integrated into About Us) */}
         <section id="safety" className="py-20 scroll-mt-20">
-          <div className="max-w-5xl mx-auto px-5 sm:px-8 space-y-12">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-12">
             <div>
               <Eyebrow>Safety &amp; Verification</Eyebrow>
-              <h2 className="font-serif text-3xl sm:text-5xl font-light text-ivory mt-3">
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-[46px] font-light text-ivory mt-3 lg:whitespace-nowrap">
                 Every Credential Reviewed. Every Action Audited.
               </h2>
               <GoldDivider className="my-7" />

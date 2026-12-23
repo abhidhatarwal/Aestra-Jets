@@ -4,7 +4,7 @@ import { Eyebrow, GoldDivider } from "@/components/ui/brand-primitives";
 import { getSupabaseAdmin, isSupabaseMode } from "@/lib/supabase/admin";
 import { DEFAULT_FAQS } from "@/lib/cms/defaults";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function FaqPage() {
   let faqs: Array<{ id?: string; category: string; question: string; answer: string }> = DEFAULT_FAQS;
@@ -27,7 +27,7 @@ export default async function FaqPage() {
       <main className="flex-1 py-20">
         <div className="max-w-4xl mx-auto px-5 sm:px-8">
           <Eyebrow>Frequently Asked Questions</Eyebrow>
-          <h1 className="font-serif text-4xl sm:text-5xl font-light text-ivory mt-3">
+          <h1 className="font-serif text-4xl sm:text-5xl font-light text-ivory mt-3 lg:whitespace-nowrap">
             Clarity on Every Standard
           </h1>
           <GoldDivider className="my-7" />

@@ -11,7 +11,7 @@ export default function ServicesPage() {
       <main className="flex-1 py-20">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <Eyebrow>Our Services</Eyebrow>
-          <h1 className="font-serif text-4xl sm:text-6xl font-light text-ivory mt-3">
+          <h1 className="font-serif text-4xl sm:text-5xl lg:text-[52px] font-light text-ivory mt-3 lg:whitespace-nowrap">
             Ten Integrated Workforce Capabilities
           </h1>
           <GoldDivider className="my-7" />

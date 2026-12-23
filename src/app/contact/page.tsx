@@ -45,7 +45,7 @@ export default function ContactPage() {
         <div className="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-5 space-y-6">
             <Eyebrow>Begin the Conversation</Eyebrow>
-            <h1 className="font-serif text-4xl sm:text-5xl font-light text-ivory">
+            <h1 className="font-serif text-4xl sm:text-5xl font-light text-ivory xl:whitespace-nowrap">
               Connect With Aestra Jets
             </h1>
             <GoldDivider />
