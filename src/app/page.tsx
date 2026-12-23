@@ -24,6 +24,12 @@ import { loadHomepageContent } from "@/lib/cms/load-homepage";
 export const revalidate = 60;
 
 const SERVE_ICONS = [Plane, Compass, Building2, Briefcase, HeartPulse, Award];
+const AIRCRAFT_STRIP = [
+  { title: "Light Jets", image: "/images/aircraft-light.jpg", alt: "Light business jet on tarmac at dusk" },
+  { title: "Midsize Jets", image: "/images/aircraft-midsize.jpg", alt: "Super-midsize business jet inside luxury hangar" },
+  { title: "Heavy Jets", image: "/images/aircraft-heavy.jpg", alt: "Heavy business jet on private apron at blue hour" },
+  { title: "Ultra-Long Range", image: "/images/hero-jet.jpg", alt: "Ultra-long-range business jet at twilight" },
+];
 const CREW_ROLES = [
   "Captain",
   "First Officer",
@@ -186,8 +192,48 @@ export default async function HomePage() {
           </div>
         </section>
 
+        {/* AIRCRAFT CATEGORIES STRIP */}
+        <section className="py-12 sm:py-16 lg:py-20 bg-forest-rich border-b border-border-subtle">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7 sm:mb-10">
+              <div>
+                <Eyebrow>Aircraft Coverage</Eyebrow>
+                <h2 className="font-serif text-3xl sm:text-4xl text-ivory font-light mt-2">
+                  Fleet Classes We Staff For
+                </h2>
+              </div>
+              <Link href="/aircraft" className="aestra-btn-secondary shrink-0 self-start sm:self-auto">
+                Explore Aircraft Hub
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+              {AIRCRAFT_STRIP.map((ac) => (
+                <Link
+                  key={ac.title}
+                  href="/aircraft"
+                  className="group relative h-32 sm:h-40 lg:h-44 overflow-hidden rounded-[2px] border border-border-subtle hover:border-gold-antique transition-colors"
+                >
+                  <Image
+                    src={ac.image}
+                    alt={ac.alt}
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-forest-deep/95 via-forest-deep/35 to-transparent" />
+                  <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4">
+                    <p className="font-serif text-base sm:text-xl font-semibold text-ivory group-hover:text-gold-champagne transition-colors">
+                      {ac.title}
+                    </p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* 5. FOR PILOTS & CABIN CREW */}
-        <section id="crew" className="py-12 sm:py-16 lg:py-24 bg-forest-rich border-b border-border-subtle scroll-mt-20">
+        <section id="crew" className="py-12 sm:py-16 lg:py-24 bg-forest-deep border-b border-border-subtle scroll-mt-20">
           <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-7 space-y-4 sm:space-y-5">
               <Eyebrow>For Pilots &amp; Cabin Crew</Eyebrow>
@@ -234,7 +280,7 @@ export default async function HomePage() {
         </section>
 
         {/* 6. FINAL CTA — REDESIGNED EXECUTIVE BANNER */}
-        <section className="py-12 sm:py-16 lg:py-24 bg-forest-deep">
+        <section className="py-12 sm:py-16 lg:py-24 bg-forest-rich">
           <div className="max-w-7xl mx-auto px-5 sm:px-8">
             <div className="luxury-frame relative overflow-hidden bg-gradient-to-br from-emerald-dark via-forest-rich to-forest-deep p-6 sm:p-12 lg:p-16">
               <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-gold-antique/10 blur-3xl" />
