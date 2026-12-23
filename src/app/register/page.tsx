@@ -219,7 +219,6 @@ function RegisterForm() {
                     <option value="private_aircraft_owner">Private Aircraft Owner</option>
                     <option value="aircraft_management">Aircraft Management Company</option>
                     <option value="corporate_flight_dept">Corporate Flight Department</option>
-                    <option value="fractional_ownership">Fractional Ownership</option>
                     <option value="air_ambulance">Air Ambulance Operator</option>
                     <option value="government_vip">Government / VIP Aviation</option>
                     <option value="other">Other</option>

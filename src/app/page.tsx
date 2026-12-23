@@ -7,7 +7,6 @@ import {
   HeartPulse,
   Award,
   ArrowRight,
-  Users,
   Compass,
   ClipboardList,
   Search,
@@ -24,7 +23,7 @@ import { BENEFITS_COLUMNS } from "@/lib/cms/defaults";
 
 export const revalidate = 60;
 
-const SERVE_ICONS = [Plane, Compass, Building2, Briefcase, Users, HeartPulse, Award];
+const SERVE_ICONS = [Plane, Compass, Building2, Briefcase, HeartPulse, Award];
 const WORKFLOW_ICONS = [
   ClipboardList,
   Search,
@@ -159,7 +158,7 @@ export default async function HomePage() {
               <GoldDivider className="mt-6" />
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {c.whoWeServe.items.map((cat, idx) => {
                 const Icon = SERVE_ICONS[idx % SERVE_ICONS.length];
                 return (

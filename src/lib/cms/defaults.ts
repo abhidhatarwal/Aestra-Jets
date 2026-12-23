@@ -115,7 +115,7 @@ export const DEFAULT_FAQS = [
     category: "operators",
     question: "Who can register as an operator?",
     answer:
-      "Private aircraft owners, charter operators, aircraft management companies, corporate flight departments, fractional ownership companies, air ambulance operators, and government/VIP aviation units may apply. Full marketplace access is granted only after organisation verification.",
+      "Private aircraft owners, charter operators, aircraft management companies, corporate flight departments, air ambulance operators, and government/VIP aviation units may apply. Full marketplace access is granted only after organisation verification.",
   },
   {
     category: "professionals",
@@ -202,7 +202,6 @@ export const WHO_WE_SERVE = [
   { title: "Charter Operators", desc: "On-demand capacity to meet peak charter demand without permanent roster bloat." },
   { title: "Aircraft Management Companies", desc: "Standardised crew benches across diverse managed tails and registries." },
   { title: "Corporate Flight Departments", desc: "Discreet, audit-ready backup pilots and senior cabin crew for executive missions." },
-  { title: "Fractional Ownership Companies", desc: "Flexible pool staffing supporting high-utilisation fleet schedules." },
   { title: "Air Ambulance Operators", desc: "Time-sensitive qualified flight deck support for critical medical missions." },
   { title: "Government & VIP Aviation", desc: "Vetted professionals aligned with high-discretion diplomatic and head-of-state protocols." },
 ];
