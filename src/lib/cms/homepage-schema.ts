@@ -7,7 +7,21 @@ import {
   BENEFITS_COLUMNS,
 } from "./defaults";
 
+export interface NavLinkConfig {
+  id: string;
+  label: string;
+  href: string;
+  visible: boolean;
+}
+
 export interface SitePagesContent {
+  navigation: {
+    headerLinks: NavLinkConfig[];
+    footerCompanyHeading: string;
+    footerCompanyLinks: NavLinkConfig[];
+    footerLegalHeading: string;
+    footerLegalLinks: NavLinkConfig[];
+  };
   homeAircraftStrip: {
     eyebrow: string;
     heading: string;
@@ -233,6 +247,32 @@ export interface HomepageContent {
 }
 
 export const DEFAULT_SITE_PAGES: SitePagesContent = {
+  navigation: {
+    headerLinks: [
+      { id: "about", label: "About", href: "/about", visible: true },
+      { id: "services", label: "Services", href: "/services", visible: true },
+      { id: "operators", label: "Operators", href: "/operators", visible: true },
+      { id: "aircraft", label: "Aircraft", href: "/aircraft", visible: true },
+      { id: "how-it-works", label: "How It Works", href: "/how-it-works", visible: true },
+    ],
+    footerCompanyHeading: "Company",
+    footerCompanyLinks: [
+      { id: "careers", label: "Careers", href: "/careers", visible: true },
+      { id: "faq", label: "FAQ", href: "/faq", visible: true },
+      { id: "contact", label: "Contact Us", href: "/contact", visible: true },
+      { id: "reg-operator", label: "Register Organisation", href: "/register?role=operator", visible: true },
+      { id: "reg-crew", label: "Register as Crew", href: "/register?role=professional", visible: true },
+    ],
+    footerLegalHeading: "Legal & Governance",
+    footerLegalLinks: [
+      { id: "privacy", label: "Privacy Policy", href: "/legal/privacy", visible: true },
+      { id: "terms", label: "Terms & Conditions", href: "/legal/terms", visible: true },
+      { id: "cookies", label: "Cookie Policy", href: "/legal/cookies", visible: true },
+      { id: "operator-agreement", label: "Operator Agreement", href: "/legal/operator-agreement", visible: true },
+      { id: "professional-agreement", label: "Professional Agreement", href: "/legal/professional-agreement", visible: true },
+      { id: "refund-policy", label: "Payment & Refund Policy", href: "/legal/refund-policy", visible: true },
+    ],
+  },
   homeAircraftStrip: {
     eyebrow: "Aircraft Coverage",
     heading: "Fleet Classes We Staff For",
@@ -663,6 +703,24 @@ export const DEFAULT_HOMEPAGE_CONTENT: HomepageContent = {
 function mergePages(raw?: Partial<SitePagesContent>): SitePagesContent {
   const s = raw || {};
   return {
+    navigation: {
+      headerLinks:
+        Array.isArray(s.navigation?.headerLinks) && s.navigation.headerLinks.length > 0
+          ? s.navigation.headerLinks
+          : DEFAULT_SITE_PAGES.navigation.headerLinks,
+      footerCompanyHeading:
+        s.navigation?.footerCompanyHeading || DEFAULT_SITE_PAGES.navigation.footerCompanyHeading,
+      footerCompanyLinks:
+        Array.isArray(s.navigation?.footerCompanyLinks) && s.navigation.footerCompanyLinks.length > 0
+          ? s.navigation.footerCompanyLinks
+          : DEFAULT_SITE_PAGES.navigation.footerCompanyLinks,
+      footerLegalHeading:
+        s.navigation?.footerLegalHeading || DEFAULT_SITE_PAGES.navigation.footerLegalHeading,
+      footerLegalLinks:
+        Array.isArray(s.navigation?.footerLegalLinks) && s.navigation.footerLegalLinks.length > 0
+          ? s.navigation.footerLegalLinks
+          : DEFAULT_SITE_PAGES.navigation.footerLegalLinks,
+    },
     homeAircraftStrip: {
       ...DEFAULT_SITE_PAGES.homeAircraftStrip,
       ...(s.homeAircraftStrip || {}),

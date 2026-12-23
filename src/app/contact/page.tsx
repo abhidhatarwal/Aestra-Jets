@@ -11,7 +11,7 @@ export default async function ContactPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-forest-deep">
-      <PublicHeader />
+      <PublicHeader navLinks={c.pages.navigation.headerLinks} />
       <main className="flex-1 py-12 sm:py-16 lg:py-20">
         <Suspense
           fallback={
@@ -23,7 +23,7 @@ export default async function ContactPage() {
           <ContactForm copy={c.pages.contact} />
         </Suspense>
       </main>
-      <PublicFooter footerContent={c.footer} />
+      <PublicFooter footerContent={c.footer} navConfig={c.pages.navigation} />
     </div>
   );
 }

@@ -20,9 +20,6 @@ import { PublicHeader } from "@/components/layout/public-header";
 import { PublicFooter } from "@/components/layout/public-footer";
 import { Eyebrow, GoldDivider } from "@/components/ui/brand-primitives";
 import { loadHomepageContent } from "@/lib/cms/load-homepage";
-import { DEFAULT_FAQS } from "@/lib/cms/defaults";
-import { getSupabaseAdmin, isSupabaseMode } from "@/lib/supabase/admin";
-import { FaqPreview, type PreviewFaq } from "@/components/faq/faq-preview";
 
 export const revalidate = 60;
 
@@ -38,24 +35,10 @@ const WORKFLOW_ICONS = [
 
 export default async function HomePage() {
   const c = await loadHomepageContent(false);
-  let topFaqs: PreviewFaq[] = DEFAULT_FAQS.slice(0, 3);
-  try {
-    if (isSupabaseMode()) {
-      const { data } = await getSupabaseAdmin()
-        .from("faqs")
-        .select("id, question, answer")
-        .eq("is_published", true)
-        .order("sort_order", { ascending: true })
-        .limit(3);
-      if (data && data.length > 0) topFaqs = data;
-    }
-  } catch {
-    // Graceful fallback
-  }
 
   return (
     <div className="min-h-screen flex flex-col bg-forest-deep">
-      <PublicHeader />
+      <PublicHeader navLinks={c.pages.navigation.headerLinks} />
 
       <main className="flex-1">
         {/* 1. HERO */}
@@ -280,16 +263,8 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* 6. FAQ PREVIEW (TOP 3) */}
-        <FaqPreview
-          faqs={topFaqs}
-          eyebrow={c.pages.homeFaqPreview.eyebrow}
-          heading={c.pages.homeFaqPreview.heading}
-          ctaLabel={c.pages.homeFaqPreview.ctaLabel}
-        />
-
-        {/* 7. FINAL CTA — REDESIGNED EXECUTIVE BANNER */}
-        <section className="py-12 sm:py-16 lg:py-24 bg-forest-deep">
+        {/* 6. FINAL CTA — REDESIGNED EXECUTIVE BANNER */}
+        <section className="py-12 sm:py-16 lg:py-24 bg-forest-rich">
           <div className="max-w-7xl mx-auto px-5 sm:px-8">
             <div className="luxury-frame relative overflow-hidden bg-gradient-to-br from-emerald-dark via-forest-rich to-forest-deep p-6 sm:p-12 lg:p-16">
               <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-gold-antique/10 blur-3xl" />
@@ -326,7 +301,7 @@ export default async function HomePage() {
         </section>
       </main>
 
-      <PublicFooter footerContent={c.footer} />
+      <PublicFooter footerContent={c.footer} navConfig={c.pages.navigation} />
     </div>
   );
 }

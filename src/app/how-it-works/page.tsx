@@ -16,7 +16,7 @@ export default async function HowItWorksPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-forest-deep">
-      <PublicHeader />
+      <PublicHeader navLinks={c.pages.navigation.headerLinks} />
       <main className="flex-1">
         {/* HOW IT WORKS */}
         <section id="how-it-works" className="py-10 sm:py-14 lg:py-16 border-b border-border-subtle bg-forest-rich scroll-mt-20">
@@ -101,7 +101,7 @@ export default async function HowItWorksPage() {
           </div>
         </section>
       </main>
-      <PublicFooter footerContent={c.footer} />
+      <PublicFooter footerContent={c.footer} navConfig={c.pages.navigation} />
     </div>
   );
 }

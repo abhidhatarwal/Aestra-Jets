@@ -15,7 +15,7 @@ export default async function CareersPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-forest-deep">
-      <PublicHeader />
+      <PublicHeader navLinks={c.pages.navigation.headerLinks} />
       <main className="flex-1 py-12 sm:py-16 lg:py-20">
         <div className="max-w-5xl mx-auto px-5 sm:px-8 space-y-8 sm:space-y-12">
           <div>
@@ -56,7 +56,7 @@ export default async function CareersPage() {
           </div>
         </div>
       </main>
-      <PublicFooter footerContent={c.footer} />
+      <PublicFooter footerContent={c.footer} navConfig={c.pages.navigation} />
     </div>
   );
 }

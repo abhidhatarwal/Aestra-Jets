@@ -9,9 +9,11 @@ import {
   type HomepageContent,
 } from "@/lib/cms/homepage-schema";
 import { ExternalLink, Save, Pencil, Trash2, Check, X } from "lucide-react";
+import { CmsMenuEditor } from "@/components/admin/cms-menu-editor";
 
 type PageTab =
   | "home"
+  | "navigation"
   | "about"
   | "services"
   | "operators"
@@ -28,11 +30,11 @@ type HomeSection =
   | "whoWeServe"
   | "aircraftStrip"
   | "crewSection"
-  | "faqPreview"
   | "finalCta";
 
 const PAGE_TABS: Array<{ key: PageTab; label: string; href: string }> = [
   { key: "home", label: "Home", href: "/" },
+  { key: "navigation", label: "Navigation", href: "/" },
   { key: "about", label: "About", href: "/about" },
   { key: "services", label: "Services", href: "/services" },
   { key: "operators", label: "Operators", href: "/operators" },
@@ -50,7 +52,6 @@ const HOME_SECTIONS: Array<{ key: HomeSection; label: string }> = [
   { key: "whoWeServe", label: "Who We Serve" },
   { key: "aircraftStrip", label: "Fleet Strip" },
   { key: "crewSection", label: "Pilots & Crew" },
-  { key: "faqPreview", label: "FAQ Preview" },
   { key: "finalCta", label: "Final CTA" },
 ];
 
@@ -406,18 +407,6 @@ export default function AdminWebsiteCmsPage() {
             </div>
           )}
 
-          {homeSec === "faqPreview" && (
-            <div className="aestra-card p-6 space-y-4">
-              <h2 className="font-serif text-2xl text-ivory">Home · FAQ Preview Header</h2>
-              <p className="text-xs text-ivory-subtle">The top 3 published questions are pulled automatically from the FAQ &amp; Footer tab.</p>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <Field label="Eyebrow" value={p.homeFaqPreview.eyebrow} onChange={(v) => updatePages({ homeFaqPreview: { ...p.homeFaqPreview, eyebrow: v } })} />
-                <Field label="Heading" value={p.homeFaqPreview.heading} onChange={(v) => updatePages({ homeFaqPreview: { ...p.homeFaqPreview, heading: v } })} />
-                <Field label="View All Link Label" value={p.homeFaqPreview.ctaLabel} onChange={(v) => updatePages({ homeFaqPreview: { ...p.homeFaqPreview, ctaLabel: v } })} />
-              </div>
-            </div>
-          )}
-
           {homeSec === "finalCta" && (
             <div className="aestra-card p-6 space-y-4">
               <h2 className="font-serif text-2xl text-ivory">Home · Final Call-to-Action Banner</h2>
@@ -432,6 +421,46 @@ export default function AdminWebsiteCmsPage() {
               </div>
             </div>
           )}
+        </div>
+      )}
+
+      {/* ================= NAVIGATION & MENUS ================= */}
+      {pageTab === "navigation" && (
+        <div className="space-y-5">
+          <CmsMenuEditor
+            title="Top Navigation Bar"
+            hint="Use ↑ / ↓ to reorder pages, toggle Shown/Hidden, rename labels, or add custom links. Changes apply live after Publish."
+            links={p.navigation.headerLinks}
+            onChange={(headerLinks) =>
+              updatePages({ navigation: { ...p.navigation, headerLinks } })
+            }
+          />
+          <CmsMenuEditor
+            title="Footer · Company Column"
+            hint="Control the heading, order, and visibility of links in the Company footer column (including FAQ)."
+            headingLabel="Column Heading"
+            headingValue={p.navigation.footerCompanyHeading}
+            onHeadingChange={(footerCompanyHeading) =>
+              updatePages({ navigation: { ...p.navigation, footerCompanyHeading } })
+            }
+            links={p.navigation.footerCompanyLinks}
+            onChange={(footerCompanyLinks) =>
+              updatePages({ navigation: { ...p.navigation, footerCompanyLinks } })
+            }
+          />
+          <CmsMenuEditor
+            title="Footer · Legal & Governance Column"
+            hint="Control the heading, order, and visibility of legal policy links in the footer."
+            headingLabel="Column Heading"
+            headingValue={p.navigation.footerLegalHeading}
+            onHeadingChange={(footerLegalHeading) =>
+              updatePages({ navigation: { ...p.navigation, footerLegalHeading } })
+            }
+            links={p.navigation.footerLegalLinks}
+            onChange={(footerLegalLinks) =>
+              updatePages({ navigation: { ...p.navigation, footerLegalLinks } })
+            }
+          />
         </div>
       )}
 

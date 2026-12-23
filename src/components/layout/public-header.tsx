@@ -7,12 +7,12 @@ import { Menu, X, User } from "lucide-react";
 import { AestraLogo } from "@/components/ui/brand-primitives";
 import { cn } from "@/lib/utils";
 
-const NAV_LINKS = [
-  { href: "/about", label: "About" },
-  { href: "/services", label: "Services" },
-  { href: "/operators", label: "Operators" },
-  { href: "/aircraft", label: "Aircraft" },
-  { href: "/how-it-works", label: "How It Works" },
+const DEFAULT_NAV_LINKS = [
+  { href: "/about", label: "About", visible: true },
+  { href: "/services", label: "Services", visible: true },
+  { href: "/operators", label: "Operators", visible: true },
+  { href: "/aircraft", label: "Aircraft", visible: true },
+  { href: "/how-it-works", label: "How It Works", visible: true },
 ];
 
 interface CurrentUserInfo {
@@ -49,12 +49,19 @@ function readHintCookie(): CurrentUserInfo | null {
 
 let cachedHeaderUser: { user: CurrentUserInfo | null; expiresAt: number } | null = null;
 
-export function PublicHeader() {
+export function PublicHeader({
+  navLinks,
+}: {
+  navLinks?: Array<{ id?: string; label: string; href: string; visible?: boolean }>;
+} = {}) {
   const [open, setOpen] = useState(false);
   const [sessionUser, setSessionUser] = useState<CurrentUserInfo | null>(
     () => (cachedHeaderUser && Date.now() < cachedHeaderUser.expiresAt ? cachedHeaderUser.user : null)
   );
   const pathname = usePathname();
+  const visibleLinks = (navLinks && navLinks.length > 0 ? navLinks : DEFAULT_NAV_LINKS).filter(
+    (item) => item.visible !== false
+  );
 
   useEffect(() => {
     const hint = readHintCookie();
@@ -98,9 +105,9 @@ export function PublicHeader() {
         </Link>
 
         <nav className="hidden lg:flex items-center gap-5 xl:gap-7">
-          {NAV_LINKS.map((item) => (
+          {visibleLinks.map((item) => (
             <Link
-              key={item.href}
+              key={`${item.href}-${item.label}`}
               href={item.href}
               className={cn(
                 "text-[11px] uppercase tracking-[0.14em] whitespace-nowrap transition-colors",
@@ -147,9 +154,9 @@ export function PublicHeader() {
       {open && (
         <div className="lg:hidden border-t border-border-subtle bg-forest-rich px-5 py-6">
           <nav className="flex flex-col space-y-3">
-            {NAV_LINKS.map((item) => (
+            {visibleLinks.map((item) => (
               <Link
-                key={item.href}
+                key={`${item.href}-${item.label}`}
                 href={item.href}
                 onClick={() => setOpen(false)}
                 className="text-xs uppercase tracking-[0.18em] text-ivory-muted hover:text-gold-champagne py-1.5"

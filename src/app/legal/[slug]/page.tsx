@@ -4,6 +4,9 @@ import { PublicHeader } from "@/components/layout/public-header";
 import { PublicFooter } from "@/components/layout/public-footer";
 import { Eyebrow, GoldDivider } from "@/components/ui/brand-primitives";
 import { LEGAL_DOCUMENTS, LEGAL_NAV_LIST } from "@/lib/legal/documents";
+import { loadHomepageContent } from "@/lib/cms/load-homepage";
+
+export const revalidate = 60;
 
 export default async function LegalPage({
   params,
@@ -13,10 +16,11 @@ export default async function LegalPage({
   const { slug } = await params;
   const doc = LEGAL_DOCUMENTS[slug];
   if (!doc) notFound();
+  const c = await loadHomepageContent(false);
 
   return (
     <div className="min-h-screen flex flex-col bg-forest-deep">
-      <PublicHeader />
+      <PublicHeader navLinks={c.pages.navigation.headerLinks} />
       <main className="flex-1 py-10 sm:py-16 lg:py-20">
         <div className="max-w-5xl mx-auto px-5 sm:px-8 space-y-7 sm:space-y-10">
           {/* Header */}
@@ -94,7 +98,7 @@ export default async function LegalPage({
           </div>
         </div>
       </main>
-      <PublicFooter />
+      <PublicFooter footerContent={c.footer} navConfig={c.pages.navigation} />
     </div>
   );
 }

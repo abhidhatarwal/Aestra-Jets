@@ -1,11 +1,17 @@
 import Link from "next/link";
 import { AestraLogo } from "@/components/ui/brand-primitives";
-import type { HomepageContent } from "@/lib/cms/homepage-schema";
+import {
+  DEFAULT_SITE_PAGES,
+  type HomepageContent,
+  type SitePagesContent,
+} from "@/lib/cms/homepage-schema";
 
 export function PublicFooter({
   footerContent,
+  navConfig,
 }: {
   footerContent?: HomepageContent["footer"];
+  navConfig?: SitePagesContent["navigation"];
 }) {
   const tagline = footerContent?.tagline || "Redefining Aviation Workforce.";
   const description =
@@ -17,6 +23,10 @@ export function PublicFooter({
     footerContent?.bottomTagline || "Verified Pilots · Verified Crew · Global Standards";
   const copyright =
     footerContent?.copyright || `© ${new Date().getFullYear()} Aestra Jets. All rights reserved.`;
+
+  const nav = navConfig || DEFAULT_SITE_PAGES.navigation;
+  const companyLinks = (nav.footerCompanyLinks || []).filter((l) => l.visible !== false);
+  const legalLinks = (nav.footerLegalLinks || []).filter((l) => l.visible !== false);
 
   return (
     <footer className="border-t border-gold-antique/25 bg-forest-deep text-ivory-muted">
@@ -46,28 +56,31 @@ export function PublicFooter({
 
           <div>
             <h4 className="text-[10px] uppercase tracking-[0.22em] text-gold-metallic font-semibold mb-4">
-              Company
+              {nav.footerCompanyHeading || "Company"}
             </h4>
             <ul className="space-y-2.5 text-xs">
-              <li><Link href="/careers" className="hover:text-ivory transition-colors">Careers</Link></li>
-              <li><Link href="/faq" className="hover:text-ivory transition-colors">FAQ</Link></li>
-              <li><Link href="/contact" className="hover:text-ivory transition-colors">Contact Us</Link></li>
-              <li><Link href="/register?role=operator" className="hover:text-ivory transition-colors">Register Organisation</Link></li>
-              <li><Link href="/register?role=professional" className="hover:text-ivory transition-colors">Register as Crew</Link></li>
+              {companyLinks.map((item) => (
+                <li key={item.id || item.href}>
+                  <Link href={item.href} className="hover:text-ivory transition-colors">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           <div>
             <h4 className="text-[10px] uppercase tracking-[0.22em] text-gold-metallic font-semibold mb-4">
-              Legal & Governance
+              {nav.footerLegalHeading || "Legal & Governance"}
             </h4>
             <ul className="space-y-2.5 text-xs">
-              <li><Link href="/legal/privacy" className="hover:text-ivory transition-colors">Privacy Policy</Link></li>
-              <li><Link href="/legal/terms" className="hover:text-ivory transition-colors">Terms & Conditions</Link></li>
-              <li><Link href="/legal/cookies" className="hover:text-ivory transition-colors">Cookie Policy</Link></li>
-              <li><Link href="/legal/operator-agreement" className="hover:text-ivory transition-colors">Operator Agreement</Link></li>
-              <li><Link href="/legal/professional-agreement" className="hover:text-ivory transition-colors">Professional Agreement</Link></li>
-              <li><Link href="/legal/refund-policy" className="hover:text-ivory transition-colors">Payment & Refund Policy</Link></li>
+              {legalLinks.map((item) => (
+                <li key={item.id || item.href}>
+                  <Link href={item.href} className="hover:text-ivory transition-colors">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
         </div>

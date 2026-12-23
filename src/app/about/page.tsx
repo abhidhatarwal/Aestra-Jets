@@ -16,7 +16,7 @@ export default async function AboutPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-forest-deep">
-      <PublicHeader />
+      <PublicHeader navLinks={c.pages.navigation.headerLinks} />
       <main className="flex-1">
         {/* 1. HERO */}
         <section className="relative overflow-hidden border-b border-border-subtle py-14 sm:py-20 lg:py-24 bg-forest-rich">
@@ -153,7 +153,7 @@ export default async function AboutPage() {
           </div>
         </section>
       </main>
-      <PublicFooter footerContent={c.footer} />
+      <PublicFooter footerContent={c.footer} navConfig={c.pages.navigation} />
     </div>
   );
 }

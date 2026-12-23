@@ -26,7 +26,7 @@ export default async function FaqPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-forest-deep">
-      <PublicHeader />
+      <PublicHeader navLinks={c.pages.navigation.headerLinks} />
       <main className="flex-1 py-12 sm:py-16 lg:py-20">
         <div className="max-w-4xl mx-auto px-5 sm:px-8">
           <Eyebrow>{c.pages.faqPage.eyebrow}</Eyebrow>
@@ -37,7 +37,7 @@ export default async function FaqPage() {
           <FaqAccordion faqs={faqs} />
         </div>
       </main>
-      <PublicFooter footerContent={c.footer} />
+      <PublicFooter footerContent={c.footer} navConfig={c.pages.navigation} />
     </div>
   );
 }

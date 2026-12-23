@@ -40,7 +40,7 @@ export default async function ServicesPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-forest-deep">
-      <PublicHeader />
+      <PublicHeader navLinks={c.pages.navigation.headerLinks} />
       <main className="flex-1 py-10 sm:py-14 lg:py-16">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <Eyebrow>{c.services.eyebrow}</Eyebrow>
@@ -97,7 +97,7 @@ export default async function ServicesPage() {
           </div>
         </div>
       </main>
-      <PublicFooter footerContent={c.footer} />
+      <PublicFooter footerContent={c.footer} navConfig={c.pages.navigation} />
     </div>
   );
 }
