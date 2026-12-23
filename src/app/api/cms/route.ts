@@ -117,6 +117,7 @@ export async function PATCH(req: Request) {
           if (error) return NextResponse.json({ error: formatSupabaseError(error) }, { status: 500 });
         }
         await logAudit({ actorUserId: admin.id, action: "cms.faq_updated", entityType: "faq", entityId: body.id ?? null });
+        revalidatePath("/faq");
         return NextResponse.json({ ok: true });
       }
 
@@ -143,6 +144,9 @@ export async function PATCH(req: Request) {
       invalidateHomepageCache();
       revalidatePath("/");
       revalidatePath("/about");
+      revalidatePath("/services");
+      revalidatePath("/operators");
+      revalidatePath("/faq");
       await logAudit({ actorUserId: admin.id, action: "cms.section_updated", entityType: "website_content", entityId: sectionKey });
       return NextResponse.json({ ok: true });
     }
@@ -175,6 +179,33 @@ export async function PATCH(req: Request) {
       );
     }
     await logAudit({ actorUserId: admin.id, action: "cms.section_updated", entityType: "website_content", entityId: sectionKey });
+    return NextResponse.json({ ok: true });
+  } catch (err) {
+    return handleApiError(err);
+  }
+}
+
+export async function DELETE(req: Request) {
+  try {
+    const admin = await requirePermission("cms.manage");
+    const { searchParams } = new URL(req.url);
+    const kind = searchParams.get("kind");
+    const id = searchParams.get("id");
+
+    if (kind !== "faq" || !id) {
+      return NextResponse.json({ error: "Valid FAQ id is required." }, { status: 400 });
+    }
+
+    if (isSupabaseMode()) {
+      const { error } = await getSupabaseAdmin().from("faqs").delete().eq("id", id);
+      if (error) return NextResponse.json({ error: formatSupabaseError(error) }, { status: 500 });
+      revalidatePath("/faq");
+      await logAudit({ actorUserId: admin.id, action: "cms.faq_deleted", entityType: "faq", entityId: id });
+      return NextResponse.json({ ok: true });
+    }
+
+    getDb().prepare("DELETE FROM faqs WHERE id = ?").run(id);
+    await logAudit({ actorUserId: admin.id, action: "cms.faq_deleted", entityType: "faq", entityId: id });
     return NextResponse.json({ ok: true });
   } catch (err) {
     return handleApiError(err);

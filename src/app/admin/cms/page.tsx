@@ -8,19 +8,15 @@ import {
   mergeHomepageContent,
   type HomepageContent,
 } from "@/lib/cms/homepage-schema";
-import { ExternalLink, Save } from "lucide-react";
+import { ExternalLink, Save, Pencil, Trash2, Check, X } from "lucide-react";
 
 type TabKey =
   | "hero"
-  | "intro"
-  | "challenges"
   | "workflow"
   | "trustSplit"
   | "whoWeServe"
   | "services"
-  | "whyAestra"
   | "benefits"
-  | "joinCta"
   | "vision"
   | "finalCta"
   | "footer"
@@ -28,15 +24,11 @@ type TabKey =
 
 const TABS: Array<{ key: TabKey; label: string }> = [
   { key: "hero", label: "Hero" },
-  { key: "intro", label: "Introduction" },
-  { key: "challenges", label: "Challenges (6)" },
   { key: "workflow", label: "Workflow (6)" },
   { key: "trustSplit", label: "Trust Split" },
   { key: "whoWeServe", label: "Who We Serve" },
   { key: "services", label: "Services (10)" },
-  { key: "whyAestra", label: "Why Aestra" },
-  { key: "benefits", label: "Benefits (3)" },
-  { key: "joinCta", label: "Join CTAs" },
+  { key: "benefits", label: "Benefits" },
   { key: "vision", label: "Vision" },
   { key: "finalCta", label: "Final CTA" },
   { key: "footer", label: "Footer" },
@@ -48,6 +40,8 @@ export default function AdminWebsiteCmsPage() {
   const [cmsStatus, setCmsStatus] = useState<"published" | "draft">("published");
   const [faqs, setFaqs] = useState<Array<Record<string, unknown>>>([]);
   const [newFaq, setNewFaq] = useState({ category: "general", question: "", answer: "" });
+  const [editingFaqId, setEditingFaqId] = useState<string | null>(null);
+  const [editFaq, setEditFaq] = useState({ category: "general", question: "", answer: "", sortOrder: 0, isPublished: true });
   const [tab, setTab] = useState<TabKey>("hero");
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState("");
@@ -92,7 +86,7 @@ export default function AdminWebsiteCmsPage() {
       setCmsStatus(status);
       setMsg(
         status === "published"
-          ? "Published live — all homepage text updates are now visible at aestrajets.com."
+          ? "Published live — homepage, Services, Operators, and About pages now reflect your updates."
           : "Saved as draft."
       );
     }
@@ -101,14 +95,60 @@ export default function AdminWebsiteCmsPage() {
   async function addFaq(e: React.FormEvent) {
     e.preventDefault();
     if (!newFaq.question || !newFaq.answer) return;
+    setMsg("");
+    setErr("");
     const res = await fetch("/api/cms", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ kind: "faq", ...newFaq, isPublished: true }),
+      body: JSON.stringify({ kind: "faq", ...newFaq, sortOrder: faqs.length + 1, isPublished: true }),
     });
-    if (res.ok) {
+    const out = await res.json();
+    if (!res.ok) setErr(out.error || "Failed to add FAQ.");
+    else {
       setNewFaq({ category: "general", question: "", answer: "" });
       setMsg("FAQ published.");
+      load();
+    }
+  }
+
+  function startEditFaq(f: Record<string, unknown>) {
+    setEditingFaqId(String(f.id));
+    setEditFaq({
+      category: String(f.category || "general"),
+      question: String(f.question || ""),
+      answer: String(f.answer || ""),
+      sortOrder: Number(f.sort_order ?? 0),
+      isPublished: f.is_published !== false && f.is_published !== 0,
+    });
+  }
+
+  async function saveEditFaq() {
+    if (!editingFaqId || !editFaq.question || !editFaq.answer) return;
+    setMsg("");
+    setErr("");
+    const res = await fetch("/api/cms", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ kind: "faq", id: editingFaqId, ...editFaq }),
+    });
+    const out = await res.json();
+    if (!res.ok) setErr(out.error || "Failed to update FAQ.");
+    else {
+      setEditingFaqId(null);
+      setMsg("FAQ updated.");
+      load();
+    }
+  }
+
+  async function deleteFaq(id: string) {
+    if (!window.confirm("Delete this FAQ permanently?")) return;
+    setMsg("");
+    setErr("");
+    const res = await fetch(`/api/cms?kind=faq&id=${encodeURIComponent(id)}`, { method: "DELETE" });
+    const out = await res.json();
+    if (!res.ok) setErr(out.error || "Failed to delete FAQ.");
+    else {
+      setMsg("FAQ deleted.");
       load();
     }
   }
@@ -171,53 +211,10 @@ export default function AdminWebsiteCmsPage() {
           </div>
           <div><label className="aestra-label">Main Headline</label><input className="aestra-input" value={content.hero.headline} onChange={(e) => setContent({ ...content, hero: { ...content.hero, headline: e.target.value } })} /></div>
           <div><label className="aestra-label">Subtitle</label><textarea rows={2} className="aestra-input" value={content.hero.subtitle} onChange={(e) => setContent({ ...content, hero: { ...content.hero, subtitle: e.target.value } })} /></div>
-          <div><label className="aestra-label">Italic Quote</label><input className="aestra-input" value={content.hero.quote} onChange={(e) => setContent({ ...content, hero: { ...content.hero, quote: e.target.value } })} /></div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div><label className="aestra-label">Primary Button Text</label><input className="aestra-input" value={content.hero.primaryCta} onChange={(e) => setContent({ ...content, hero: { ...content.hero, primaryCta: e.target.value } })} /></div>
             <div><label className="aestra-label">Secondary Button Text</label><input className="aestra-input" value={content.hero.secondaryCta} onChange={(e) => setContent({ ...content, hero: { ...content.hero, secondaryCta: e.target.value } })} /></div>
             <div><label className="aestra-label">Background Image URL</label><input className="aestra-input" value={content.hero.imageUrl} onChange={(e) => setContent({ ...content, hero: { ...content.hero, imageUrl: e.target.value } })} /></div>
-          </div>
-        </div>
-      )}
-
-      {/* INTRO */}
-      {tab === "intro" && (
-        <div className="aestra-card p-6 sm:p-8 space-y-5">
-          <h2 className="font-serif text-2xl text-ivory">Introduction Section</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div><label className="aestra-label">Eyebrow</label><input className="aestra-input" value={content.intro.eyebrow} onChange={(e) => setContent({ ...content, intro: { ...content.intro, eyebrow: e.target.value } })} /></div>
-            <div><label className="aestra-label">Heading</label><input className="aestra-input" value={content.intro.heading} onChange={(e) => setContent({ ...content, intro: { ...content.intro, heading: e.target.value } })} /></div>
-          </div>
-          <div><label className="aestra-label">Description</label><textarea rows={2} className="aestra-input" value={content.intro.description} onChange={(e) => setContent({ ...content, intro: { ...content.intro, description: e.target.value } })} /></div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-            {content.intro.features.map((f, i) => (
-              <div key={i} className="border border-border-subtle bg-forest-deep p-4 space-y-3 rounded-[2px]">
-                <input className="aestra-input !text-xs" value={f.label} onChange={(e) => { const next = [...content.intro.features]; next[i] = { ...f, label: e.target.value }; setContent({ ...content, intro: { ...content.intro, features: next } }); }} />
-                <input className="aestra-input" value={f.title} onChange={(e) => { const next = [...content.intro.features]; next[i] = { ...f, title: e.target.value }; setContent({ ...content, intro: { ...content.intro, features: next } }); }} />
-                <textarea rows={3} className="aestra-input !text-xs" value={f.desc} onChange={(e) => { const next = [...content.intro.features]; next[i] = { ...f, desc: e.target.value }; setContent({ ...content, intro: { ...content.intro, features: next } }); }} />
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* CHALLENGES */}
-      {tab === "challenges" && (
-        <div className="aestra-card p-6 sm:p-8 space-y-5">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div><label className="aestra-label">Eyebrow</label><input className="aestra-input" value={content.challenges.eyebrow} onChange={(e) => setContent({ ...content, challenges: { ...content.challenges, eyebrow: e.target.value } })} /></div>
-            <div><label className="aestra-label">Heading</label><input className="aestra-input" value={content.challenges.heading} onChange={(e) => setContent({ ...content, challenges: { ...content.challenges, heading: e.target.value } })} /></div>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {content.challenges.items.map((item, i) => (
-              <div key={i} className="border border-border-subtle bg-forest-deep p-4 space-y-2 rounded-[2px]">
-                <div className="grid grid-cols-4 gap-2">
-                  <input className="aestra-input" value={item.num} onChange={(e) => { const next = [...content.challenges.items]; next[i] = { ...item, num: e.target.value }; setContent({ ...content, challenges: { ...content.challenges, items: next } }); }} />
-                  <input className="aestra-input col-span-3" value={item.title} onChange={(e) => { const next = [...content.challenges.items]; next[i] = { ...item, title: e.target.value }; setContent({ ...content, challenges: { ...content.challenges, items: next } }); }} />
-                </div>
-                <textarea rows={2} className="aestra-input !text-xs" value={item.desc} onChange={(e) => { const next = [...content.challenges.items]; next[i] = { ...item, desc: e.target.value }; setContent({ ...content, challenges: { ...content.challenges, items: next } }); }} />
-              </div>
-            ))}
           </div>
         </div>
       )}
@@ -233,10 +230,9 @@ export default function AdminWebsiteCmsPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {content.workflow.steps.map((s, i) => (
               <div key={i} className="border border-border-subtle bg-forest-deep p-4 space-y-2 rounded-[2px]">
-                <div className="grid grid-cols-4 gap-2">
-                  <input className="aestra-input" value={s.num} onChange={(e) => { const next = [...content.workflow.steps]; next[i] = { ...s, num: e.target.value }; setContent({ ...content, workflow: { ...content.workflow, steps: next } }); }} />
-                  <input className="aestra-input col-span-3" value={s.title} onChange={(e) => { const next = [...content.workflow.steps]; next[i] = { ...s, title: e.target.value }; setContent({ ...content, workflow: { ...content.workflow, steps: next } }); }} />
-                </div>
+                <label className="aestra-label">Stage {String(i + 1).padStart(2, "0")} Title</label>
+                <input className="aestra-input" value={s.title} onChange={(e) => { const next = [...content.workflow.steps]; next[i] = { ...s, title: e.target.value }; setContent({ ...content, workflow: { ...content.workflow, steps: next } }); }} />
+                <label className="aestra-label">Description (shown on How It Works page)</label>
                 <textarea rows={2} className="aestra-input !text-xs" value={s.desc} onChange={(e) => { const next = [...content.workflow.steps]; next[i] = { ...s, desc: e.target.value }; setContent({ ...content, workflow: { ...content.workflow, steps: next } }); }} />
               </div>
             ))}
@@ -260,6 +256,7 @@ export default function AdminWebsiteCmsPage() {
       {/* WHO WE SERVE */}
       {tab === "whoWeServe" && (
         <div className="aestra-card p-6 sm:p-8 space-y-5">
+          <p className="text-xs text-ivory-subtle">Titles appear on the homepage; titles and descriptions appear on the Operators page.</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div><label className="aestra-label">Eyebrow</label><input className="aestra-input" value={content.whoWeServe.eyebrow} onChange={(e) => setContent({ ...content, whoWeServe: { ...content.whoWeServe, eyebrow: e.target.value } })} /></div>
             <div><label className="aestra-label">Heading</label><input className="aestra-input" value={content.whoWeServe.heading} onChange={(e) => setContent({ ...content, whoWeServe: { ...content.whoWeServe, heading: e.target.value } })} /></div>
@@ -278,10 +275,10 @@ export default function AdminWebsiteCmsPage() {
       {/* SERVICES */}
       {tab === "services" && (
         <div className="aestra-card p-6 sm:p-8 space-y-5">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <p className="text-xs text-ivory-subtle">Updates the live Services page (/services), grouped under Crew Supply, Verification &amp; Compliance, and Operations &amp; Payments.</p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div><label className="aestra-label">Eyebrow</label><input className="aestra-input" value={content.services.eyebrow} onChange={(e) => setContent({ ...content, services: { ...content.services, eyebrow: e.target.value } })} /></div>
-            <div><label className="aestra-label">Heading</label><input className="aestra-input" value={content.services.heading} onChange={(e) => setContent({ ...content, services: { ...content.services, heading: e.target.value } })} /></div>
-            <div><label className="aestra-label">Link Label</label><input className="aestra-input" value={content.services.ctaLabel} onChange={(e) => setContent({ ...content, services: { ...content.services, ctaLabel: e.target.value } })} /></div>
+            <div><label className="aestra-label">Page Heading</label><input className="aestra-input" value={content.services.heading} onChange={(e) => setContent({ ...content, services: { ...content.services, heading: e.target.value } })} /></div>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {content.services.items.map((svc, i) => (
@@ -294,34 +291,14 @@ export default function AdminWebsiteCmsPage() {
         </div>
       )}
 
-      {/* WHY AESTRA */}
-      {tab === "whyAestra" && (
-        <div className="aestra-card p-6 sm:p-8 space-y-5">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div><label className="aestra-label">Eyebrow</label><input className="aestra-input" value={content.whyAestra.eyebrow} onChange={(e) => setContent({ ...content, whyAestra: { ...content.whyAestra, eyebrow: e.target.value } })} /></div>
-            <div><label className="aestra-label">Heading</label><input className="aestra-input" value={content.whyAestra.heading} onChange={(e) => setContent({ ...content, whyAestra: { ...content.whyAestra, heading: e.target.value } })} /></div>
-            <div><label className="aestra-label">Image URL</label><input className="aestra-input" value={content.whyAestra.imageUrl} onChange={(e) => setContent({ ...content, whyAestra: { ...content.whyAestra, imageUrl: e.target.value } })} /></div>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {content.whyAestra.points.map((pt, i) => (
-              <input key={i} className="aestra-input" value={pt} onChange={(e) => { const next = [...content.whyAestra.points]; next[i] = e.target.value; setContent({ ...content, whyAestra: { ...content.whyAestra, points: next } }); }} />
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* BENEFITS */}
+      {/* BENEFITS (Operators & Crew) */}
       {tab === "benefits" && (
         <div className="aestra-card p-6 sm:p-8 space-y-5">
+          <p className="text-xs text-ivory-subtle">Updates Operational Advantages on /operators and Built Around Your Career on the homepage.</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div><label className="aestra-label">Eyebrow</label><input className="aestra-input" value={content.benefits.eyebrow} onChange={(e) => setContent({ ...content, benefits: { ...content.benefits, eyebrow: e.target.value } })} /></div>
-            <div><label className="aestra-label">Heading</label><input className="aestra-input" value={content.benefits.heading} onChange={(e) => setContent({ ...content, benefits: { ...content.benefits, heading: e.target.value } })} /></div>
-          </div>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            {content.benefits.columns.map((col, ci) => (
+            {content.benefits.columns.slice(0, 2).map((col, ci) => (
               <div key={ci} className="border border-border-subtle bg-forest-deep p-4 space-y-3 rounded-[2px]">
-                <input className="aestra-input" value={col.heading} onChange={(e) => { const next = [...content.benefits.columns]; next[ci] = { ...col, heading: e.target.value }; setContent({ ...content, benefits: { ...content.benefits, columns: next } }); }} />
-                <input className="aestra-input !text-xs" value={col.tagline} onChange={(e) => { const next = [...content.benefits.columns]; next[ci] = { ...col, tagline: e.target.value }; setContent({ ...content, benefits: { ...content.benefits, columns: next } }); }} />
+                <h3 className="font-serif text-lg text-ivory">{ci === 0 ? "For Operators (/operators)" : "For Pilots & Cabin Crew (Homepage)"}</h3>
                 {col.items.map((it, ii) => (
                   <input key={ii} className="aestra-input !text-xs" value={it} onChange={(e) => { const next = [...content.benefits.columns]; const items = [...col.items]; items[ii] = e.target.value; next[ci] = { ...col, items }; setContent({ ...content, benefits: { ...content.benefits, columns: next } }); }} />
                 ))}
@@ -331,29 +308,10 @@ export default function AdminWebsiteCmsPage() {
         </div>
       )}
 
-      {/* JOIN CTAs */}
-      {tab === "joinCta" && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="aestra-card p-6 space-y-3">
-            <h3 className="font-serif text-xl text-ivory">Operator Panel</h3>
-            <input className="aestra-input" value={content.joinCta.operatorEyebrow} onChange={(e) => setContent({ ...content, joinCta: { ...content.joinCta, operatorEyebrow: e.target.value } })} />
-            <input className="aestra-input" value={content.joinCta.operatorHeading} onChange={(e) => setContent({ ...content, joinCta: { ...content.joinCta, operatorHeading: e.target.value } })} />
-            <textarea rows={3} className="aestra-input !text-xs" value={content.joinCta.operatorDesc} onChange={(e) => setContent({ ...content, joinCta: { ...content.joinCta, operatorDesc: e.target.value } })} />
-            <input className="aestra-input" value={content.joinCta.operatorCta} onChange={(e) => setContent({ ...content, joinCta: { ...content.joinCta, operatorCta: e.target.value } })} />
-          </div>
-          <div className="aestra-card p-6 space-y-3">
-            <h3 className="font-serif text-xl text-ivory">Professional Panel</h3>
-            <input className="aestra-input" value={content.joinCta.crewEyebrow} onChange={(e) => setContent({ ...content, joinCta: { ...content.joinCta, crewEyebrow: e.target.value } })} />
-            <input className="aestra-input" value={content.joinCta.crewHeading} onChange={(e) => setContent({ ...content, joinCta: { ...content.joinCta, crewHeading: e.target.value } })} />
-            <textarea rows={3} className="aestra-input !text-xs" value={content.joinCta.crewDesc} onChange={(e) => setContent({ ...content, joinCta: { ...content.joinCta, crewDesc: e.target.value } })} />
-            <input className="aestra-input" value={content.joinCta.crewCta} onChange={(e) => setContent({ ...content, joinCta: { ...content.joinCta, crewCta: e.target.value } })} />
-          </div>
-        </div>
-      )}
-
       {/* VISION */}
       {tab === "vision" && (
         <div className="aestra-card p-6 sm:p-8 space-y-4">
+          <p className="text-xs text-ivory-subtle">Displayed on the About page (/about).</p>
           <div><label className="aestra-label">Eyebrow</label><input className="aestra-input" value={content.vision.eyebrow} onChange={(e) => setContent({ ...content, vision: { ...content.vision, eyebrow: e.target.value } })} /></div>
           <div><label className="aestra-label">Vision Statement</label><textarea rows={4} className="aestra-input" value={content.vision.statement} onChange={(e) => setContent({ ...content, vision: { ...content.vision, statement: e.target.value } })} /></div>
           <div><label className="aestra-label">Attribution Tagline</label><input className="aestra-input" value={content.vision.attribution} onChange={(e) => setContent({ ...content, vision: { ...content.vision, attribution: e.target.value } })} /></div>
@@ -363,13 +321,10 @@ export default function AdminWebsiteCmsPage() {
       {/* FINAL CTA */}
       {tab === "finalCta" && (
         <div className="aestra-card p-6 sm:p-8 space-y-4">
+          <p className="text-xs text-ivory-subtle">Buttons link directly to Get in Touch (/contact) and your uploaded Company Brochure PDF (/admin/settings).</p>
           <div><label className="aestra-label">Eyebrow</label><input className="aestra-input" value={content.finalCta.eyebrow} onChange={(e) => setContent({ ...content, finalCta: { ...content.finalCta, eyebrow: e.target.value } })} /></div>
           <div><label className="aestra-label">Heading</label><input className="aestra-input" value={content.finalCta.heading} onChange={(e) => setContent({ ...content, finalCta: { ...content.finalCta, heading: e.target.value } })} /></div>
           <div><label className="aestra-label">Subtitle</label><textarea rows={2} className="aestra-input" value={content.finalCta.subtitle} onChange={(e) => setContent({ ...content, finalCta: { ...content.finalCta, subtitle: e.target.value } })} /></div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div><label className="aestra-label">Primary Button</label><input className="aestra-input" value={content.finalCta.primaryCta} onChange={(e) => setContent({ ...content, finalCta: { ...content.finalCta, primaryCta: e.target.value } })} /></div>
-            <div><label className="aestra-label">Secondary Button</label><input className="aestra-input" value={content.finalCta.secondaryCta} onChange={(e) => setContent({ ...content, finalCta: { ...content.finalCta, secondaryCta: e.target.value } })} /></div>
-          </div>
         </div>
       )}
 
@@ -393,7 +348,7 @@ export default function AdminWebsiteCmsPage() {
       {tab === "faqs" && (
         <div className="aestra-card p-6 space-y-5">
           <h2 className="font-serif text-2xl text-ivory">FAQs ({faqs.length})</h2>
-          <form onSubmit={addFaq} className="space-y-3">
+          <form onSubmit={addFaq} className="space-y-3 border-b border-border-subtle pb-5">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               <select className="aestra-input" value={newFaq.category} onChange={(e) => setNewFaq({ ...newFaq, category: e.target.value })}>
                 <option value="general">General</option><option value="verification">Verification</option><option value="operators">Operators</option><option value="professionals">Professionals</option><option value="payments">Payments</option>
@@ -403,14 +358,62 @@ export default function AdminWebsiteCmsPage() {
             <textarea rows={2} className="aestra-input" placeholder="Answer" value={newFaq.answer} onChange={(e) => setNewFaq({ ...newFaq, answer: e.target.value })} />
             <button type="submit" className="aestra-btn-primary !py-2">Add Published FAQ</button>
           </form>
-          <div className="divide-y divide-border-subtle pt-3">
-            {faqs.map((f, i) => (
-              <div key={String(f.id ?? i)} className="py-3 text-xs">
-                <p className="text-gold-metallic uppercase tracking-[0.16em] text-[10px]">{String(f.category)}</p>
-                <p className="text-ivory font-medium mt-1">{String(f.question)}</p>
-                <p className="text-ivory-muted mt-1">{String(f.answer)}</p>
-              </div>
-            ))}
+
+          <div className="divide-y divide-border-subtle">
+            {faqs.map((f, i) => {
+              const id = String(f.id ?? i);
+              const isEditing = editingFaqId === id;
+              return (
+                <div key={id} className="py-4 text-xs">
+                  {isEditing ? (
+                    <div className="space-y-3 bg-forest-deep border border-gold-antique/40 p-4 rounded-[2px]">
+                      <div className="grid grid-cols-1 sm:grid-cols-4 gap-2">
+                        <select className="aestra-input" value={editFaq.category} onChange={(e) => setEditFaq({ ...editFaq, category: e.target.value })}>
+                          <option value="general">General</option><option value="verification">Verification</option><option value="operators">Operators</option><option value="professionals">Professionals</option><option value="payments">Payments</option>
+                        </select>
+                        <input className="aestra-input sm:col-span-2" value={editFaq.question} onChange={(e) => setEditFaq({ ...editFaq, question: e.target.value })} />
+                        <label className="flex items-center gap-2 text-xs text-ivory-muted px-2">
+                          <input type="checkbox" checked={editFaq.isPublished} onChange={(e) => setEditFaq({ ...editFaq, isPublished: e.target.checked })} />
+                          Published
+                        </label>
+                      </div>
+                      <textarea rows={3} className="aestra-input" value={editFaq.answer} onChange={(e) => setEditFaq({ ...editFaq, answer: e.target.value })} />
+                      <div className="flex items-center gap-2">
+                        <button type="button" onClick={saveEditFaq} className="aestra-btn-primary !py-1.5 !px-3 !text-[10px]">
+                          <Check className="w-3.5 h-3.5" /> Save
+                        </button>
+                        <button type="button" onClick={() => setEditingFaqId(null)} className="aestra-btn-secondary !py-1.5 !px-3 !text-[10px]">
+                          <X className="w-3.5 h-3.5" /> Cancel
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-2">
+                          <p className="text-gold-metallic uppercase tracking-[0.16em] text-[10px]">{String(f.category)}</p>
+                          {(f.is_published === false || f.is_published === 0) && (
+                            <span className="text-[9px] uppercase tracking-[0.12em] text-ivory-subtle border border-border-subtle px-1.5 py-0.5 rounded-[2px]">Draft</span>
+                          )}
+                        </div>
+                        <p className="text-ivory font-medium text-sm mt-1">{String(f.question)}</p>
+                        <p className="text-ivory-muted mt-1 leading-relaxed">{String(f.answer)}</p>
+                      </div>
+                      {Boolean(f.id) && (
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <button type="button" onClick={() => startEditFaq(f)} title="Edit FAQ" className="p-2 border border-border-subtle rounded-[2px] text-ivory-muted hover:text-gold-champagne hover:border-gold-antique/50 transition-colors">
+                            <Pencil className="w-3.5 h-3.5" />
+                          </button>
+                          <button type="button" onClick={() => deleteFaq(String(f.id))} title="Delete FAQ" className="p-2 border border-border-subtle rounded-[2px] text-ivory-muted hover:text-red-300 hover:border-red-700/60 transition-colors">
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       )}

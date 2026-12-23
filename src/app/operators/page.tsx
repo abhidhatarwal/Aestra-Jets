@@ -10,11 +10,16 @@ import {
 import { PublicHeader } from "@/components/layout/public-header";
 import { PublicFooter } from "@/components/layout/public-footer";
 import { Eyebrow, GoldDivider } from "@/components/ui/brand-primitives";
-import { BENEFITS_COLUMNS, WHO_WE_SERVE } from "@/lib/cms/defaults";
+import { loadHomepageContent } from "@/lib/cms/load-homepage";
+
+export const revalidate = 60;
 
 const SERVE_ICONS = [Plane, Compass, Building2, Briefcase, HeartPulse, Award];
 
-export default function OperatorsInfoPage() {
+export default async function OperatorsInfoPage() {
+  const c = await loadHomepageContent(false);
+  const operatorBenefits = c.benefits.columns[0]?.items || [];
+
   return (
     <div className="min-h-screen flex flex-col bg-forest-deep">
       <PublicHeader />
@@ -32,12 +37,17 @@ export default function OperatorsInfoPage() {
               protection, and gateway-ready invoicing.
             </p>
             <div className="mt-6 sm:mt-8 flex flex-wrap gap-3 sm:gap-4">
-              <Link href="/register?role=operator" className="aestra-btn-primary">Register Organisation</Link>
+              <Link href="/register?role=operator" className="aestra-btn-primary">
+                Register Organisation
+              </Link>
+              <Link href="/how-it-works" className="aestra-btn-secondary">
+                See How It Works
+              </Link>
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
-            {WHO_WE_SERVE.map((s, idx) => {
+            {c.whoWeServe.items.map((s, idx) => {
               const Icon = SERVE_ICONS[idx % SERVE_ICONS.length];
               return (
                 <div
@@ -53,9 +63,11 @@ export default function OperatorsInfoPage() {
           </div>
 
           <div className="luxury-frame bg-emerald-dark p-6 sm:p-10">
-            <h2 className="font-serif text-2xl sm:text-3xl text-ivory mb-4 sm:mb-6">Operational Advantages</h2>
+            <h2 className="font-serif text-2xl sm:text-3xl text-ivory mb-4 sm:mb-6">
+              Operational Advantages
+            </h2>
             <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 text-sm text-ivory-muted">
-              {BENEFITS_COLUMNS[0].items.map((item) => (
+              {operatorBenefits.map((item) => (
                 <li key={item} className="flex items-center gap-3">
                   <span className="text-gold-antique shrink-0">◆</span>
                   <span>{item}</span>
@@ -65,7 +77,7 @@ export default function OperatorsInfoPage() {
           </div>
         </div>
       </main>
-      <PublicFooter />
+      <PublicFooter footerContent={c.footer} />
     </div>
   );
 }

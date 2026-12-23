@@ -1,13 +1,14 @@
 import { PublicHeader } from "@/components/layout/public-header";
 import { PublicFooter } from "@/components/layout/public-footer";
 import { Eyebrow, GoldDivider } from "@/components/ui/brand-primitives";
+import { FaqAccordion, type FaqItem } from "@/components/faq/faq-accordion";
 import { getSupabaseAdmin, isSupabaseMode } from "@/lib/supabase/admin";
 import { DEFAULT_FAQS } from "@/lib/cms/defaults";
 
 export const revalidate = 60;
 
 export default async function FaqPage() {
-  let faqs: Array<{ id?: string; category: string; question: string; answer: string }> = DEFAULT_FAQS;
+  let faqs: FaqItem[] = DEFAULT_FAQS;
   try {
     if (isSupabaseMode()) {
       const { data } = await getSupabaseAdmin()
@@ -31,17 +32,7 @@ export default async function FaqPage() {
             Clarity on Every Standard
           </h1>
           <GoldDivider className="my-5 sm:my-7" />
-          <div className="space-y-3.5 sm:space-y-4 mt-7 sm:mt-10">
-            {faqs.map((faq, idx) => (
-              <div key={faq.id ?? idx} className="aestra-card p-5 sm:p-7">
-                <p className="text-[10px] uppercase tracking-[0.2em] text-gold-metallic mb-2">
-                  {faq.category}
-                </p>
-                <h2 className="font-serif text-xl sm:text-2xl text-ivory mb-2 sm:mb-3">{faq.question}</h2>
-                <p className="text-sm text-ivory-muted leading-relaxed">{faq.answer}</p>
-              </div>
-            ))}
-          </div>
+          <FaqAccordion faqs={faqs} />
         </div>
       </main>
       <PublicFooter />

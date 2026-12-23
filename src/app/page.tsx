@@ -20,11 +20,18 @@ import { PublicHeader } from "@/components/layout/public-header";
 import { PublicFooter } from "@/components/layout/public-footer";
 import { Eyebrow, GoldDivider } from "@/components/ui/brand-primitives";
 import { loadHomepageContent } from "@/lib/cms/load-homepage";
-import { BENEFITS_COLUMNS } from "@/lib/cms/defaults";
 
 export const revalidate = 60;
 
 const SERVE_ICONS = [Plane, Compass, Building2, Briefcase, HeartPulse, Award];
+const CREW_ROLES = [
+  "Captain",
+  "First Officer",
+  "Second Officer",
+  "Cabin Crew",
+  "Flight Instructor",
+  "Aviation Specialist",
+];
 const WORKFLOW_ICONS = [
   ClipboardList,
   Search,
@@ -81,6 +88,24 @@ export default async function HomePage() {
                 </Link>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* OPERATIONAL STANDARDS STRIP */}
+        <section className="bg-forest-deep border-b border-border-subtle/80">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 py-4 sm:py-5 flex flex-wrap items-center justify-center sm:justify-between gap-x-6 gap-y-2 text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-ivory-muted">
+            <span className="flex items-center gap-2">
+              <span className="text-gold-metallic">◆</span>
+              DGCA · EASA · FAA · ICAO Aligned
+            </span>
+            <span className="flex items-center gap-2">
+              <span className="text-gold-metallic">◆</span>
+              Human-Reviewed Credentials
+            </span>
+            <span className="flex items-center gap-2">
+              <span className="text-gold-metallic">◆</span>
+              Private PII Protection
+            </span>
           </div>
         </section>
 
@@ -193,6 +218,16 @@ export default async function HomePage() {
                 calendar inside a single discreet portal built for business aviation professionals.
                 Sensitive documents and licence numbers are never exposed publicly.
               </p>
+              <div className="flex flex-wrap gap-2 pt-1">
+                {CREW_ROLES.map((role) => (
+                  <span
+                    key={role}
+                    className="px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] text-ivory-muted border border-border-subtle bg-forest-deep/60 rounded-[2px]"
+                  >
+                    {role}
+                  </span>
+                ))}
+              </div>
               <div className="pt-2 sm:pt-3 flex flex-wrap gap-3 sm:gap-4">
                 <Link href="/register?role=professional" className="aestra-btn-primary">
                   Create Crew Profile
@@ -205,7 +240,7 @@ export default async function HomePage() {
                 Built Around Your Career
               </h3>
               <ul className="flex flex-col space-y-2.5 sm:space-y-3.5 text-sm text-ivory-muted">
-                {BENEFITS_COLUMNS[1].items.map((item) => (
+                {(c.benefits.columns[1]?.items || []).map((item) => (
                   <li key={item} className="flex items-center gap-3">
                     <span className="text-gold-antique shrink-0">◆</span>
                     <span>{item}</span>

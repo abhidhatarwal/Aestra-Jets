@@ -18,6 +18,7 @@ export default function AdminUsersPage() {
   const [canSendEmail, setCanSendEmail] = useState(false);
   const [myEmail, setMyEmail] = useState("fly@aestrajets.com");
   const [query, setQuery] = useState("");
+  const [filter, setFilter] = useState<"all" | "executive" | "operator" | "professional" | "suspended">("all");
   const [msg, setMsg] = useState("");
   const [err, setErr] = useState("");
   const [emailTarget, setEmailTarget] = useState<EmailComposerTarget | null>(null);
@@ -72,9 +73,23 @@ export default function AdminUsersPage() {
     setEmailOpen(true);
   }
 
-  const filtered = users.filter((u) =>
-    `${u.full_name} ${u.email} ${u.role_slugs}`.toLowerCase().includes(query.toLowerCase())
-  );
+  const filtered = users.filter((u) => {
+    const slugs = String(u.role_slugs || "").toLowerCase();
+    const status = String(u.status || "").toLowerCase();
+    if (filter === "executive" && !slugs.includes("super_admin") && !slugs.includes("admin_staff")) return false;
+    if (filter === "operator" && !slugs.includes("operator")) return false;
+    if (filter === "professional" && !slugs.includes("professional")) return false;
+    if (filter === "suspended" && status === "active") return false;
+    return `${u.full_name} ${u.email} ${u.role_slugs}`.toLowerCase().includes(query.toLowerCase());
+  });
+
+  const FILTER_PILLS: Array<{ key: typeof filter; label: string }> = [
+    { key: "all", label: "All Users" },
+    { key: "executive", label: "Executive Team" },
+    { key: "operator", label: "Operators" },
+    { key: "professional", label: "Crew" },
+    { key: "suspended", label: "Suspended / Inactive" },
+  ];
 
   return (
     <div className="space-y-6">
@@ -107,6 +122,23 @@ export default function AdminUsersPage() {
             </Link>
           )}
         </div>
+      </div>
+
+      <div className="flex flex-wrap gap-2">
+        {FILTER_PILLS.map((p) => (
+          <button
+            key={p.key}
+            type="button"
+            onClick={() => setFilter(p.key)}
+            className={`px-3 py-1.5 text-[11px] uppercase tracking-[0.12em] rounded-[2px] border transition-colors ${
+              filter === p.key
+                ? "border-gold-antique bg-gold-antique/15 text-gold-champagne"
+                : "border-border-subtle text-ivory-muted hover:text-ivory"
+            }`}
+          >
+            {p.label}
+          </button>
+        ))}
       </div>
 
       {msg && (

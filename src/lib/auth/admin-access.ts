@@ -3,7 +3,7 @@ import type { SessionUser } from "@/types";
 export interface AdminRouteRule {
   href: string;
   label: string;
-  icon: "dashboard" | "profile" | "org" | "verify" | "users" | "payments" | "cms" | "settings" | "audit" | "messages";
+  icon: "dashboard" | "profile" | "org" | "verify" | "users" | "payments" | "cms" | "settings" | "audit" | "messages" | "requirements" | "documents";
   allowed: (user: SessionUser) => boolean;
 }
 
@@ -35,6 +35,20 @@ export const ADMIN_NAV_RULES: AdminRouteRule[] = [
     label: "Verification Queue",
     icon: "verify",
     allowed: (u) => has(u, "verifications.review") || has(u, "operators.verify"),
+  },
+  {
+    href: "/admin/operations",
+    label: "Operations",
+    icon: "requirements",
+    allowed: (u) =>
+      !u.isAdvisor &&
+      (isLevel1Or2(u) || u.hierarchyLevel === 3 || has(u, "marketplace.moderate")),
+  },
+  {
+    href: "/admin/enquiries",
+    label: "Enquiries",
+    icon: "documents",
+    allowed: (u) => !u.isAdvisor && (isLevel1Or2(u) || u.hierarchyLevel === 3),
   },
   {
     href: "/admin/users",
