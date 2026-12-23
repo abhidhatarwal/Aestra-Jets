@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { PublicHeader } from "@/components/layout/public-header";
@@ -10,6 +11,7 @@ export const revalidate = 60;
 
 const AIRCRAFT_SHOWCASE = [
   {
+    id: "light",
     title: "Light Jets",
     examples: "Phenom 300E · Citation CJ4",
     crew: "2 Pilots · Optional Cabin Crew",
@@ -17,6 +19,7 @@ const AIRCRAFT_SHOWCASE = [
     alt: "Light business jet on private tarmac at dusk",
   },
   {
+    id: "midsize",
     title: "Midsize & Super-Midsize",
     examples: "Challenger 350 · Praetor 600",
     crew: "2 Pilots · 1 Cabin Crew",
@@ -24,6 +27,7 @@ const AIRCRAFT_SHOWCASE = [
     alt: "Super-midsize business jet inside dark luxury hangar",
   },
   {
+    id: "heavy",
     title: "Heavy Jets",
     examples: "Challenger 650 · Falcon 2000LXS",
     crew: "2–3 Pilots · 1–2 Cabin Crew",
@@ -31,6 +35,7 @@ const AIRCRAFT_SHOWCASE = [
     alt: "Heavy business jet on private airport apron at blue hour",
   },
   {
+    id: "ultra",
     title: "Ultra-Long Range",
     examples: "G650ER · Global 7500 · Falcon 8X",
     crew: "3+ Pilots · 2–3 Cabin Crew",
@@ -72,9 +77,9 @@ export default async function AircraftPage() {
           {/* 4-CARD PHOTO STRIP */}
           <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {AIRCRAFT_SHOWCASE.map((ac) => (
-              <a
-                key={ac.title}
-                href="#crew-explorer"
+              <Link
+                key={ac.id}
+                href={`/aircraft?class=${ac.id}#crew-explorer`}
                 className="group relative overflow-hidden rounded-[2px] border border-border-subtle hover:border-gold-antique/60 transition-all bg-forest-rich flex flex-col"
               >
                 <div className="relative h-44 sm:h-48 overflow-hidden">
@@ -97,12 +102,14 @@ export default async function AircraftPage() {
                     {ac.crew}
                   </p>
                 </div>
-              </a>
+              </Link>
             ))}
           </section>
 
           {/* INTERACTIVE CREW COMPLEMENT EXPLORER */}
-          <AircraftCrewExplorer />
+          <Suspense fallback={<div className="aestra-card p-8 text-sm text-ivory-muted">Loading explorer...</div>}>
+            <AircraftCrewExplorer />
+          </Suspense>
         </div>
       </main>
       <PublicFooter footerContent={c.footer} />

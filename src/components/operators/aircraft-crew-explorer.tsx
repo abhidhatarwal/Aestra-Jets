@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { ArrowRight, Plane, Users, Clock, ShieldCheck, CheckCircle2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Eyebrow, GoldDivider } from "@/components/ui/brand-primitives";
@@ -254,11 +255,28 @@ const AIRCRAFT_CATEGORIES: AircraftCategorySpec[] = [
   },
 ];
 
-export function AircraftCrewExplorer() {
-  const [catId, setCatId] = useState<string>("midsize");
-  const activeCategory = AIRCRAFT_CATEGORIES.find((c) => c.id === catId) || AIRCRAFT_CATEGORIES[0];
-  const [modelId, setModelId] = useState<string>(activeCategory.models[0].id);
+const VALID_CLASSES = new Set(AIRCRAFT_CATEGORIES.map((c) => c.id));
 
+export function AircraftCrewExplorer() {
+  const searchParams = useSearchParams();
+  const classParam = searchParams.get("class") || "";
+  const initialClass = VALID_CLASSES.has(classParam) ? classParam : "midsize";
+
+  const [catId, setCatId] = useState<string>(initialClass);
+  const [modelId, setModelId] = useState<string>(
+    (AIRCRAFT_CATEGORIES.find((c) => c.id === initialClass) || AIRCRAFT_CATEGORIES[0]).models[0].id
+  );
+
+  useEffect(() => {
+    const param = searchParams.get("class") || "";
+    if (VALID_CLASSES.has(param)) {
+      setCatId(param);
+      const nextCat = AIRCRAFT_CATEGORIES.find((c) => c.id === param);
+      if (nextCat && nextCat.models.length > 0) setModelId(nextCat.models[0].id);
+    }
+  }, [searchParams]);
+
+  const activeCategory = AIRCRAFT_CATEGORIES.find((c) => c.id === catId) || AIRCRAFT_CATEGORIES[0];
   const activeModel =
     activeCategory.models.find((m) => m.id === modelId) || activeCategory.models[0];
 
@@ -340,7 +358,6 @@ export function AircraftCrewExplorer() {
 
         {/* Selected Model Breakdown */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
-          {/* Left: Metrics & Complement */}
           <div className="lg:col-span-6 space-y-5">
             <div>
               <p className="text-[11px] uppercase tracking-[0.18em] text-ivory-subtle">
@@ -375,7 +392,6 @@ export function AircraftCrewExplorer() {
               </div>
             </div>
 
-            {/* Crew Complement */}
             <div className="border border-gold-antique/35 bg-forest-deep/80 p-4 sm:p-5 rounded-[2px] space-y-3">
               <p className="text-[10px] uppercase tracking-[0.18em] text-gold-champagne font-semibold">
                 Typical Crew Complement
@@ -412,7 +428,6 @@ export function AircraftCrewExplorer() {
             </div>
           </div>
 
-          {/* Right: Documentation Checklist & CTAs */}
           <div className="lg:col-span-6 flex flex-col justify-between gap-6">
             <div className="space-y-4">
               <div className="flex items-center gap-2 text-gold-champagne">

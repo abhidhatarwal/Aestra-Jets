@@ -20,23 +20,24 @@ import { PublicHeader } from "@/components/layout/public-header";
 import { PublicFooter } from "@/components/layout/public-footer";
 import { Eyebrow, GoldDivider } from "@/components/ui/brand-primitives";
 import { loadHomepageContent } from "@/lib/cms/load-homepage";
+import { DEFAULT_FAQS } from "@/lib/cms/defaults";
+import { getSupabaseAdmin, isSupabaseMode } from "@/lib/supabase/admin";
+import { FaqPreview, type PreviewFaq } from "@/components/faq/faq-preview";
 
 export const revalidate = 60;
 
 const SERVE_ICONS = [Plane, Compass, Building2, Briefcase, HeartPulse, Award];
 const AIRCRAFT_STRIP = [
-  { title: "Light Jets", image: "/images/aircraft-light.jpg", alt: "Light business jet on tarmac at dusk" },
-  { title: "Midsize Jets", image: "/images/aircraft-midsize.jpg", alt: "Super-midsize business jet inside luxury hangar" },
-  { title: "Heavy Jets", image: "/images/aircraft-heavy.jpg", alt: "Heavy business jet on private apron at blue hour" },
-  { title: "Ultra-Long Range", image: "/images/hero-jet.jpg", alt: "Ultra-long-range business jet at twilight" },
+  { id: "light", title: "Light Jets", image: "/images/aircraft-light.jpg", alt: "Light business jet on tarmac at dusk" },
+  { id: "midsize", title: "Midsize Jets", image: "/images/aircraft-midsize.jpg", alt: "Super-midsize business jet inside luxury hangar" },
+  { id: "heavy", title: "Heavy Jets", image: "/images/aircraft-heavy.jpg", alt: "Heavy business jet on private apron at blue hour" },
+  { id: "ultra", title: "Ultra-Long Range", image: "/images/hero-jet.jpg", alt: "Ultra-long-range business jet at twilight" },
 ];
 const CREW_ROLES = [
-  "Captain",
-  "First Officer",
-  "Second Officer",
+  "Pilots",
   "Cabin Crew",
-  "Flight Instructor",
-  "Aviation Specialist",
+  "Instructors",
+  "Specialists",
 ];
 const WORKFLOW_ICONS = [
   ClipboardList,
@@ -49,6 +50,20 @@ const WORKFLOW_ICONS = [
 
 export default async function HomePage() {
   const c = await loadHomepageContent(false);
+  let topFaqs: PreviewFaq[] = DEFAULT_FAQS.slice(0, 3);
+  try {
+    if (isSupabaseMode()) {
+      const { data } = await getSupabaseAdmin()
+        .from("faqs")
+        .select("id, question, answer")
+        .eq("is_published", true)
+        .order("sort_order", { ascending: true })
+        .limit(3);
+      if (data && data.length > 0) topFaqs = data;
+    }
+  } catch {
+    // Graceful fallback
+  }
 
   return (
     <div className="min-h-screen flex flex-col bg-forest-deep">
@@ -210,8 +225,8 @@ export default async function HomePage() {
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
               {AIRCRAFT_STRIP.map((ac) => (
                 <Link
-                  key={ac.title}
-                  href="/aircraft"
+                  key={ac.id}
+                  href={`/aircraft?class=${ac.id}#crew-explorer`}
                   className="group relative h-32 sm:h-40 lg:h-44 overflow-hidden rounded-[2px] border border-border-subtle hover:border-gold-antique transition-colors"
                 >
                   <Image
@@ -279,8 +294,11 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* 6. FINAL CTA — REDESIGNED EXECUTIVE BANNER */}
-        <section className="py-12 sm:py-16 lg:py-24 bg-forest-rich">
+        {/* 6. FAQ PREVIEW (TOP 3) */}
+        <FaqPreview faqs={topFaqs} />
+
+        {/* 7. FINAL CTA — REDESIGNED EXECUTIVE BANNER */}
+        <section className="py-12 sm:py-16 lg:py-24 bg-forest-deep">
           <div className="max-w-7xl mx-auto px-5 sm:px-8">
             <div className="luxury-frame relative overflow-hidden bg-gradient-to-br from-emerald-dark via-forest-rich to-forest-deep p-6 sm:p-12 lg:p-16">
               <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-gold-antique/10 blur-3xl" />
