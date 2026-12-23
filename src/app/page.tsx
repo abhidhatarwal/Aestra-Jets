@@ -22,7 +22,7 @@ import { Eyebrow, GoldDivider } from "@/components/ui/brand-primitives";
 import { loadHomepageContent } from "@/lib/cms/load-homepage";
 import { BENEFITS_COLUMNS } from "@/lib/cms/defaults";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 const SERVE_ICONS = [Plane, Compass, Building2, Briefcase, Users, HeartPulse, Award];
 const WORKFLOW_ICONS = [
@@ -109,12 +109,7 @@ export default async function HomePage() {
                     href="/about#how-it-works"
                     className="relative min-h-[144px] bg-gradient-to-b from-emerald-dark to-forest-deep/90 border border-border-subtle border-t-gold-antique/55 px-5 py-7 rounded-[2px] flex flex-col items-center justify-center text-center gap-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-gold-antique hover:from-emerald-muted/50 hover:to-emerald-dark group"
                   >
-                    <div className="flex items-center justify-center gap-2 text-gold-champagne">
-                      <span className="font-serif text-lg font-semibold tracking-[0.06em]">
-                        {step.num}.
-                      </span>
-                      <Icon className="w-4 h-4 text-gold-metallic stroke-[1.6] transition-transform duration-200 group-hover:scale-110" />
-                    </div>
+                    <Icon className="w-5 h-5 text-gold-metallic stroke-[1.6] transition-transform duration-200 group-hover:scale-110" />
                     <h3 className="font-serif text-[21px] font-semibold text-ivory leading-snug tracking-[0.01em] group-hover:text-gold-champagne transition-colors">
                       {step.title}
                     </h3>

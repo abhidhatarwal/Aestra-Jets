@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { getDb, newId, nowIso } from "@/lib/db/sqlite";
 import { getSupabaseAdmin, isSupabaseMode, formatSupabaseError } from "@/lib/supabase/admin";
 import { requirePermission } from "@/lib/auth/session";
@@ -30,23 +31,32 @@ export async function GET(req: Request) {
       });
     }
 
-    return NextResponse.json({
-      sections: (sections || []).map((s) => ({
-        id: s.id,
-        sectionKey: s.section_key,
-        pageSlug: s.page_slug,
-        title: s.title,
-        subtitle: s.subtitle,
-        body: s.body_json || {},
-        imageUrl: s.image_url,
-        seoTitle: s.seo_title,
-        seoDescription: s.seo_description,
-        status: s.status,
-        updatedAt: s.updated_at,
-      })),
-      faqs: faqs || [],
-      schemaReady: true,
-    });
+    return NextResponse.json(
+      {
+        sections: (sections || []).map((s) => ({
+          id: s.id,
+          sectionKey: s.section_key,
+          pageSlug: s.page_slug,
+          title: s.title,
+          subtitle: s.subtitle,
+          body: s.body_json || {},
+          imageUrl: s.image_url,
+          seoTitle: s.seo_title,
+          seoDescription: s.seo_description,
+          status: s.status,
+          updatedAt: s.updated_at,
+        })),
+        faqs: faqs || [],
+        schemaReady: true,
+      },
+      includeDrafts
+        ? undefined
+        : {
+            headers: {
+              "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+            },
+          }
+    );
   }
 
   const db = getDb();
@@ -131,6 +141,8 @@ export async function PATCH(req: Request) {
       );
       if (error) return NextResponse.json({ error: formatSupabaseError(error) }, { status: 500 });
       invalidateHomepageCache();
+      revalidatePath("/");
+      revalidatePath("/about");
       await logAudit({ actorUserId: admin.id, action: "cms.section_updated", entityType: "website_content", entityId: sectionKey });
       return NextResponse.json({ ok: true });
     }

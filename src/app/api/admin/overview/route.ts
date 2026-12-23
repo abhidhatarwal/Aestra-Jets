@@ -3,7 +3,7 @@ import { requireRoles } from "@/lib/auth/session";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import { handleApiError } from "@/lib/api/errors";
 
-const OVERVIEW_CACHE_TTL_MS = 15_000;
+const OVERVIEW_CACHE_TTL_MS = 30_000;
 let metricsCache: {
   base: {
     totalUsers: number;
@@ -88,25 +88,32 @@ export async function GET() {
       metricsCache = cached;
     }
 
-    return NextResponse.json({
-      me: {
-        fullName: user.fullName,
-        executiveTitle: user.executiveTitle,
-        hierarchyLevel: user.hierarchyLevel,
-        isAdvisor: user.isAdvisor,
-        roles: user.roles,
-        permissions: user.permissions,
+    return NextResponse.json(
+      {
+        me: {
+          fullName: user.fullName,
+          executiveTitle: user.executiveTitle,
+          hierarchyLevel: user.hierarchyLevel,
+          isAdvisor: user.isAdvisor,
+          roles: user.roles,
+          permissions: user.permissions,
+        },
+        metrics: {
+          ...cached.base,
+          confirmedRevenue: canSeeFinance ? cached.base.confirmedRevenue : 0,
+          confirmedFees: canSeeFinance ? cached.base.confirmedFees : 0,
+          pendingPayments: canSeeFinance ? cached.base.pendingPayments : 0,
+          openInquiries: canSeeInquiries ? cached.base.openInquiries : 0,
+        },
+        byCategory: cached.byCategory,
+        inquiries: canSeeInquiries ? cached.inquiries : [],
       },
-      metrics: {
-        ...cached.base,
-        confirmedRevenue: canSeeFinance ? cached.base.confirmedRevenue : 0,
-        confirmedFees: canSeeFinance ? cached.base.confirmedFees : 0,
-        pendingPayments: canSeeFinance ? cached.base.pendingPayments : 0,
-        openInquiries: canSeeInquiries ? cached.base.openInquiries : 0,
-      },
-      byCategory: cached.byCategory,
-      inquiries: canSeeInquiries ? cached.inquiries : [],
-    });
+      {
+        headers: {
+          "Cache-Control": "private, max-age=15, stale-while-revalidate=60",
+        },
+      }
+    );
   } catch (err) {
     return handleApiError(err);
   }

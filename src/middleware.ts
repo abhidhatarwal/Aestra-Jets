@@ -13,33 +13,53 @@ function getSecretKey(): Uint8Array | null {
   return null;
 }
 
+function dashboardForRole(role: string | undefined): string {
+  if (role === "super_admin" || role === "admin_staff") return "/admin";
+  if (role === "operator") return "/operator";
+  return "/professional";
+}
+
 /**
- * 1) Propagates pathname into request headers for per-role Admin page access guards.
- * 2) Guarantees ephemeral .dev preview sessions are strictly read-only (zero DB writes).
+ * 1) Instant Edge redirect on /login when user is already authenticated (zero login-form flash!).
+ * 2) Propagates pathname into request headers for per-role Admin page access guards.
+ * 3) Guarantees zero-storage .dev test sessions remain strictly read-only.
  */
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const token = request.cookies.get(SESSION_COOKIE_NAME)?.value;
+  const secret = getSecretKey();
+
+  // Instant redirect if an already signed-in user clicks /login
+  if (pathname === "/login" && token && secret) {
+    try {
+      const verified = await jwtVerify(token, secret);
+      const role = verified.payload.role as string | undefined;
+      if (role) {
+        return NextResponse.redirect(new URL(dashboardForRole(role), request.url));
+      }
+    } catch {
+      // Expired/invalid cookie — let them view /login normally
+    }
+  }
 
   if (
     pathname.startsWith("/api/") &&
     MUTATING_METHODS.has(request.method) &&
     pathname !== "/api/auth/logout" &&
-    pathname !== "/api/auth/login"
+    pathname !== "/api/auth/login" &&
+    token &&
+    secret
   ) {
-    const token = request.cookies.get(SESSION_COOKIE_NAME)?.value;
-    const secret = getSecretKey();
-    if (token && secret) {
-      try {
-        const verified = await jwtVerify(token, secret);
-        if (verified.payload.ephemeral === true) {
-          return NextResponse.json(
-            { error: "This test account does not save changes to the database." },
-            { status: 403 }
-          );
-        }
-      } catch {
-        // Invalid/expired tokens will be rejected by route auth handlers
+    try {
+      const verified = await jwtVerify(token, secret);
+      if (verified.payload.ephemeral === true) {
+        return NextResponse.json(
+          { error: "This test account does not save changes to the database." },
+          { status: 403 }
+        );
       }
+    } catch {
+      // Invalid/expired tokens will be rejected by route auth handlers
     }
   }
 
@@ -51,5 +71,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/api/:path*"],
+  matcher: ["/login", "/admin/:path*", "/api/:path*"],
 };

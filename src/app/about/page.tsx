@@ -7,7 +7,7 @@ import { Eyebrow, GoldDivider } from "@/components/ui/brand-primitives";
 import { WORKFLOW_STEPS } from "@/lib/cms/defaults";
 import { loadHomepageContent } from "@/lib/cms/load-homepage";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function AboutPage() {
   const c = await loadHomepageContent(false);

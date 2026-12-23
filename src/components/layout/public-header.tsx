@@ -34,6 +34,18 @@ function dashboardFor(role: string): string {
   return "/professional";
 }
 
+function readHintCookie(): CurrentUserInfo | null {
+  if (typeof document === "undefined") return null;
+  const match = document.cookie.match(/(?:^|;\s*)aestra_ui=([^;]+)/);
+  if (!match) return null;
+  const [role, initials] = decodeURIComponent(match[1]).split("|");
+  if (!role) return null;
+  return {
+    fullName: initials || "AJ",
+    primaryRole: role,
+  };
+}
+
 let cachedHeaderUser: { user: CurrentUserInfo | null; expiresAt: number } | null = null;
 
 export function PublicHeader() {
@@ -44,6 +56,11 @@ export function PublicHeader() {
   const pathname = usePathname();
 
   useEffect(() => {
+    const hint = readHintCookie();
+    if (hint) {
+      setSessionUser(hint);
+      return;
+    }
     if (cachedHeaderUser && Date.now() < cachedHeaderUser.expiresAt) {
       setSessionUser(cachedHeaderUser.user);
       return;
@@ -53,7 +70,7 @@ export function PublicHeader() {
       .then((r) => r.json())
       .then((d) => {
         const u = d?.user || null;
-        cachedHeaderUser = { user: u, expiresAt: Date.now() + 15_000 };
+        cachedHeaderUser = { user: u, expiresAt: Date.now() + 60_000 };
         if (active) setSessionUser(u);
       })
       .catch(() => {});

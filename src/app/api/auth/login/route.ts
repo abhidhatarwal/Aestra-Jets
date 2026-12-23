@@ -28,11 +28,18 @@ export async function POST(req: Request) {
           return NextResponse.json({ error: devAuth.error }, { status: devAuth.status });
         }
         await setEphemeralSessionCookie(devAuth.user);
-        return NextResponse.json({
+        const devResp = NextResponse.json({
           ok: true,
           user: devAuth.user,
           redirectTo: devAuth.redirectTo,
         });
+        devResp.cookies.set("aestra_ui", `${devAuth.user.primaryRole}|${devAuth.user.primaryRole === "operator" ? "OP" : "CR"}`, {
+          httpOnly: false,
+          sameSite: "lax",
+          path: "/",
+          maxAge: 60 * 60 * 24 * 7,
+        });
+        return devResp;
       }
     }
 
@@ -91,6 +98,15 @@ export async function POST(req: Request) {
       await setSessionCookie(session.id, session.primaryRole);
       await recordLogin(session.id);
 
+      const initials = (session.fullName || "AJ")
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean)
+        .map((p) => p[0])
+        .join("")
+        .slice(0, 2)
+        .toUpperCase();
+
       await logAudit({
         actorUserId: session.id,
         action: "user.login",
@@ -107,11 +123,18 @@ export async function POST(req: Request) {
           ? "/admin/onboarding"
           : getDashboardPathForRole(session.primaryRole);
 
-      return NextResponse.json({
+      const resp = NextResponse.json({
         ok: true,
         user: session,
         redirectTo,
       });
+      resp.cookies.set("aestra_ui", `${session.primaryRole}|${initials}`, {
+        httpOnly: false,
+        sameSite: "lax",
+        path: "/",
+        maxAge: 60 * 60 * 24 * 7,
+      });
+      return resp;
     }
 
     // Local SQLite mode

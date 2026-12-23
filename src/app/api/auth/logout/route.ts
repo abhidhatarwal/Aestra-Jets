@@ -14,5 +14,7 @@ export async function POST() {
       entityId: user.id,
     });
   }
-  return NextResponse.json({ ok: true });
+  const resp = NextResponse.json({ ok: true });
+  resp.cookies.set("aestra_ui", "", { path: "/", maxAge: 0 });
+  return resp;
 }

@@ -176,7 +176,16 @@ export async function POST(req: Request) {
         userAgent: req.headers.get("user-agent"),
       });
 
-      return NextResponse.json(
+      const initials = parsed.fullName
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean)
+        .map((p) => p[0])
+        .join("")
+        .slice(0, 2)
+        .toUpperCase();
+
+      const resp = NextResponse.json(
         {
           ok: true,
           redirectTo: getDashboardPathForRole(parsed.role),
@@ -184,6 +193,13 @@ export async function POST(req: Request) {
         },
         { status: 201 }
       );
+      resp.cookies.set("aestra_ui", `${parsed.role}|${initials}`, {
+        httpOnly: false,
+        sameSite: "lax",
+        path: "/",
+        maxAge: 60 * 60 * 24 * 7,
+      });
+      return resp;
     }
 
     // Local SQLite fallback
