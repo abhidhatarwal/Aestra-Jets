@@ -56,8 +56,18 @@ export default async function AboutPage() {
       <PublicHeader />
       <main className="flex-1">
         {/* 1. HERO */}
-        <section className="border-b border-border-subtle py-10 sm:py-14 lg:py-16 bg-forest-rich">
-          <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <section className="relative overflow-hidden border-b border-border-subtle py-14 sm:py-20 lg:py-24 bg-forest-rich">
+          <Image
+            src="/images/jet-cabin.jpg"
+            alt="Private business jet interior"
+            fill
+            priority
+            className="object-cover object-center opacity-25"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-forest-deep/95 via-forest-deep/80 to-forest-deep/60" />
+          <div className="absolute inset-0 bg-gradient-to-b from-forest-deep/50 via-transparent to-forest-deep/90" />
+
+          <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
             <Eyebrow>About Aestra Jets</Eyebrow>
             <h1 className="font-serif text-3xl sm:text-5xl font-light text-ivory mt-2.5">
               The Infrastructure Behind Every Exceptional Flight
@@ -73,16 +83,8 @@ export default async function AboutPage() {
 
         {/* 2. OUR STORY */}
         <section className="py-10 sm:py-14 lg:py-16 border-b border-border-subtle">
-          <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-6 sm:space-y-8">
-            <div className="relative h-52 sm:h-72 lg:h-80 w-full border border-gold-antique/30 rounded-[2px] overflow-hidden">
-              <Image
-                src="/images/jet-cabin.jpg"
-                alt="Private business jet interior"
-                fill
-                className="object-cover"
-              />
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8 text-sm text-ivory-muted leading-relaxed">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10 text-sm sm:text-[15px] text-ivory-muted leading-relaxed">
               <p>
                 Business aviation has long relied on fragmented referrals, informal phone chains,
                 and static PDF CVs to cover critical flight decks and cabins. Aestra Jets replaces
