@@ -86,21 +86,18 @@ export default async function HomePage() {
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
               {c.workflow.steps.map((step, i) => (
-                <div key={i} className="relative aestra-card p-5 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <span className="font-serif text-2xl text-gold-champagne">{step.num}.</span>
-                      <span className="text-[10px] tracking-[0.16em] text-ivory-subtle tabular-nums">
-                        0{i + 1}/0{c.workflow.steps.length}
-                      </span>
-                    </div>
-                    <h3 className="font-serif text-xl text-ivory mb-2 leading-snug">{step.title}</h3>
-                    <p className="text-xs text-ivory-muted leading-relaxed">{step.desc}</p>
-                  </div>
-                  <div className="h-[1px] w-8 bg-gold-antique/40 mt-5" />
-                </div>
+                <Link
+                  key={i}
+                  href="/about#how-it-works"
+                  className="aestra-card px-5 py-7 flex flex-col justify-between hover:border-gold-antique/55 transition-colors group"
+                >
+                  <h3 className="font-serif text-xl text-ivory leading-snug group-hover:text-gold-champagne transition-colors">
+                    {step.title}
+                  </h3>
+                  <div className="h-[1px] w-8 bg-gold-antique/45 mt-6 group-hover:w-12 transition-all" />
+                </Link>
               ))}
             </div>
           </div>
