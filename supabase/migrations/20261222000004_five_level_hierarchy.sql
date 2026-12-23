@@ -3,7 +3,8 @@
 -- Level 1: CEO (super_admin)
 -- Level 2: COO (strictly max 1 active account)
 -- Level 3: VP Ops
--- Level 4: AVP Compliance (reports to COO), AVP Aviation / AVP Ops / AVP Finance (report to VP Ops)
+-- Level 3: VP Ops & VP Compliance (independent safety line reporting to COO)
+-- Level 4: AVP Aviation / AVP Ops / AVP Finance (report to VP Ops)
 -- Level 5: Public sign-ups (operator & professional)
 -- =============================================================================
 
@@ -13,7 +14,7 @@ ALTER TABLE public.roles ADD CONSTRAINT roles_slug_check
     'super_admin',
     'coo',
     'vp_ops',
-    'avp_compliance',
+    'vp_compliance',
     'avp_aviation',
     'avp_ops',
     'avp_finance',
@@ -25,7 +26,7 @@ ALTER TABLE public.roles ADD CONSTRAINT roles_slug_check
 INSERT INTO public.roles (slug, name, description, is_system) VALUES
   ('coo', 'Chief Operating Officer (COO)', 'Level 2 — Single executive head overseeing all operations, new joinees & departments', true),
   ('vp_ops', 'Vice President of Operations (VP Ops)', 'Level 3 — Manages AVP Aviation, AVP Ops & AVP Finance departments', true),
-  ('avp_compliance', 'AVP Compliance', 'Level 4 — Independent safety, licence, medical & AOC verification (reports to COO)', true),
+  ('vp_compliance', 'VP Compliance', 'Level 3 — Independent safety, licence, medical & AOC verification (reports to COO)', true),
   ('avp_aviation', 'AVP Aviation', 'Level 4 — Heads aviation pilots, cabin crew & specialist network (reports to VP Ops)', true),
   ('avp_ops', 'AVP Operations', 'Level 4 — Operator accounts, day-to-day marketplace operations & CMS (reports to VP Ops)', true),
   ('avp_finance', 'AVP Finance', 'Level 4 — Invoices, payments, refunds & crew payouts (reports to VP Ops)', true)

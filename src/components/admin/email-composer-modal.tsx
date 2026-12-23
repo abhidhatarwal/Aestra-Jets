@@ -10,7 +10,7 @@ export const SENDER_OPTIONS = [
   { label: "COO (coo@aestrajets.com)", value: "coo@aestrajets.com", name: "Aestra Jets — COO" },
   { label: "VP Ops (vpops@aestrajets.com)", value: "vpops@aestrajets.com", name: "Aestra Jets — VP Ops" },
   { label: "AVP Aviation (avpaviation@aestrajets.com)", value: "avpaviation@aestrajets.com", name: "Aestra Jets — Aviation" },
-  { label: "AVP Compliance (avpcomplaince@aestrajets.com)", value: "avpcomplaince@aestrajets.com", name: "Aestra Jets — Compliance" },
+  { label: "VP Compliance (vpcompliance@aestrajets.com)", value: "vpcompliance@aestrajets.com", name: "Aestra Jets — Compliance" },
   { label: "AVP Ops (avpops@aestrajets.com)", value: "avpops@aestrajets.com", name: "Aestra Jets — Operations" },
   { label: "AVP Finance (avpfinance@aestrajets.com)", value: "avpfinance@aestrajets.com", name: "Aestra Jets — Finance" },
 ];

@@ -56,13 +56,40 @@ export async function GET() {
     }
     const sb = getSupabaseAdmin();
 
-    const [{ data: setting }, { count: profCount }, { count: opCount }, { data: dbUsers }] =
+    const [{ data: setting }, { data: advisorSetting }, { count: profCount }, { count: opCount }, { data: dbUsers }] =
       await Promise.all([
         sb.from("system_settings").select("value_json").eq("key", "org_hierarchy").maybeSingle(),
+        sb.from("system_settings").select("value_json").eq("key", "advisory_board").maybeSingle(),
         sb.from("professional_profiles").select("id", { count: "exact", head: true }).is("deleted_at", null),
         sb.from("operator_organisations").select("id", { count: "exact", head: true }).is("deleted_at", null),
         sb.from("users").select("id, email, full_name, status, notification_preferences").is("deleted_at", null),
       ]);
+
+    const advisorsRaw =
+      (
+        advisorSetting?.value_json as {
+          advisors?: Array<{
+            userId: string;
+            email: string;
+            fullName: string;
+            title: string;
+            specialty: string;
+            status: "active" | "suspended";
+            permissions: string[];
+          }>;
+        } | null
+      )?.advisors || [];
+
+    const advisors = advisorsRaw
+      .filter((a) => a.status !== "suspended")
+      .map((a) => ({
+        userId: a.userId,
+        email: a.email,
+        fullName: a.fullName,
+        title: a.title || "Strategic Advisor",
+        specialty: a.specialty || "Advisory Board",
+        permissions: a.permissions || [],
+      }));
 
     const val = (setting?.value_json as HierarchyValue | null) || {
       maxActiveCoo: 1,
@@ -109,6 +136,7 @@ export async function GET() {
     return NextResponse.json({
       maxActiveCoo: val.maxActiveCoo ?? 1,
       members: enrichedMembers,
+      advisors,
       updatedAt: val.updatedAt ?? null,
       canManageTeam,
       canSendEmail,

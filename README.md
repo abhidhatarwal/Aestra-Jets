@@ -20,7 +20,8 @@ flowchart TD
   L1["Level 1 — CEO (ceo@aestrajets.com)\nFull ownership & unrestricted control"]
   L2["Level 2 — COO (coo@aestrajets.com)\nStrictly 1 active account · All ops, people, CMS & audit"]
   L3["Level 3 — VP Ops (vpops@aestrajets.com)\nDaily marketplace & department operations"]
-  L4C["Level 4 — AVP Compliance (avpcomplaince@aestrajets.com)\nIndependent safety, licence & AOC verification → COO"]
+  L3C["Level 3 — VP Compliance (vpcompliance@aestrajets.com)\nIndependent safety, licence & AOC verification → COO"]
+  LADV["Advisory Board (Read-Only)\nDotted line → CEO"]
   L4A["Level 4 — AVP Aviation (avpaviation@aestrajets.com)\nPilots, cabin crew & specialists → VP Ops"]
   L4O["Level 4 — AVP Ops (avpops@aestrajets.com)\nOperator onboarding & ops → VP Ops"]
   L4F["Level 4 — AVP Finance (avpfinance@aestrajets.com)\nInvoices, payments & payouts → VP Ops"]
@@ -28,13 +29,14 @@ flowchart TD
 
   L1 --> L2
   L2 --> L3
-  L2 --> L4C
+  L1 -.->|"Advisory"| LADV
+  L2 --> L3C
   L3 --> L4A
   L3 --> L4O
   L3 --> L4F
   L4A --> L5
   L4O --> L5
-  L4C -.->|"Independent audit"| L5
+  L3C -.->|"Independent audit"| L5
 ```
 
 ### Executive Accounts (Production)
@@ -44,7 +46,7 @@ flowchart TD
 | **L1** | **CEO** | Executive Board | Executive Owner | `ceo@aestrajets.com` |
 | **L2** | **COO** *(max 1 active)* | Executive Operations | `ceo@aestrajets.com` | `coo@aestrajets.com` |
 | **L3** | **VP Ops** | Operations | `coo@aestrajets.com` | `vpops@aestrajets.com` |
-| **L4** | **AVP Compliance** | Compliance & Safety | `coo@aestrajets.com` | `avpcomplaince@aestrajets.com` |
+| **L3** | **VP Compliance** | Compliance & Safety | `coo@aestrajets.com` | `vpcompliance@aestrajets.com` |
 | **L4** | **AVP Aviation** | Aviation Talent & Crew | `vpops@aestrajets.com` | `avpaviation@aestrajets.com` |
 | **L4** | **AVP Ops** | General Operations | `vpops@aestrajets.com` | `avpops@aestrajets.com` |
 | **L4** | **AVP Finance** | Finance & Billing | `vpops@aestrajets.com` | `avpfinance@aestrajets.com` |
@@ -57,7 +59,7 @@ flowchart TD
 
 Access is enforced both in the sidebar (`src/lib/auth/admin-access.ts`), server-side route guards (`src/middleware.ts` + `src/app/admin/layout.tsx`), and individual API endpoints.
 
-| Page | Route | L1 CEO | L2 COO | L3 VP Ops | L4 AVP Compliance | L4 AVP Aviation | L4 AVP Ops | L4 AVP Finance |
+| Page | Route | L1 CEO | L2 COO | L3 VP Ops | L3 VP Compliance | L4 AVP Aviation | L4 AVP Ops | L4 AVP Finance | Advisory Board |
 |---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | **Overview** *(role-tailored + Operations Dashboard)* | `/admin` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | **Profile** *(personal info, team, reporting & permissions)* | `/admin/profile` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
@@ -78,8 +80,8 @@ Access is enforced both in the sidebar (`src/lib/auth/admin-access.ts`), server-
 |---|---|---|
 | `users.manage` | View, suspend, and reactivate user accounts | CEO, COO |
 | `roles.manage` | Manage executive roles & permissions | CEO |
-| `verifications.review` | Inspect private documents & approve/reject crew profiles | CEO, COO, VP Ops, AVP Compliance, AVP Aviation |
-| `operators.verify` | Approve, request info, or suspend operator organisations | CEO, COO, VP Ops, AVP Compliance, AVP Ops |
+| `verifications.review` | Inspect private documents & approve/reject crew profiles | CEO, COO, VP Ops, VP Compliance, AVP Aviation |
+| `operators.verify` | Approve, request info, or suspend operator organisations | CEO, COO, VP Ops, VP Compliance, AVP Ops |
 | `marketplace.moderate` | Moderate crew requirements, applications, bookings & disputes | CEO, COO, VP Ops, AVP Aviation, AVP Ops |
 | `finance.view` | View transactions, invoices, payment orders & payouts | CEO, COO, VP Ops, AVP Finance |
 | `finance.manage` | Approve refunds, reconcile payments & manage payouts | CEO, AVP Finance |

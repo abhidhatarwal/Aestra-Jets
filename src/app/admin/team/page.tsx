@@ -14,6 +14,7 @@ import {
   Check,
   X,
   Mail,
+  Award,
 } from "lucide-react";
 import {
   EmailComposerModal,
@@ -42,8 +43,18 @@ interface IssuedCredentials {
   tempPassword: string;
 }
 
+interface AdvisorCard {
+  userId: string;
+  email: string;
+  fullName: string;
+  title: string;
+  specialty: string;
+  permissions: string[];
+}
+
 export default function AdminTeamPage() {
   const [members, setMembers] = useState<Member[]>([]);
+  const [advisors, setAdvisors] = useState<AdvisorCard[]>([]);
   const [counts, setCounts] = useState({ professionals: 0, operators: 0 });
   const [canManageTeam, setCanManageTeam] = useState(false);
   const [canSendEmail, setCanSendEmail] = useState(false);
@@ -73,6 +84,7 @@ export default function AdminTeamPage() {
         setError(d.error || "Access denied.");
       } else {
         setMembers(d.members || []);
+        setAdvisors(d.advisors || []);
         setCounts(d.level5Counts || { professionals: 0, operators: 0 });
         setCanManageTeam(Boolean(d.canManageTeam));
         setCanSendEmail(Boolean(d.canSendEmail));
@@ -137,10 +149,10 @@ export default function AdminTeamPage() {
 
   const ceo = members.find((m) => m.level === 1);
   const coo = members.find((m) => m.level === 2);
-  const vpOps = members.find((m) => m.level === 3);
-  const avpCompliance = members.find((m) => m.roleKey === "avp_compliance");
+  const vpOps = members.find((m) => m.roleKey === "vp_ops");
+  const vpCompliance = members.find((m) => m.roleKey === "vp_compliance");
   const vpDirectReports = members.filter(
-    (m) => m.level === 4 && m.roleKey !== "avp_compliance"
+    (m) => m.level === 4 && m.roleKey !== "vp_compliance"
   );
 
   const renderCard = (m: Member | undefined, accent = false, badge?: string) => {
@@ -290,9 +302,42 @@ export default function AdminTeamPage() {
       ) : (
         <div className="space-y-10">
           <div className="bg-forest-surface/40 border border-border-subtle rounded-[2px] p-5 sm:p-8">
-            {/* LEVEL 1: CEO */}
+            {/* LEVEL 1: CEO + Dashed Advisory Board line */}
             <div className="flex flex-col items-center">
-              <div className="w-full max-w-md">{renderCard(ceo, true)}</div>
+              <div className="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                <div className="hidden lg:block lg:col-span-3" />
+                <div className="lg:col-span-6 w-full">{renderCard(ceo, true)}</div>
+                <div className="lg:col-span-3 flex items-center gap-0">
+                  {advisors.length > 0 && (
+                    <>
+                      <div className="hidden lg:block w-6 border-t border-dashed border-gold-antique/55 shrink-0" />
+                      <div className="w-full border border-dashed border-gold-antique/45 bg-forest-deep/65 rounded-[2px] p-4 space-y-2.5">
+                        <p className="text-[10px] uppercase tracking-[0.18em] text-gold-metallic flex items-center gap-1.5">
+                          <Award className="w-3.5 h-3.5 shrink-0" />
+                          Advisory Board
+                        </p>
+                        <div className="space-y-2">
+                          {advisors.map((a) => (
+                            <button
+                              key={a.userId}
+                              type="button"
+                              onClick={() => setProfileUserId(a.userId)}
+                              className="w-full text-left border border-border-subtle/80 bg-emerald-dark/70 hover:border-gold-antique/50 p-2.5 rounded-[2px] transition-colors"
+                            >
+                              <p className="text-xs font-medium text-ivory truncate">{a.fullName}</p>
+                              <p className="text-[10px] text-gold-champagne truncate">{a.title}</p>
+                              <p className="text-[10px] text-ivory-subtle truncate">{a.specialty}</p>
+                            </button>
+                          ))}
+                        </div>
+                        <p className="text-[9px] uppercase tracking-[0.12em] text-ivory-subtle">
+                          Non-Executive · Dotted Line → CEO
+                        </p>
+                      </div>
+                    </>
+                  )}
+                </div>
+              </div>
               <div className="w-px h-7 bg-gold-antique/50" />
             </div>
 
@@ -302,7 +347,7 @@ export default function AdminTeamPage() {
               <div className="w-px h-7 bg-gold-antique/50" />
             </div>
 
-            {/* Connector bar splitting COO -> VP Ops (left) & AVP Compliance (right) */}
+            {/* Connector bar splitting COO -> VP Ops (left) & VP Compliance (right) */}
             <div className="hidden md:block max-w-3xl mx-auto px-[25%]">
               <div className="h-px w-full bg-gold-antique/50" />
               <div className="flex justify-between">
@@ -311,10 +356,10 @@ export default function AdminTeamPage() {
               </div>
             </div>
 
-            {/* LEVEL 3 + Independent Compliance Line */}
+            {/* LEVEL 3: VP Ops + Independent VP Compliance */}
             <div className="max-w-3xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
               <div>{renderCard(vpOps)}</div>
-              <div>{renderCard(avpCompliance, false, "Independent Safety Line → COO")}</div>
+              <div>{renderCard(vpCompliance, false, "Independent Safety Line → COO")}</div>
             </div>
 
             {/* Stem down from VP Ops to Level 4 departments */}
@@ -435,6 +480,39 @@ export default function AdminTeamPage() {
                         ) : (
                           <span className="text-ivory-subtle">—</span>
                         )}
+                      </td>
+                    )}
+                  </tr>
+                ))}
+                {advisors.map((a) => (
+                  <tr key={a.userId}>
+                    <td className="p-4 text-gold-metallic">ADV</td>
+                    <td className="p-4 text-ivory font-medium">
+                      <button
+                        type="button"
+                        onClick={() => setProfileUserId(a.userId)}
+                        className="hover:text-gold-champagne hover:underline text-left transition-colors"
+                      >
+                        {a.title} ({a.fullName})
+                      </button>
+                    </td>
+                    <td className="p-4 text-ivory-muted">Advisory Board · {a.specialty}</td>
+                    <td className="p-4 text-ivory">{a.email}</td>
+                    <td className="p-4"><span className="text-gold-champagne">Advisory</span></td>
+                    <td className="p-4 text-ivory-subtle">ceo@aestrajets.com (dotted)</td>
+                    {canSendEmail && (
+                      <td className="p-4 text-right">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEmailTarget({ to: a.email, recipientLabel: a.fullName });
+                            setEmailOpen(true);
+                          }}
+                          title={`Email ${a.fullName}`}
+                          className="p-1.5 border border-border-subtle rounded-[2px] text-ivory-muted hover:text-gold-champagne hover:border-gold-antique/50 transition-colors"
+                        >
+                          <Mail className="w-3.5 h-3.5" />
+                        </button>
                       </td>
                     )}
                   </tr>
