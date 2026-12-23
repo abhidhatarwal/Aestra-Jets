@@ -103,7 +103,7 @@ export const DEFAULT_HOMEPAGE_CONTENT: HomepageContent = {
     headline: "Redefining Aviation Workforce.",
     subtitle:
       "Connecting exceptional aviation professionals with the world's most discerning aviation operators.",
-    quote: "We do not sell flights. We supply the people who make them possible.",
+    quote: "",
     primaryCta: "Find Aviation Professionals",
     secondaryCta: "Join Our Professional Network",
     imageUrl: "/images/hero-jet.jpg",

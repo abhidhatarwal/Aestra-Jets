@@ -22,7 +22,6 @@ export const DEFAULT_CMS_SECTIONS: CmsSectionDefault[] = [
       secondaryCta: "Join Our Professional Network",
       secondaryHref: "/register?role=professional",
       tagline: "Verified pilots. Verified crew. Global standards.",
-      quote: "We do not sell flights. We supply the people who make them possible.",
     },
   },
   {

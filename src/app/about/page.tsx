@@ -96,11 +96,6 @@ export default async function AboutPage() {
                 their ratings and schedule.
               </p>
             </div>
-            <div className="luxury-frame bg-emerald-dark p-5 sm:p-7">
-              <p className="font-serif italic text-gold-metallic text-lg sm:text-2xl text-center">
-                &ldquo;We do not sell flights. We supply the people who make them possible.&rdquo;
-              </p>
-            </div>
           </div>
         </section>
 
