@@ -60,84 +60,83 @@ export default async function HowItWorksPage() {
         </section>
 
         {/* SAFETY & VERIFICATION */}
-        <section id="safety" className="py-12 sm:py-16 lg:py-20 scroll-mt-20 bg-forest-rich">
-          <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-8 sm:space-y-12">
+        <section id="safety" className="py-10 sm:py-14 lg:py-16 scroll-mt-20 bg-forest-rich">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-6 sm:space-y-7">
             <div>
               <Eyebrow>Safety &amp; Verification</Eyebrow>
-              <h2 className="font-serif text-3xl sm:text-4xl lg:text-[46px] font-light text-ivory mt-2.5 sm:mt-3 lg:whitespace-nowrap">
+              <h2 className="font-serif text-3xl sm:text-4xl font-light text-ivory mt-2 lg:whitespace-nowrap">
                 Every Credential Reviewed. Every Action Audited.
               </h2>
-              <GoldDivider className="my-5 sm:my-7" />
-              <p className="text-sm sm:text-base text-ivory-muted leading-relaxed max-w-3xl">
-                Trust in business aviation demands more than self-declared checklists. Aestra Jets
-                engineers strict human-in-the-loop verification, private document controls, and
-                configurable regulatory compliance fields spanning DGCA, EASA, FAA, and ICAO
-                standards.
+              <GoldDivider className="my-4 sm:my-5" />
+              <p className="text-xs sm:text-sm text-ivory-muted leading-relaxed max-w-3xl">
+                Strict human-in-the-loop verification, private document controls, and configurable
+                regulatory compliance fields spanning DGCA, EASA, FAA, and ICAO standards.
               </p>
             </div>
 
-            {/* 3-Step Verification Pipeline */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+            {/* Compact 3-Step Verification Pipeline */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
               {[
                 {
                   icon: Upload,
                   step: "Step 01",
                   title: "Private Submission",
-                  desc: "Crew upload licences, medicals, type ratings, and training records directly into encrypted private storage — never publicly accessible.",
+                  desc: "Crew upload licences, medicals, type ratings, and training records directly into encrypted private storage.",
                 },
                 {
                   icon: UserCheck,
                   step: "Step 02",
                   title: "Authorised Human Review",
-                  desc: "Compliance staff inspect every file, verify validity dates, record rejection reasons where needed, and log an immutable reviewer audit entry.",
+                  desc: "Compliance staff inspect every file, verify validity dates, and log an immutable reviewer audit entry.",
                 },
                 {
                   icon: BellRing,
                   step: "Step 03",
-                  title: "Continuous Expiry Monitoring",
-                  desc: "Documents approaching expiry are surfaced inside the verification tracker so renewals are completed before dispatch readiness is impacted.",
+                  title: "Expiry Monitoring",
+                  desc: "Approaching expiries surface inside the verification tracker so renewals stay ahead of dispatch.",
                 },
               ].map((p) => (
-                <div key={p.step} className="luxury-frame bg-emerald-dark p-5 sm:p-6 space-y-2.5">
+                <div key={p.step} className="luxury-frame bg-emerald-dark p-4 sm:p-5 space-y-1.5">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-metallic">
                       {p.step}
                     </span>
                     <p.icon className="w-4 h-4 text-gold-champagne stroke-[1.5]" />
                   </div>
-                  <h3 className="font-serif text-xl text-ivory">{p.title}</h3>
+                  <h3 className="font-serif text-lg sm:text-xl font-medium text-ivory">{p.title}</h3>
                   <p className="text-xs text-ivory-muted leading-relaxed">{p.desc}</p>
                 </div>
               ))}
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+            {/* Compact 4 Safety Pillar Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
               {[
                 {
                   icon: FileCheck2,
                   title: "Human Document Review",
-                  desc: "Uploaded licences, medical certificates, type ratings, and training records are never auto-verified. Each requires review, status assignment, and expiry logging by authorised staff.",
+                  desc: "Files are never auto-verified; authorised staff review, set status, and log expiry dates.",
                 },
                 {
                   icon: Lock,
                   title: "Private Storage & Masked PII",
-                  desc: "Sensitive documents live in private access-controlled storage. Licence numbers, passports, and medical records are never exposed in public marketplace listings.",
+                  desc: "Licence numbers, passports, and medicals stay private and never appear in public listings.",
                 },
                 {
                   icon: ShieldCheck,
-                  title: "Mandatory Safety Overrides",
-                  desc: "A high matching score never overrides missing type ratings, expired mandatory documents, unapproved verification status, or conflicting confirmed assignments.",
+                  title: "Mandatory Safety Gates",
+                  desc: "High match scores never override expired documents, missing ratings, or schedule conflicts.",
                 },
                 {
                   icon: AlertTriangle,
-                  title: "Operator Regulatory Responsibility",
-                  desc: "Aestra Jets is not a regulator, licence issuer, or aircraft operator. Direct authority validation is only stated where integrated; final operational suitability rests with authorised operator personnel.",
+                  title: "Operator Responsibility",
+                  desc: "Final operational suitability and regulatory validation always rest with the operator.",
                 },
               ].map((item) => (
-                <div key={item.title} className="aestra-card p-5 sm:p-8">
-                  <item.icon className="w-6 h-6 text-gold-metallic mb-3 sm:mb-4 stroke-[1.5]" />
-                  <h3 className="font-serif text-xl sm:text-2xl text-ivory mb-2">{item.title}</h3>
-                  <p className="text-sm text-ivory-muted leading-relaxed">{item.desc}</p>
+                <div key={item.title} className="aestra-card p-4 sm:p-5 space-y-2 hover:border-gold-antique/50 transition-colors">
+                  <item.icon className="w-4 h-4 text-gold-metallic stroke-[1.5]" />
+                  <h3 className="font-serif text-lg font-medium text-ivory leading-snug">{item.title}</h3>
+                  <p className="text-xs text-ivory-muted leading-relaxed">{item.desc}</p>
                 </div>
               ))}
             </div>
