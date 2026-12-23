@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, FileText } from "lucide-react";
@@ -40,21 +39,37 @@ export function HomeExperience({ content: c }: { content: HomepageContent }) {
 
   return (
     <main className="flex-1 bg-forest-deep text-ivory">
-      {/* 1. HERO — CLEAR IN 3 SECONDS */}
-      <section className="relative min-h-[calc(100svh-4.5rem)] flex items-end overflow-hidden">
-        <div className="absolute inset-0 animate-hero-zoom">
-          <Image
-            src={c.hero.imageUrl || "/images/hero-jet.jpg"}
-            alt="Private business jet at twilight"
-            fill
-            priority
-            className="object-cover object-right opacity-75"
-          />
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-forest-deep via-forest-deep/45 to-forest-deep/30" />
-        <div className="absolute inset-0 bg-gradient-to-r from-forest-deep/90 via-forest-deep/40 to-transparent" />
+      {/* 1. HERO — CLEAN BRAND-PALETTE CANVAS */}
+      <section className="relative min-h-[calc(100svh-4.5rem)] flex items-end overflow-hidden bg-forest-deep border-b border-ivory/[0.06]">
+        {/* Layered deep-emerald & restrained antique-gold ambient lighting */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 72% 58% at 78% 18%, rgba(23, 52, 35, 0.72) 0%, rgba(7, 20, 13, 0) 68%), radial-gradient(ellipse 52% 42% at 18% 82%, rgba(196, 154, 69, 0.11) 0%, rgba(7, 20, 13, 0) 65%), linear-gradient(160deg, #07140D 0%, #0B1B12 52%, #06110B 100%)",
+          }}
+        />
+        {/* Subtle fine architectural grid texture */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.045]"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgba(242,238,227,0.45) 1px, transparent 1px), linear-gradient(to bottom, rgba(242,238,227,0.45) 1px, transparent 1px)",
+            backgroundSize: "72px 72px",
+            maskImage: "radial-gradient(ellipse 80% 70% at 65% 35%, black 20%, transparent 100%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 80% 70% at 65% 35%, black 20%, transparent 100%)",
+          }}
+        />
+        {/* Whisper-thin gold horizon line */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-0 top-1/3 w-1/2 h-px bg-gradient-to-l from-gold-antique/30 via-gold-antique/10 to-transparent"
+        />
 
-        <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 w-full pt-28 pb-14 sm:pb-20">
+        <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 w-full pt-28 pb-16 sm:pb-24">
           <motion.h1
             initial="hidden"
             animate="visible"
