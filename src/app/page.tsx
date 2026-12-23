@@ -179,10 +179,10 @@ export default async function HomePage() {
 
         {/* 5. FOR PILOTS & CABIN CREW */}
         <section id="crew" className="py-24 bg-forest-rich border-b border-border-subtle scroll-mt-20">
-          <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-6 space-y-5">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-7 space-y-5">
               <Eyebrow>For Pilots &amp; Cabin Crew</Eyebrow>
-              <h2 className="font-serif text-3xl sm:text-5xl font-light text-ivory leading-tight">
+              <h2 className="font-serif text-3xl sm:text-4xl xl:text-[46px] font-light text-ivory leading-tight xl:whitespace-nowrap">
                 Fly Further, On Your Own Terms.
               </h2>
               <GoldDivider className="my-5" />
@@ -198,11 +198,11 @@ export default async function HomePage() {
               </div>
             </div>
 
-            <div className="lg:col-span-6 luxury-frame bg-emerald-dark p-8 sm:p-10">
+            <div className="lg:col-span-5 luxury-frame bg-emerald-dark p-8 sm:p-10">
               <h3 className="font-serif text-2xl sm:text-3xl text-ivory mb-6">
                 Built Around Your Career
               </h3>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-ivory-muted">
+              <ul className="flex flex-col space-y-3.5 text-sm text-ivory-muted">
                 {BENEFITS_COLUMNS[1].items.map((item) => (
                   <li key={item} className="flex items-center gap-3">
                     <span className="text-gold-antique shrink-0">◆</span>
