@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { PublicHeader } from "@/components/layout/public-header";
 import { PublicFooter } from "@/components/layout/public-footer";
-import { AestraLogo, Eyebrow, GoldDivider } from "@/components/ui/brand-primitives";
+import { Eyebrow, GoldDivider } from "@/components/ui/brand-primitives";
 import { loadHomepageContent } from "@/lib/cms/load-homepage";
 import { BENEFITS_COLUMNS } from "@/lib/cms/defaults";
 
@@ -47,14 +47,11 @@ export default async function HomePage() {
 
           <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-10 sm:py-12 lg:py-14 w-full">
             <div className="luxury-frame max-w-2xl lg:max-w-[760px] bg-forest-deep/60 backdrop-blur-[2px] p-7 sm:p-10 lg:p-12">
-              <div className="flex items-center gap-4 mb-6">
-                <AestraLogo size="md" />
-                <div className="min-w-0">
-                  <Eyebrow>{c.hero.eyebrow}</Eyebrow>
-                  <p className="text-xs text-ivory-muted tracking-[0.12em] mt-1">
-                    {c.hero.supportingTagline}
-                  </p>
-                </div>
+              <div className="mb-6">
+                <Eyebrow>{c.hero.eyebrow}</Eyebrow>
+                <p className="text-xs text-ivory-muted tracking-[0.12em] mt-1">
+                  {c.hero.supportingTagline}
+                </p>
               </div>
 
               <h1 className="font-serif text-4xl sm:text-5xl lg:text-[58px] font-light leading-[1.06] text-ivory tracking-[-0.01em]">
@@ -63,10 +60,6 @@ export default async function HomePage() {
 
               <p className="mt-5 text-sm sm:text-base lg:text-lg text-ivory-muted font-light leading-relaxed max-w-2xl">
                 {c.hero.subtitle}
-              </p>
-
-              <p className="mt-5 font-serif italic text-gold-metallic text-base sm:text-lg lg:text-xl">
-                &ldquo;{c.hero.quote}&rdquo;
               </p>
 
               <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap lg:flex-nowrap gap-3.5">
