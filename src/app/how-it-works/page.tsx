@@ -1,13 +1,16 @@
 import Link from "next/link";
-import { ShieldCheck, Lock, FileCheck2, AlertTriangle } from "lucide-react";
+import { ShieldCheck, Lock, FileCheck2, AlertTriangle, Upload, UserCheck, BellRing } from "lucide-react";
 import { PublicHeader } from "@/components/layout/public-header";
 import { PublicFooter } from "@/components/layout/public-footer";
 import { Eyebrow, GoldDivider } from "@/components/ui/brand-primitives";
-import { WORKFLOW_STEPS } from "@/lib/cms/defaults";
+import { PlatformPreview } from "@/components/how-it-works/platform-preview";
+import { loadHomepageContent } from "@/lib/cms/load-homepage";
 
 export const revalidate = 60;
 
-export default function HowItWorksPage() {
+export default async function HowItWorksPage() {
+  const c = await loadHomepageContent(false);
+
   return (
     <div className="min-h-screen flex flex-col bg-forest-deep">
       <PublicHeader />
@@ -17,11 +20,11 @@ export default function HowItWorksPage() {
           <div className="max-w-6xl mx-auto px-5 sm:px-8">
             <Eyebrow>How It Works</Eyebrow>
             <h1 className="font-serif text-4xl sm:text-5xl lg:text-[52px] font-light text-ivory mt-2.5 sm:mt-3 lg:whitespace-nowrap">
-              A Streamlined Path to Every Mission
+              {c.workflow.heading}
             </h1>
             <GoldDivider className="my-5 sm:my-7" />
             <div className="space-y-3.5 sm:space-y-5 mt-7 sm:mt-10">
-              {WORKFLOW_STEPS.map((step, i) => (
+              {c.workflow.steps.map((step, i) => (
                 <div key={step.num} className="aestra-card p-5 sm:p-7 space-y-1.5 sm:space-y-2">
                   <p className="text-xs font-bold uppercase tracking-[0.22em] text-gold-metallic tabular-nums">
                     Stage {String(i + 1).padStart(2, "0")}
@@ -42,8 +45,15 @@ export default function HowItWorksPage() {
           </div>
         </section>
 
+        {/* INTERACTIVE PLATFORM PREVIEW */}
+        <section className="py-12 sm:py-16 lg:py-20 border-b border-border-subtle">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8">
+            <PlatformPreview />
+          </div>
+        </section>
+
         {/* SAFETY & VERIFICATION */}
-        <section id="safety" className="py-12 sm:py-16 lg:py-20 scroll-mt-20">
+        <section id="safety" className="py-12 sm:py-16 lg:py-20 scroll-mt-20 bg-forest-rich">
           <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-8 sm:space-y-12">
             <div>
               <Eyebrow>Safety &amp; Verification</Eyebrow>
@@ -57,6 +67,41 @@ export default function HowItWorksPage() {
                 configurable regulatory compliance fields spanning DGCA, EASA, FAA, and ICAO
                 standards.
               </p>
+            </div>
+
+            {/* 3-Step Verification Pipeline */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+              {[
+                {
+                  icon: Upload,
+                  step: "Step 01",
+                  title: "Private Submission",
+                  desc: "Crew upload licences, medicals, type ratings, and training records directly into encrypted private storage — never publicly accessible.",
+                },
+                {
+                  icon: UserCheck,
+                  step: "Step 02",
+                  title: "Authorised Human Review",
+                  desc: "Compliance staff inspect every file, verify validity dates, record rejection reasons where needed, and log an immutable reviewer audit entry.",
+                },
+                {
+                  icon: BellRing,
+                  step: "Step 03",
+                  title: "Continuous Expiry Monitoring",
+                  desc: "Documents approaching expiry are surfaced inside the verification tracker so renewals are completed before dispatch readiness is impacted.",
+                },
+              ].map((p) => (
+                <div key={p.step} className="luxury-frame bg-emerald-dark p-5 sm:p-6 space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-metallic">
+                      {p.step}
+                    </span>
+                    <p.icon className="w-4 h-4 text-gold-champagne stroke-[1.5]" />
+                  </div>
+                  <h3 className="font-serif text-xl text-ivory">{p.title}</h3>
+                  <p className="text-xs text-ivory-muted leading-relaxed">{p.desc}</p>
+                </div>
+              ))}
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
@@ -92,7 +137,7 @@ export default function HowItWorksPage() {
           </div>
         </section>
       </main>
-      <PublicFooter />
+      <PublicFooter footerContent={c.footer} />
     </div>
   );
 }
