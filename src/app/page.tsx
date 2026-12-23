@@ -91,24 +91,6 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* OPERATIONAL STANDARDS STRIP */}
-        <section className="bg-forest-deep border-b border-border-subtle/80">
-          <div className="max-w-7xl mx-auto px-5 sm:px-8 py-4 sm:py-5 flex flex-wrap items-center justify-center sm:justify-between gap-x-6 gap-y-2 text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-ivory-muted">
-            <span className="flex items-center gap-2">
-              <span className="text-gold-metallic">◆</span>
-              DGCA · EASA · FAA · ICAO Aligned
-            </span>
-            <span className="flex items-center gap-2">
-              <span className="text-gold-metallic">◆</span>
-              Human-Reviewed Credentials
-            </span>
-            <span className="flex items-center gap-2">
-              <span className="text-gold-metallic">◆</span>
-              Private PII Protection
-            </span>
-          </div>
-        </section>
-
         {/* 2. HOW IT WORKS (6-STEP MISSION WORKFLOW) */}
         <section className="py-12 sm:py-16 lg:py-24 bg-forest-rich border-b border-border-subtle">
           <div className="max-w-7xl mx-auto px-5 sm:px-8">
