@@ -28,7 +28,6 @@ type HomeSection =
   | "workflow"
   | "trustSplit"
   | "whoWeServe"
-  | "aircraftStrip"
   | "crewSection"
   | "finalCta";
 
@@ -50,7 +49,6 @@ const HOME_SECTIONS: Array<{ key: HomeSection; label: string }> = [
   { key: "workflow", label: "Workflow (6)" },
   { key: "trustSplit", label: "Trust Split" },
   { key: "whoWeServe", label: "Who We Serve" },
-  { key: "aircraftStrip", label: "Fleet Strip" },
   { key: "crewSection", label: "Pilots & Crew" },
   { key: "finalCta", label: "Final CTA" },
 ];
@@ -353,25 +351,6 @@ export default function AdminWebsiteCmsPage() {
                 {content.whoWeServe.items.map((item, i) => (
                   <div key={i} className="border border-border-subtle bg-forest-deep p-4 space-y-2 rounded-[2px]">
                     <Field label={`Category ${i + 1}`} value={item.title} onChange={(v) => { const next = [...content.whoWeServe.items]; next[i] = { ...item, title: v }; setContent({ ...content, whoWeServe: { ...content.whoWeServe, items: next } }); }} />
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {homeSec === "aircraftStrip" && (
-            <div className="aestra-card p-6 space-y-5">
-              <h2 className="font-serif text-2xl text-ivory">Home · Fleet Classes Strip</h2>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <Field label="Eyebrow" value={p.homeAircraftStrip.eyebrow} onChange={(v) => updatePages({ homeAircraftStrip: { ...p.homeAircraftStrip, eyebrow: v } })} />
-                <Field label="Heading" value={p.homeAircraftStrip.heading} onChange={(v) => updatePages({ homeAircraftStrip: { ...p.homeAircraftStrip, heading: v } })} />
-                <Field label="Button Label" value={p.homeAircraftStrip.ctaLabel} onChange={(v) => updatePages({ homeAircraftStrip: { ...p.homeAircraftStrip, ctaLabel: v } })} />
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {p.homeAircraftStrip.items.map((ac, i) => (
-                  <div key={ac.id} className="border border-border-subtle bg-forest-deep p-4 space-y-2 rounded-[2px]">
-                    <Field label={`Card ${i + 1} Title`} value={ac.title} onChange={(v) => { const next = [...p.homeAircraftStrip.items]; next[i] = { ...ac, title: v }; updatePages({ homeAircraftStrip: { ...p.homeAircraftStrip, items: next } }); }} />
-                    <Field label="Image URL" value={ac.imageUrl} onChange={(v) => { const next = [...p.homeAircraftStrip.items]; next[i] = { ...ac, imageUrl: v }; updatePages({ homeAircraftStrip: { ...p.homeAircraftStrip, items: next } }); }} />
                   </div>
                 ))}
               </div>

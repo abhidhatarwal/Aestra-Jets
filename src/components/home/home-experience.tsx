@@ -36,7 +36,6 @@ const QUICK_STEPS = [
 ];
 
 export function HomeExperience({ content: c }: { content: HomepageContent }) {
-  const fleet = c.pages.homeAircraftStrip.items || [];
   const serve = c.whoWeServe.items || [];
 
   return (
@@ -138,55 +137,8 @@ export function HomeExperience({ content: c }: { content: HomepageContent }) {
         </div>
       </section>
 
-      {/* 3. AIRCRAFT GALLERY */}
-      <section className="max-w-6xl mx-auto px-5 sm:px-8 py-10 sm:py-16">
-        <div className="flex items-end justify-between gap-4 mb-7 sm:mb-10">
-          <h2 className="text-2xl sm:text-3xl font-light tracking-[-0.02em]">
-            {c.pages.homeAircraftStrip.heading}
-          </h2>
-          <Link
-            href="/aircraft"
-            className="inline-flex items-center gap-1.5 text-sm text-ivory-muted hover:text-ivory transition-colors shrink-0"
-          >
-            All classes <ArrowUpRight className="w-4 h-4" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          {fleet.map((ac, idx) => (
-            <motion.div
-              key={ac.id}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.15 }}
-              custom={idx * 0.05}
-              variants={reveal}
-            >
-              <Link
-                href={`/aircraft?class=${ac.id}#crew-explorer`}
-                className="group relative block h-52 sm:h-72 lg:h-80 overflow-hidden rounded-[6px] bg-[#0b1a12]"
-              >
-                <Image
-                  src={ac.imageUrl || "/images/hero-jet.jpg"}
-                  alt={ac.title}
-                  fill
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
-                <div className="absolute bottom-3.5 left-3.5 right-3.5 sm:bottom-4 sm:left-4 flex items-end justify-between gap-2">
-                  <span className="text-sm sm:text-base font-medium text-ivory">
-                    {ac.title}
-                  </span>
-                  <ArrowUpRight className="w-4 h-4 text-ivory/70 group-hover:text-gold-champagne transition-colors shrink-0" />
-                </div>
-              </Link>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* 4. TWO CLEAR DOORS — OPERATORS vs CREW */}
-      <section id="crew" className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24 scroll-mt-20">
+      {/* 3. TWO CLEAR DOORS — OPERATORS vs CREW */}
+      <section id="crew" className="max-w-6xl mx-auto px-5 sm:px-8 pt-2 sm:pt-4 pb-16 sm:pb-24 scroll-mt-20">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
           {/* Operators */}
           <motion.div
