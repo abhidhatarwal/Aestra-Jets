@@ -145,7 +145,7 @@ export const DEFAULT_HOMEPAGE_CONTENT: HomepageContent = {
   trustSplit: {
     eyebrow: "Built on Trust",
     heading: "Rigorous Screening. Zero Shortcuts. Complete Audit Trails.",
-    body: "Every uploaded licence, medical certificate, simulator check, and identity document is logged under immutable reviewer audit history with expiry tracking. A high match score never overrides mandatory safety requirements — final operational suitability is always confirmed by authorised operator personnel.",
+    body: "Every credential undergoes human review with full audit trails and expiry tracking before marketplace approval.",
     ctaLabel: "Read Safety & Verification Standard",
     imageUrl: "/images/cockpit-crew.jpg",
   },

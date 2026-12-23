@@ -5,8 +5,6 @@ import {
   Lock,
   Compass,
   Globe,
-  CheckCircle2,
-  MinusCircle,
   ArrowRight,
   FileText,
 } from "lucide-react";
@@ -126,33 +124,32 @@ export default async function AboutPage() {
           </div>
         </section>
 
-        {/* 4. GOVERNANCE & REGULATORY CLARITY */}
+        {/* 4. GOVERNANCE */}
         <section className="py-10 sm:py-14 lg:py-16 border-b border-border-subtle">
-          <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-6 sm:space-y-8">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-5">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
               <div>
-                <Eyebrow>Governance &amp; Regulatory Clarity</Eyebrow>
+                <Eyebrow>Governance</Eyebrow>
                 <h2 className="font-serif text-3xl sm:text-4xl font-light text-ivory mt-2">
-                  Our Role in Aviation Governance
+                  Structured Executive Oversight
                 </h2>
                 <GoldDivider className="mt-4 sm:mt-5" />
               </div>
               <Link
-                href="/how-it-works"
+                href="/how-it-works#safety"
                 className="text-xs uppercase tracking-[0.16em] text-gold-champagne hover:underline inline-flex items-center gap-1.5 shrink-0"
               >
-                Explore How It Works &amp; Verification
+                Read Safety &amp; Verification Standard
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
 
-            {/* Leadership Structure Line */}
-            <div className="aestra-card p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
-              <p className="text-xs text-ivory-muted leading-relaxed">
-                Structured accountability across dedicated executive functions, supported by an
-                independent safety compliance line and advisory oversight.
+            <div className="aestra-card p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <p className="text-sm text-ivory-muted leading-relaxed max-w-xl">
+                Accountability spans dedicated executive functions supported by an independent
+                safety compliance line and advisory oversight.
               </p>
-              <div className="flex flex-wrap gap-1.5 shrink-0">
+              <div className="flex flex-wrap gap-2 shrink-0">
                 {GOVERNANCE_TIERS.map((tier) => (
                   <span
                     key={tier}
@@ -161,48 +158,6 @@ export default async function AboutPage() {
                     {tier}
                   </span>
                 ))}
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-              <div className="aestra-card p-5 sm:p-7 space-y-3.5">
-                <p className="text-[10px] uppercase tracking-[0.2em] text-gold-champagne font-semibold">
-                  What Aestra Jets Provides
-                </p>
-                <ul className="space-y-2 text-xs sm:text-sm text-ivory-muted">
-                  {[
-                    "Structured workforce marketplace & booking workflows",
-                    "Configurable DGCA, EASA, FAA & ICAO compliance fields",
-                    "Authorised human document review & expiry monitoring",
-                    "Private encrypted storage with masked public listings",
-                    "Complete audit logs across verifications & assignments",
-                  ].map((line) => (
-                    <li key={line} className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-gold-metallic shrink-0 mt-0.5" />
-                      <span>{line}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="aestra-card p-5 sm:p-7 space-y-3.5">
-                <p className="text-[10px] uppercase tracking-[0.2em] text-ivory-subtle font-semibold">
-                  What Remains With Operators &amp; Authorities
-                </p>
-                <ul className="space-y-2 text-xs sm:text-sm text-ivory-muted">
-                  {[
-                    "We do not operate aircraft or hold an Air Operator Certificate",
-                    "We do not sell charter flights or act as a broker of flights",
-                    "We do not issue licences, type ratings, or medical certificates",
-                    "Direct authority checks are only stated where integrated",
-                    "Final operational eligibility rests with authorised operator personnel",
-                  ].map((line) => (
-                    <li key={line} className="flex items-start gap-2.5">
-                      <MinusCircle className="w-4 h-4 text-ivory-subtle shrink-0 mt-0.5" />
-                      <span>{line}</span>
-                    </li>
-                  ))}
-                </ul>
               </div>
             </div>
           </div>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ShieldCheck, Lock, FileCheck2, AlertTriangle, Upload, UserCheck, BellRing } from "lucide-react";
+import { ShieldCheck, Upload, UserCheck, BellRing } from "lucide-react";
 import { PublicHeader } from "@/components/layout/public-header";
 import { PublicFooter } from "@/components/layout/public-footer";
 import { Eyebrow, GoldDivider } from "@/components/ui/brand-primitives";
@@ -61,7 +61,7 @@ export default async function HowItWorksPage() {
 
         {/* SAFETY & VERIFICATION */}
         <section id="safety" className="py-10 sm:py-14 lg:py-16 scroll-mt-20 bg-forest-rich">
-          <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-6 sm:space-y-7">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-6 sm:space-y-8">
             <div>
               <Eyebrow>Safety &amp; Verification</Eyebrow>
               <h2 className="font-serif text-3xl sm:text-4xl font-light text-ivory mt-2 lg:whitespace-nowrap">
@@ -69,74 +69,53 @@ export default async function HowItWorksPage() {
               </h2>
               <GoldDivider className="my-4 sm:my-5" />
               <p className="text-xs sm:text-sm text-ivory-muted leading-relaxed max-w-3xl">
-                Strict human-in-the-loop verification, private document controls, and configurable
-                regulatory compliance fields spanning DGCA, EASA, FAA, and ICAO standards.
+                Human-in-the-loop document verification configured across DGCA, EASA, FAA, and
+                ICAO fields. Aestra Jets is a workforce platform — not a regulator, licence issuer,
+                or aircraft operator.
               </p>
             </div>
 
-            {/* Compact 3-Step Verification Pipeline */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
               {[
                 {
                   icon: Upload,
                   step: "Step 01",
                   title: "Private Submission",
-                  desc: "Crew upload licences, medicals, type ratings, and training records directly into encrypted private storage.",
+                  desc: "Licences, medicals, ratings, and records stay in encrypted private storage — never exposed in public listings.",
                 },
                 {
                   icon: UserCheck,
                   step: "Step 02",
-                  title: "Authorised Human Review",
-                  desc: "Compliance staff inspect every file, verify validity dates, and log an immutable reviewer audit entry.",
+                  title: "Human Review",
+                  desc: "Nothing is auto-verified. Compliance staff review every file, record status, and log an immutable audit trail.",
                 },
                 {
                   icon: BellRing,
                   step: "Step 03",
                   title: "Expiry Monitoring",
-                  desc: "Approaching expiries surface inside the verification tracker so renewals stay ahead of dispatch.",
+                  desc: "Upcoming expiries surface inside the verification tracker so renewals finish ahead of dispatch.",
+                },
+                {
+                  icon: ShieldCheck,
+                  step: "Step 04",
+                  title: "Operator Sign-Off",
+                  desc: "Safety gates block expired credentials and conflicts; final operational eligibility always rests with the operator.",
                 },
               ].map((p) => (
-                <div key={p.step} className="luxury-frame bg-emerald-dark p-4 sm:p-5 space-y-1.5">
+                <div
+                  key={p.step}
+                  className="luxury-frame bg-emerald-dark p-4 sm:p-5 space-y-2 hover:border-gold-antique/60 transition-colors"
+                >
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-metallic">
                       {p.step}
                     </span>
                     <p.icon className="w-4 h-4 text-gold-champagne stroke-[1.5]" />
                   </div>
-                  <h3 className="font-serif text-lg sm:text-xl font-medium text-ivory">{p.title}</h3>
+                  <h3 className="font-serif text-lg sm:text-xl font-medium text-ivory leading-snug">
+                    {p.title}
+                  </h3>
                   <p className="text-xs text-ivory-muted leading-relaxed">{p.desc}</p>
-                </div>
-              ))}
-            </div>
-
-            {/* Compact 4 Safety Pillar Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-              {[
-                {
-                  icon: FileCheck2,
-                  title: "Human Document Review",
-                  desc: "Files are never auto-verified; authorised staff review, set status, and log expiry dates.",
-                },
-                {
-                  icon: Lock,
-                  title: "Private Storage & Masked PII",
-                  desc: "Licence numbers, passports, and medicals stay private and never appear in public listings.",
-                },
-                {
-                  icon: ShieldCheck,
-                  title: "Mandatory Safety Gates",
-                  desc: "High match scores never override expired documents, missing ratings, or schedule conflicts.",
-                },
-                {
-                  icon: AlertTriangle,
-                  title: "Operator Responsibility",
-                  desc: "Final operational suitability and regulatory validation always rest with the operator.",
-                },
-              ].map((item) => (
-                <div key={item.title} className="aestra-card p-4 sm:p-5 space-y-2 hover:border-gold-antique/50 transition-colors">
-                  <item.icon className="w-4 h-4 text-gold-metallic stroke-[1.5]" />
-                  <h3 className="font-serif text-lg font-medium text-ivory leading-snug">{item.title}</h3>
-                  <p className="text-xs text-ivory-muted leading-relaxed">{item.desc}</p>
                 </div>
               ))}
             </div>
