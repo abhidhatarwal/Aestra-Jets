@@ -16,25 +16,32 @@ export default async function HowItWorksPage() {
       <PublicHeader />
       <main className="flex-1">
         {/* HOW IT WORKS */}
-        <section id="how-it-works" className="py-12 sm:py-16 lg:py-20 border-b border-border-subtle bg-forest-rich scroll-mt-20">
+        <section id="how-it-works" className="py-10 sm:py-14 lg:py-16 border-b border-border-subtle bg-forest-rich scroll-mt-20">
           <div className="max-w-6xl mx-auto px-5 sm:px-8">
             <Eyebrow>How It Works</Eyebrow>
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-[52px] font-light text-ivory mt-2.5 sm:mt-3 lg:whitespace-nowrap">
+            <h1 className="font-serif text-3xl sm:text-5xl font-light text-ivory mt-2 lg:whitespace-nowrap">
               {c.workflow.heading}
             </h1>
-            <GoldDivider className="my-5 sm:my-7" />
-            <div className="space-y-3.5 sm:space-y-5 mt-7 sm:mt-10">
+            <GoldDivider className="my-4 sm:my-6" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4 mt-6 sm:mt-8">
               {c.workflow.steps.map((step, i) => (
-                <div key={step.num} className="aestra-card p-5 sm:p-7 space-y-1.5 sm:space-y-2">
-                  <p className="text-xs font-bold uppercase tracking-[0.22em] text-gold-metallic tabular-nums">
-                    Stage {String(i + 1).padStart(2, "0")}
-                  </p>
-                  <h2 className="font-serif text-xl sm:text-3xl text-ivory">{step.title}</h2>
-                  <p className="text-sm text-ivory-muted leading-relaxed">{step.desc}</p>
+                <div
+                  key={step.num}
+                  className="aestra-card p-4 sm:p-5 flex flex-col justify-between gap-2 border-t-gold-antique/50 hover:border-gold-antique/60 transition-colors"
+                >
+                  <div className="space-y-1.5">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-gold-metallic tabular-nums">
+                      Stage {String(i + 1).padStart(2, "0")}
+                    </p>
+                    <h2 className="font-serif text-lg sm:text-xl font-medium text-ivory leading-snug">
+                      {step.title}
+                    </h2>
+                    <p className="text-xs text-ivory-muted leading-relaxed">{step.desc}</p>
+                  </div>
                 </div>
               ))}
             </div>
-            <div className="mt-8 sm:mt-12 flex flex-wrap gap-3 sm:gap-4">
+            <div className="mt-7 sm:mt-9 flex flex-wrap gap-3">
               <Link href="/register?role=operator" className="aestra-btn-primary">
                 Submit a Requirement
               </Link>
