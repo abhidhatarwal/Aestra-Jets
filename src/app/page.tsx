@@ -151,9 +151,9 @@ export default async function HomePage() {
         {/* 4. WHO WE SERVE */}
         <section className="py-24 bg-forest-deep border-b border-border-subtle">
           <div className="max-w-7xl mx-auto px-5 sm:px-8">
-            <div className="max-w-2xl mb-14">
+            <div className="mb-14">
               <Eyebrow>{c.whoWeServe.eyebrow}</Eyebrow>
-              <h2 className="font-serif text-3xl sm:text-5xl text-ivory font-light mt-3">
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-ivory font-light mt-3 lg:whitespace-nowrap">
                 {c.whoWeServe.heading}
               </h2>
               <GoldDivider className="mt-6" />
