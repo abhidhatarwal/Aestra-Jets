@@ -12,7 +12,17 @@ export interface PreviewFaq {
   answer: string;
 }
 
-export function FaqPreview({ faqs }: { faqs: PreviewFaq[] }) {
+export function FaqPreview({
+  faqs,
+  eyebrow = "Quick Answers",
+  heading = "Frequently Asked Questions",
+  ctaLabel = "View All FAQs",
+}: {
+  faqs: PreviewFaq[];
+  eyebrow?: string;
+  heading?: string;
+  ctaLabel?: string;
+}) {
   const [openIdx, setOpenIdx] = useState<number | null>(null);
 
   return (
@@ -20,9 +30,9 @@ export function FaqPreview({ faqs }: { faqs: PreviewFaq[] }) {
       <div className="max-w-5xl mx-auto px-5 sm:px-8 space-y-6 sm:space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <Eyebrow>Quick Answers</Eyebrow>
+            <Eyebrow>{eyebrow}</Eyebrow>
             <h2 className="font-serif text-3xl sm:text-4xl text-ivory font-light mt-2">
-              Frequently Asked Questions
+              {heading}
             </h2>
             <GoldDivider className="mt-4" />
           </div>
@@ -30,7 +40,7 @@ export function FaqPreview({ faqs }: { faqs: PreviewFaq[] }) {
             href="/faq"
             className="text-xs uppercase tracking-[0.16em] text-gold-champagne hover:underline inline-flex items-center gap-1.5 shrink-0"
           >
-            View All FAQs
+            {ctaLabel}
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>

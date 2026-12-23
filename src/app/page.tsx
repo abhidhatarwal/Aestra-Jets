@@ -27,18 +27,6 @@ import { FaqPreview, type PreviewFaq } from "@/components/faq/faq-preview";
 export const revalidate = 60;
 
 const SERVE_ICONS = [Plane, Compass, Building2, Briefcase, HeartPulse, Award];
-const AIRCRAFT_STRIP = [
-  { id: "light", title: "Light Jets", image: "/images/aircraft-light.jpg", alt: "Light business jet on tarmac at dusk" },
-  { id: "midsize", title: "Midsize Jets", image: "/images/aircraft-midsize.jpg", alt: "Super-midsize business jet inside luxury hangar" },
-  { id: "heavy", title: "Heavy Jets", image: "/images/aircraft-heavy.jpg", alt: "Heavy business jet on private apron at blue hour" },
-  { id: "ultra", title: "Ultra-Long Range", image: "/images/hero-jet.jpg", alt: "Ultra-long-range business jet at twilight" },
-];
-const CREW_ROLES = [
-  "Pilots",
-  "Cabin Crew",
-  "Instructors",
-  "Specialists",
-];
 const WORKFLOW_ICONS = [
   ClipboardList,
   Search,
@@ -212,26 +200,26 @@ export default async function HomePage() {
           <div className="max-w-7xl mx-auto px-5 sm:px-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7 sm:mb-10">
               <div>
-                <Eyebrow>Aircraft Coverage</Eyebrow>
+                <Eyebrow>{c.pages.homeAircraftStrip.eyebrow}</Eyebrow>
                 <h2 className="font-serif text-3xl sm:text-4xl text-ivory font-light mt-2">
-                  Fleet Classes We Staff For
+                  {c.pages.homeAircraftStrip.heading}
                 </h2>
               </div>
               <Link href="/aircraft" className="aestra-btn-secondary shrink-0 self-start sm:self-auto">
-                Explore Aircraft Hub
+                {c.pages.homeAircraftStrip.ctaLabel}
               </Link>
             </div>
 
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-              {AIRCRAFT_STRIP.map((ac) => (
+              {c.pages.homeAircraftStrip.items.map((ac) => (
                 <Link
                   key={ac.id}
                   href={`/aircraft?class=${ac.id}#crew-explorer`}
                   className="group relative h-32 sm:h-40 lg:h-44 overflow-hidden rounded-[2px] border border-border-subtle hover:border-gold-antique transition-colors"
                 >
                   <Image
-                    src={ac.image}
-                    alt={ac.alt}
+                    src={ac.imageUrl || "/images/hero-jet.jpg"}
+                    alt={ac.title}
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
@@ -251,18 +239,16 @@ export default async function HomePage() {
         <section id="crew" className="py-12 sm:py-16 lg:py-24 bg-forest-deep border-b border-border-subtle scroll-mt-20">
           <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-7 space-y-4 sm:space-y-5">
-              <Eyebrow>For Pilots &amp; Cabin Crew</Eyebrow>
+              <Eyebrow>{c.pages.homeCrewSection.eyebrow}</Eyebrow>
               <h2 className="font-serif text-3xl sm:text-4xl xl:text-[46px] font-light text-ivory leading-tight xl:whitespace-nowrap">
-                Fly Further, On Your Own Terms.
+                {c.pages.homeCrewSection.heading}
               </h2>
               <GoldDivider className="my-4 sm:my-5" />
               <p className="text-sm sm:text-base text-ivory-muted leading-relaxed max-w-xl">
-                Manage your licences, aircraft type ratings, medical certificates, and availability
-                calendar inside a single discreet portal built for business aviation professionals.
-                Sensitive documents and licence numbers are never exposed publicly.
+                {c.pages.homeCrewSection.body}
               </p>
               <div className="flex flex-wrap gap-2 pt-1">
-                {CREW_ROLES.map((role) => (
+                {c.pages.homeCrewSection.roles.map((role) => (
                   <span
                     key={role}
                     className="px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] text-ivory-muted border border-border-subtle bg-forest-deep/60 rounded-[2px]"
@@ -273,14 +259,14 @@ export default async function HomePage() {
               </div>
               <div className="pt-2 sm:pt-3 flex flex-wrap gap-3 sm:gap-4">
                 <Link href="/register?role=professional" className="aestra-btn-primary">
-                  Create Crew Profile
+                  {c.pages.homeCrewSection.ctaLabel}
                 </Link>
               </div>
             </div>
 
             <div className="lg:col-span-5 luxury-frame bg-emerald-dark p-6 sm:p-8 lg:p-10">
               <h3 className="font-serif text-2xl sm:text-3xl text-ivory mb-4 sm:mb-6">
-                Built Around Your Career
+                {c.pages.homeCrewSection.boxHeading}
               </h3>
               <ul className="flex flex-col space-y-2.5 sm:space-y-3.5 text-sm text-ivory-muted">
                 {(c.benefits.columns[1]?.items || []).map((item) => (
@@ -295,7 +281,12 @@ export default async function HomePage() {
         </section>
 
         {/* 6. FAQ PREVIEW (TOP 3) */}
-        <FaqPreview faqs={topFaqs} />
+        <FaqPreview
+          faqs={topFaqs}
+          eyebrow={c.pages.homeFaqPreview.eyebrow}
+          heading={c.pages.homeFaqPreview.heading}
+          ctaLabel={c.pages.homeFaqPreview.ctaLabel}
+        />
 
         {/* 7. FINAL CTA — REDESIGNED EXECUTIVE BANNER */}
         <section className="py-12 sm:py-16 lg:py-24 bg-forest-deep">
@@ -316,7 +307,7 @@ export default async function HomePage() {
 
                 <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 sm:gap-3.5 shrink-0">
                   <Link href="/contact" className="aestra-btn-primary whitespace-nowrap">
-                    Get in Touch
+                    {c.finalCta.primaryCta || "Get in Touch"}
                     <ArrowRight className="w-4 h-4 shrink-0" />
                   </Link>
                   <a
@@ -326,7 +317,7 @@ export default async function HomePage() {
                     className="aestra-btn-secondary whitespace-nowrap"
                   >
                     <FileText className="w-4 h-4 shrink-0" />
-                    Get Brochure
+                    {c.finalCta.secondaryCta || "Get Brochure"}
                   </a>
                 </div>
               </div>

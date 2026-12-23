@@ -6,50 +6,25 @@ import { loadHomepageContent } from "@/lib/cms/load-homepage";
 
 export const revalidate = 60;
 
-const SERVICE_PILLARS: Array<{ title: string; eyebrow: string; slugs: string[] }> = [
-  {
-    eyebrow: "Pillar I",
-    title: "Crew Supply",
-    slugs: [
-      "verified-pilot-network",
-      "cabin-crew-solutions",
-      "on-demand-flight-crew",
-      "emergency-crew-replacement",
-    ],
-  },
-  {
-    eyebrow: "Pillar II",
-    title: "Verification & Compliance",
-    slugs: ["crew-verification", "crew-scheduling"],
-  },
-  {
-    eyebrow: "Pillar III",
-    title: "Operations & Payments",
-    slugs: [
-      "secure-booking",
-      "payment-management",
-      "workforce-solutions",
-      "enterprise-crew-support",
-    ],
-  },
-];
-
 export default async function ServicesPage() {
   const c = await loadHomepageContent(false);
   const items = c.services.items;
+  const pillars = c.pages.servicesMeta.pillars;
   const bySlug = new Map(items.map((svc, idx) => [svc.slug, { svc, idx }]));
 
   const usedSlugs = new Set<string>();
-  const groups = SERVICE_PILLARS.map((pillar) => {
-    const matched = pillar.slugs
-      .map((s) => {
-        const entry = bySlug.get(s);
-        if (entry) usedSlugs.add(s);
-        return entry;
-      })
-      .filter(Boolean) as Array<{ svc: (typeof items)[number]; idx: number }>;
-    return { ...pillar, entries: matched };
-  }).filter((g) => g.entries.length > 0);
+  const groups = pillars
+    .map((pillar) => {
+      const matched = pillar.slugs
+        .map((s) => {
+          const entry = bySlug.get(s);
+          if (entry) usedSlugs.add(s);
+          return entry;
+        })
+        .filter(Boolean) as Array<{ svc: (typeof items)[number]; idx: number }>;
+      return { ...pillar, entries: matched };
+    })
+    .filter((g) => g.entries.length > 0);
 
   const leftovers = items
     .map((svc, idx) => ({ svc, idx }))
@@ -117,7 +92,7 @@ export default async function ServicesPage() {
 
           <div className="mt-10 sm:mt-12 text-center">
             <Link href="/register" className="aestra-btn-primary">
-              Get Started on Aestra Jets
+              {c.pages.servicesMeta.ctaLabel}
             </Link>
           </div>
         </div>

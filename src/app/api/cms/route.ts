@@ -146,6 +146,10 @@ export async function PATCH(req: Request) {
       revalidatePath("/about");
       revalidatePath("/services");
       revalidatePath("/operators");
+      revalidatePath("/aircraft");
+      revalidatePath("/how-it-works");
+      revalidatePath("/careers");
+      revalidatePath("/contact");
       revalidatePath("/faq");
       await logAudit({ actorUserId: admin.id, action: "cms.section_updated", entityType: "website_content", entityId: sectionKey });
       return NextResponse.json({ ok: true });

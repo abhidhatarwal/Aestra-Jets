@@ -257,7 +257,17 @@ const AIRCRAFT_CATEGORIES: AircraftCategorySpec[] = [
 
 const VALID_CLASSES = new Set(AIRCRAFT_CATEGORIES.map((c) => c.id));
 
-export function AircraftCrewExplorer() {
+export function AircraftCrewExplorer({
+  eyebrow = "Interactive Guide",
+  heading = "Aircraft & Crew Complement Explorer",
+  description = "Select an aircraft class and representative airframe to preview typical crew composition, documentation checklists, and ratings required for dispatch.",
+  disclaimer = "Indicative guide only. Final flight-time limitations, augmentation, licence validation, and operational approvals remain the responsibility of the operating certificate holder.",
+}: {
+  eyebrow?: string;
+  heading?: string;
+  description?: string;
+  disclaimer?: string;
+}) {
   const searchParams = useSearchParams();
   const classParam = searchParams.get("class") || "";
   const initialClass = VALID_CLASSES.has(classParam) ? classParam : "midsize";
@@ -290,15 +300,14 @@ export function AircraftCrewExplorer() {
     <section id="crew-explorer" className="scroll-mt-24 space-y-6 sm:space-y-8">
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
-          <Eyebrow>Interactive Guide</Eyebrow>
+          <Eyebrow>{eyebrow}</Eyebrow>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-light text-ivory mt-2">
-            Aircraft &amp; Crew Complement Explorer
+            {heading}
           </h2>
           <GoldDivider className="mt-4 sm:mt-5" />
         </div>
         <p className="text-xs sm:text-sm text-ivory-muted max-w-md leading-relaxed">
-          Select an aircraft class and representative airframe to preview typical crew
-          composition, documentation checklists, and ratings required for dispatch.
+          {description}
         </p>
       </div>
 
@@ -473,9 +482,7 @@ export function AircraftCrewExplorer() {
                 </Link>
               </div>
               <p className="text-[11px] text-ivory-subtle leading-relaxed">
-                Indicative guide only. Final flight-time limitations, augmentation, licence
-                validation, and operational approvals remain the responsibility of the operating
-                certificate holder.
+                {disclaimer}
               </p>
             </div>
           </div>

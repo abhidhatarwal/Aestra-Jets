@@ -4,10 +4,12 @@ import { Eyebrow, GoldDivider } from "@/components/ui/brand-primitives";
 import { FaqAccordion, type FaqItem } from "@/components/faq/faq-accordion";
 import { getSupabaseAdmin, isSupabaseMode } from "@/lib/supabase/admin";
 import { DEFAULT_FAQS } from "@/lib/cms/defaults";
+import { loadHomepageContent } from "@/lib/cms/load-homepage";
 
 export const revalidate = 60;
 
 export default async function FaqPage() {
+  const c = await loadHomepageContent(false);
   let faqs: FaqItem[] = DEFAULT_FAQS;
   try {
     if (isSupabaseMode()) {
@@ -27,15 +29,15 @@ export default async function FaqPage() {
       <PublicHeader />
       <main className="flex-1 py-12 sm:py-16 lg:py-20">
         <div className="max-w-4xl mx-auto px-5 sm:px-8">
-          <Eyebrow>Frequently Asked Questions</Eyebrow>
+          <Eyebrow>{c.pages.faqPage.eyebrow}</Eyebrow>
           <h1 className="font-serif text-4xl sm:text-5xl font-light text-ivory mt-2.5 sm:mt-3 lg:whitespace-nowrap">
-            Clarity on Every Standard
+            {c.pages.faqPage.heading}
           </h1>
           <GoldDivider className="my-5 sm:my-7" />
           <FaqAccordion faqs={faqs} />
         </div>
       </main>
-      <PublicFooter />
+      <PublicFooter footerContent={c.footer} />
     </div>
   );
 }

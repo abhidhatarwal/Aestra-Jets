@@ -8,8 +8,11 @@ import { loadHomepageContent } from "@/lib/cms/load-homepage";
 
 export const revalidate = 60;
 
+const SAFETY_ICONS = [Upload, UserCheck, BellRing, ShieldCheck];
+
 export default async function HowItWorksPage() {
   const c = await loadHomepageContent(false);
+  const hw = c.pages.howItWorks;
 
   return (
     <div className="min-h-screen flex flex-col bg-forest-deep">
@@ -18,7 +21,7 @@ export default async function HowItWorksPage() {
         {/* HOW IT WORKS */}
         <section id="how-it-works" className="py-10 sm:py-14 lg:py-16 border-b border-border-subtle bg-forest-rich scroll-mt-20">
           <div className="max-w-6xl mx-auto px-5 sm:px-8">
-            <Eyebrow>How It Works</Eyebrow>
+            <Eyebrow>{hw.eyebrow}</Eyebrow>
             <h1 className="font-serif text-3xl sm:text-5xl font-light text-ivory mt-2 lg:whitespace-nowrap">
               {c.workflow.heading}
             </h1>
@@ -26,7 +29,7 @@ export default async function HowItWorksPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4 mt-6 sm:mt-8">
               {c.workflow.steps.map((step, i) => (
                 <div
-                  key={step.num}
+                  key={step.num || i}
                   className="aestra-card p-4 sm:p-5 flex flex-col justify-between gap-2 border-t-gold-antique/50 hover:border-gold-antique/60 transition-colors"
                 >
                   <div className="space-y-1.5">
@@ -43,10 +46,10 @@ export default async function HowItWorksPage() {
             </div>
             <div className="mt-7 sm:mt-9 flex flex-wrap gap-3">
               <Link href="/register?role=operator" className="aestra-btn-primary">
-                Submit a Requirement
+                {hw.primaryCta}
               </Link>
               <Link href="/register?role=professional" className="aestra-btn-secondary">
-                Join the Network
+                {hw.secondaryCta}
               </Link>
             </div>
           </div>
@@ -55,7 +58,7 @@ export default async function HowItWorksPage() {
         {/* INTERACTIVE PLATFORM PREVIEW */}
         <section className="py-12 sm:py-16 lg:py-20 border-b border-border-subtle">
           <div className="max-w-6xl mx-auto px-5 sm:px-8">
-            <PlatformPreview />
+            <PlatformPreview copy={hw} />
           </div>
         </section>
 
@@ -63,61 +66,37 @@ export default async function HowItWorksPage() {
         <section id="safety" className="py-10 sm:py-14 lg:py-16 scroll-mt-20 bg-forest-rich">
           <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-6 sm:space-y-8">
             <div>
-              <Eyebrow>Safety &amp; Verification</Eyebrow>
+              <Eyebrow>{hw.safetyEyebrow}</Eyebrow>
               <h2 className="font-serif text-3xl sm:text-4xl font-light text-ivory mt-2 lg:whitespace-nowrap">
-                Every Credential Reviewed. Every Action Audited.
+                {hw.safetyHeading}
               </h2>
               <GoldDivider className="my-4 sm:my-5" />
               <p className="text-xs sm:text-sm text-ivory-muted leading-relaxed max-w-3xl">
-                Human-in-the-loop document verification configured across DGCA, EASA, FAA, and
-                ICAO fields. Aestra Jets is a workforce platform — not a regulator, licence issuer,
-                or aircraft operator.
+                {hw.safetyIntro}
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-              {[
-                {
-                  icon: Upload,
-                  step: "Step 01",
-                  title: "Private Submission",
-                  desc: "Licences, medicals, ratings, and records stay in encrypted private storage — never exposed in public listings.",
-                },
-                {
-                  icon: UserCheck,
-                  step: "Step 02",
-                  title: "Human Review",
-                  desc: "Nothing is auto-verified. Compliance staff review every file, record status, and log an immutable audit trail.",
-                },
-                {
-                  icon: BellRing,
-                  step: "Step 03",
-                  title: "Expiry Monitoring",
-                  desc: "Upcoming expiries surface inside the verification tracker so renewals finish ahead of dispatch.",
-                },
-                {
-                  icon: ShieldCheck,
-                  step: "Step 04",
-                  title: "Operator Sign-Off",
-                  desc: "Safety gates block expired credentials and conflicts; final operational eligibility always rests with the operator.",
-                },
-              ].map((p) => (
-                <div
-                  key={p.step}
-                  className="luxury-frame bg-emerald-dark p-4 sm:p-5 space-y-2 hover:border-gold-antique/60 transition-colors"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-metallic">
-                      {p.step}
-                    </span>
-                    <p.icon className="w-4 h-4 text-gold-champagne stroke-[1.5]" />
+              {hw.safetySteps.map((p, idx) => {
+                const Icon = SAFETY_ICONS[idx % SAFETY_ICONS.length];
+                return (
+                  <div
+                    key={idx}
+                    className="luxury-frame bg-emerald-dark p-4 sm:p-5 space-y-2 hover:border-gold-antique/60 transition-colors"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-metallic">
+                        {p.step}
+                      </span>
+                      <Icon className="w-4 h-4 text-gold-champagne stroke-[1.5]" />
+                    </div>
+                    <h3 className="font-serif text-lg sm:text-xl font-medium text-ivory leading-snug">
+                      {p.title}
+                    </h3>
+                    <p className="text-xs text-ivory-muted leading-relaxed">{p.desc}</p>
                   </div>
-                  <h3 className="font-serif text-lg sm:text-xl font-medium text-ivory leading-snug">
-                    {p.title}
-                  </h3>
-                  <p className="text-xs text-ivory-muted leading-relaxed">{p.desc}</p>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
