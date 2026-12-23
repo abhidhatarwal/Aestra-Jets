@@ -21,7 +21,7 @@ export function PublicFooter({
   return (
     <footer className="border-t border-gold-antique/25 bg-forest-deep text-ivory-muted">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           <div className="lg:col-span-2 space-y-5">
             <AestraLogo size="md" showText />
             <p className="font-serif italic text-gold-metallic text-lg">{tagline}</p>
@@ -52,15 +52,6 @@ export function PublicFooter({
               <li><Link href="/careers" className="hover:text-ivory transition-colors">Careers</Link></li>
               <li><Link href="/faq" className="hover:text-ivory transition-colors">FAQ</Link></li>
               <li><Link href="/contact" className="hover:text-ivory transition-colors">Contact Us</Link></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="text-[10px] uppercase tracking-[0.22em] text-gold-metallic font-semibold mb-4">
-              Portals
-            </h4>
-            <ul className="space-y-2.5 text-xs">
-              <li><Link href="/#crew" className="hover:text-ivory transition-colors">For Pilots &amp; Cabin Crew</Link></li>
               <li><Link href="/register?role=operator" className="hover:text-ivory transition-colors">Register Organisation</Link></li>
               <li><Link href="/register?role=professional" className="hover:text-ivory transition-colors">Register as Crew</Link></li>
             </ul>
