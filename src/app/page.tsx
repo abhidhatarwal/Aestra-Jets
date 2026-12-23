@@ -95,7 +95,7 @@ export default async function HomePage() {
                 </h2>
                 <GoldDivider className="mt-6" />
               </div>
-              <Link href="/about#how-it-works" className="aestra-btn-secondary shrink-0">
+              <Link href="/how-it-works" className="aestra-btn-secondary shrink-0">
                 {c.workflow.ctaLabel}
               </Link>
             </div>
@@ -106,7 +106,7 @@ export default async function HomePage() {
                 return (
                   <Link
                     key={i}
-                    href="/about#how-it-works"
+                    href="/how-it-works"
                     className="relative min-h-[144px] bg-gradient-to-b from-emerald-dark to-forest-deep/90 border border-border-subtle border-t-gold-antique/55 px-5 py-7 rounded-[2px] flex flex-col items-center justify-center text-center gap-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-gold-antique hover:from-emerald-muted/50 hover:to-emerald-dark group"
                   >
                     <Icon className="w-5 h-5 text-gold-metallic stroke-[1.6] transition-transform duration-200 group-hover:scale-110" />
@@ -141,7 +141,7 @@ export default async function HomePage() {
               {c.trustSplit.body}
             </p>
             <div>
-              <Link href="/about#safety" className="aestra-btn-secondary">
+              <Link href="/how-it-works#safety" className="aestra-btn-secondary">
                 {c.trustSplit.ctaLabel}
               </Link>
             </div>
