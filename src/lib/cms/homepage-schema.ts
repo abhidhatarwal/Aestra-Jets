@@ -303,10 +303,8 @@ export const DEFAULT_SITE_PAGES: SitePagesContent = {
     intro:
       "Aestra Jets is a private aviation workforce platform connecting verified pilots, cabin crew, and qualified aviation specialists with private aircraft owners, charter operators, corporate flight departments, and aircraft management companies.",
     heroImageUrl: "/images/jet-cabin.jpg",
-    storyParagraph1:
-      "Business aviation has long relied on fragmented referrals, informal phone chains, and static PDF CVs to cover critical flight decks and cabins. Aestra Jets replaces that friction with structured discovery, clear qualification records, and reliable readiness — precisely when an aircraft needs to move.",
-    storyParagraph2:
-      "From single sectors and seasonal operations to ferry flights, positioning legs, aircraft deliveries, and short-notice crew recovery — operators gain the agility of a full crew bench, while professionals access flexible missions aligned with their ratings and schedule.",
+    storyParagraph1: "",
+    storyParagraph2: "",
     principlesEyebrow: "Core Principles",
     principlesHeading: "The Standard We Operate By",
     principles: [

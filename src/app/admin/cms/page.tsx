@@ -454,10 +454,6 @@ export default function AdminWebsiteCmsPage() {
             </div>
             <Field label="Main Heading" value={p.about.heading} onChange={(v) => updatePages({ about: { ...p.about, heading: v } })} />
             <Field label="Hero Intro" rows={2} value={p.about.intro} onChange={(v) => updatePages({ about: { ...p.about, intro: v } })} />
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <Field label="Story Paragraph 1" rows={4} value={p.about.storyParagraph1} onChange={(v) => updatePages({ about: { ...p.about, storyParagraph1: v } })} />
-              <Field label="Story Paragraph 2" rows={4} value={p.about.storyParagraph2} onChange={(v) => updatePages({ about: { ...p.about, storyParagraph2: v } })} />
-            </div>
           </div>
 
           <div className="aestra-card p-6 space-y-4">

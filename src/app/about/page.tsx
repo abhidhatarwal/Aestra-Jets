@@ -36,14 +36,6 @@ export default async function AboutPage() {
           </div>
         </section>
 
-        {/* Story */}
-        <section className="max-w-5xl mx-auto px-5 sm:px-8 py-14 sm:py-20 border-b border-ivory/[0.07]">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12 text-sm sm:text-[15px] text-ivory-muted leading-relaxed">
-            <p>{a.storyParagraph1}</p>
-            <p>{a.storyParagraph2}</p>
-          </div>
-        </section>
-
         {/* Principles — clean hairline grid */}
         <section className="max-w-5xl mx-auto px-5 sm:px-8 py-14 sm:py-20 border-b border-ivory/[0.07] space-y-10">
           <h2 className="text-2xl sm:text-3xl font-light tracking-[-0.02em]">
