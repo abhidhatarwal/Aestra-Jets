@@ -5,8 +5,12 @@ import { PublicHeader } from "@/components/layout/public-header";
 import { PublicFooter } from "@/components/layout/public-footer";
 import { Eyebrow, GoldDivider } from "@/components/ui/brand-primitives";
 import { WORKFLOW_STEPS } from "@/lib/cms/defaults";
+import { loadHomepageContent } from "@/lib/cms/load-homepage";
 
-export default function AboutPage() {
+export const dynamic = "force-dynamic";
+
+export default async function AboutPage() {
+  const c = await loadHomepageContent(false);
   return (
     <div className="min-h-screen flex flex-col bg-forest-deep">
       <PublicHeader />
@@ -133,8 +137,21 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
+        {/* VISION (Moved from Homepage) */}
+        <section className="py-20 bg-forest-rich border-t border-border-subtle">
+          <div className="max-w-4xl mx-auto px-5 sm:px-8 text-center">
+            <Eyebrow>{c.vision.eyebrow}</Eyebrow>
+            <GoldDivider align="center" className="my-7" />
+            <blockquote className="font-serif text-2xl sm:text-4xl font-light text-ivory leading-relaxed">
+              &ldquo;{c.vision.statement}&rdquo;
+            </blockquote>
+            <p className="font-serif italic text-gold-metallic text-lg mt-8">
+              {c.vision.attribution}
+            </p>
+          </div>
+        </section>
       </main>
-      <PublicFooter />
+      <PublicFooter footerContent={c.footer} />
     </div>
   );
 }
