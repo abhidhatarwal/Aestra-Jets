@@ -49,10 +49,6 @@ export function PublicFooter({
               Company
             </h4>
             <ul className="space-y-2.5 text-xs">
-              <li><Link href="/about" className="hover:text-ivory transition-colors">About Aestra Jets</Link></li>
-              <li><Link href="/services" className="hover:text-ivory transition-colors">Our Services</Link></li>
-              <li><Link href="/about#how-it-works" className="hover:text-ivory transition-colors">How It Works</Link></li>
-              <li><Link href="/about#safety" className="hover:text-ivory transition-colors">Safety &amp; Verification</Link></li>
               <li><Link href="/careers" className="hover:text-ivory transition-colors">Careers</Link></li>
               <li><Link href="/faq" className="hover:text-ivory transition-colors">FAQ</Link></li>
               <li><Link href="/contact" className="hover:text-ivory transition-colors">Contact Us</Link></li>
