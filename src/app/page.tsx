@@ -163,14 +163,16 @@ export default async function HomePage() {
               {c.whoWeServe.items.map((cat, idx) => {
                 const Icon = SERVE_ICONS[idx % SERVE_ICONS.length];
                 return (
-                  <div
+                  <Link
                     key={idx}
-                    className="aestra-card p-6 hover:border-gold-antique/50 transition-colors"
+                    href="/operators"
+                    className="min-h-[136px] bg-gradient-to-b from-emerald-dark to-forest-deep/90 border border-border-subtle border-t-gold-antique/55 px-6 py-8 rounded-[2px] flex flex-col items-center justify-center text-center gap-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-gold-antique hover:from-emerald-muted/50 hover:to-emerald-dark group"
                   >
-                    <Icon className="w-5 h-5 text-gold-metallic mb-4 stroke-[1.5]" />
-                    <h3 className="font-serif text-xl text-ivory mb-2">{cat.title}</h3>
-                    <p className="text-xs text-ivory-muted leading-relaxed">{cat.desc}</p>
-                  </div>
+                    <Icon className="w-6 h-6 text-gold-metallic stroke-[1.5] transition-transform duration-200 group-hover:scale-110" />
+                    <h3 className="font-serif text-[22px] font-semibold text-ivory leading-snug tracking-[0.01em] group-hover:text-gold-champagne transition-colors">
+                      {cat.title}
+                    </h3>
+                  </Link>
                 );
               })}
             </div>
