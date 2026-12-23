@@ -98,21 +98,21 @@ export function PublicHeader({
     : "Sign In";
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border-subtle/80 bg-forest-deep/92 backdrop-blur-md">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-50 border-b border-ivory/[0.06] bg-forest-deep/80 backdrop-blur-xl">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
         <Link href="/" className="hover:opacity-90 transition-opacity min-w-0 max-w-[calc(100%-6.5rem)] lg:max-w-none lg:shrink-0">
           <AestraLogo size="sm" showText />
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-5 xl:gap-7">
+        <nav className="hidden lg:flex items-center gap-7">
           {visibleLinks.map((item) => (
             <Link
               key={`${item.href}-${item.label}`}
               href={item.href}
               className={cn(
-                "text-[11px] uppercase tracking-[0.14em] whitespace-nowrap transition-colors",
+                "text-[13px] font-medium whitespace-nowrap transition-colors",
                 pathname === item.href
-                  ? "text-gold-champagne"
+                  ? "text-ivory"
                   : "text-ivory-muted hover:text-ivory"
               )}
             >
@@ -127,10 +127,10 @@ export function PublicHeader({
             aria-label={targetLabel}
             title={targetLabel}
             className={cn(
-              "h-10 w-10 flex items-center justify-center rounded-full border transition-colors",
+              "h-9 w-9 flex items-center justify-center rounded-full border transition-colors",
               sessionUser
-                ? "border-gold-antique bg-gold-antique text-forest-deep font-semibold text-xs tracking-wider hover:bg-gold-champagne"
-                : "border-gold-antique/55 bg-forest-rich/70 text-gold-champagne hover:bg-gold-antique hover:text-forest-deep hover:border-gold-champagne"
+                ? "border-gold-antique bg-gold-antique text-forest-deep font-semibold text-xs hover:bg-gold-champagne"
+                : "border-ivory/20 bg-ivory/[0.04] text-ivory hover:bg-ivory/10 hover:border-ivory/40"
             )}
           >
             {sessionUser ? (
@@ -143,23 +143,26 @@ export function PublicHeader({
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="lg:hidden h-10 w-10 flex items-center justify-center text-ivory-muted hover:text-gold-champagne border border-border-subtle rounded-[2px]"
+            className="lg:hidden h-9 w-9 flex items-center justify-center text-ivory-muted hover:text-ivory border border-ivory/15 rounded-[4px]"
             aria-label="Toggle navigation"
           >
-            {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {open ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
         </div>
       </div>
 
       {open && (
-        <div className="lg:hidden border-t border-border-subtle bg-forest-rich px-5 py-6">
-          <nav className="flex flex-col space-y-3">
+        <div className="lg:hidden border-t border-ivory/[0.06] bg-forest-deep/95 backdrop-blur-xl px-5 py-5">
+          <nav className="flex flex-col space-y-1">
             {visibleLinks.map((item) => (
               <Link
                 key={`${item.href}-${item.label}`}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="text-xs uppercase tracking-[0.18em] text-ivory-muted hover:text-gold-champagne py-1.5"
+                className={cn(
+                  "text-sm font-medium py-2.5 border-b border-ivory/[0.05] last:border-b-0 transition-colors",
+                  pathname === item.href ? "text-gold-champagne" : "text-ivory-muted hover:text-ivory"
+                )}
               >
                 {item.label}
               </Link>

@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight, Plane, Users, Clock, ShieldCheck, CheckCircle2 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Eyebrow, GoldDivider } from "@/components/ui/brand-primitives";
 
 interface AircraftModelSpec {
   id: string;
@@ -299,16 +298,12 @@ export function AircraftCrewExplorer({
   return (
     <section id="crew-explorer" className="scroll-mt-24 space-y-6 sm:space-y-8">
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-        <div>
-          <Eyebrow>{eyebrow}</Eyebrow>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-light text-ivory mt-2">
+        <div className="space-y-2">
+          <h2 className="text-2xl sm:text-3xl font-light text-ivory tracking-[-0.02em]">
             {heading}
           </h2>
-          <GoldDivider className="mt-4 sm:mt-5" />
+          <p className="text-sm text-ivory-muted max-w-xl leading-relaxed">{description}</p>
         </div>
-        <p className="text-xs sm:text-sm text-ivory-muted max-w-md leading-relaxed">
-          {description}
-        </p>
       </div>
 
       {/* Category Tabs */}

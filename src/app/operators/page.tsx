@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { CheckCircle2, ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { PublicHeader } from "@/components/layout/public-header";
 import { PublicFooter } from "@/components/layout/public-footer";
-import { Eyebrow, GoldDivider } from "@/components/ui/brand-primitives";
 import { loadHomepageContent } from "@/lib/cms/load-homepage";
 
 export const revalidate = 60;
@@ -13,95 +12,66 @@ export default async function OperatorsInfoPage() {
   const operatorBenefits = c.benefits.columns[0]?.items || [];
 
   return (
-    <div className="min-h-screen flex flex-col bg-forest-deep">
+    <div className="min-h-screen flex flex-col bg-forest-deep text-ivory">
       <PublicHeader navLinks={c.pages.navigation.headerLinks} />
-      <main className="flex-1 py-12 sm:py-16 lg:py-20">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-12 sm:space-y-16">
-          {/* 1. HERO */}
-          <div>
-            <Eyebrow>{o.eyebrow}</Eyebrow>
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-[52px] font-light text-ivory mt-2.5 sm:mt-3 lg:whitespace-nowrap">
-              {o.heading}
-            </h1>
-            <GoldDivider className="my-5 sm:my-7" />
-            <p className="text-sm sm:text-base text-ivory-muted leading-relaxed max-w-3xl">
-              {o.intro}
-            </p>
-            <div className="mt-6 sm:mt-8 flex flex-wrap gap-3 sm:gap-4">
-              <Link href="/register?role=operator" className="aestra-btn-primary">
-                {o.primaryCta}
-              </Link>
-              <Link href="/aircraft" className="aestra-btn-secondary">
-                {o.secondaryCta}
-              </Link>
-            </div>
-          </div>
-
-          {/* 2. ENGAGEMENT MODELS */}
-          <section className="space-y-6 sm:space-y-8">
-            <div>
-              <Eyebrow>{o.modelsEyebrow}</Eyebrow>
-              <h2 className="font-serif text-3xl sm:text-4xl font-light text-ivory mt-2">
-                {o.modelsHeading}
-              </h2>
-              <GoldDivider className="mt-4 sm:mt-5" />
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
-              {o.models.map((model, idx) => {
-                const accent = idx === 1;
-                return (
-                  <div
-                    key={idx}
-                    className={
-                      accent
-                        ? "luxury-frame bg-gradient-to-br from-emerald-dark via-forest-rich to-forest-deep p-6 sm:p-9 flex flex-col justify-between gap-6"
-                        : "aestra-card p-6 sm:p-9 flex flex-col justify-between gap-6"
-                    }
-                  >
-                    <div className="space-y-4">
-                      <Eyebrow>{model.eyebrow}</Eyebrow>
-                      <h3 className="font-serif text-2xl sm:text-3xl text-ivory">{model.title}</h3>
-                      <p className="text-sm text-ivory-muted leading-relaxed">{model.summary}</p>
-                      <ul className="space-y-2.5 pt-2 text-sm text-ivory-muted">
-                        {model.points.map((pt, pi) => (
-                          <li key={pi} className="flex items-start gap-2.5">
-                            <CheckCircle2 className="w-4 h-4 text-gold-metallic shrink-0 mt-0.5" />
-                            <span>{pt}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div>
-                      <Link
-                        href={model.ctaHref || "/contact"}
-                        className={accent ? "aestra-btn-primary" : "aestra-btn-secondary"}
-                      >
-                        {model.ctaLabel}
-                        <ArrowRight className="w-4 h-4 shrink-0" />
-                      </Link>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-
-          {/* 3. OPERATIONAL ADVANTAGES */}
-          <div className="luxury-frame bg-emerald-dark p-6 sm:p-10">
-            <h2 className="font-serif text-2xl sm:text-3xl text-ivory mb-4 sm:mb-6">
-              {o.advantagesHeading}
-            </h2>
-            <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 text-sm text-ivory-muted">
-              {operatorBenefits.map((item, idx) => (
-                <li key={idx} className="flex items-center gap-3">
-                  <span className="text-gold-antique shrink-0">◆</span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+      <main className="flex-1 max-w-5xl mx-auto w-full px-5 sm:px-8 py-14 sm:py-20 space-y-16">
+        <div className="space-y-4 max-w-2xl">
+          <h1 className="font-serif text-4xl sm:text-5xl font-light tracking-[-0.02em] leading-[1.06]">
+            {o.heading}
+          </h1>
+          <p className="text-base text-ivory-muted font-light leading-relaxed">{o.intro}</p>
+          <div className="pt-3 flex flex-wrap gap-3">
+            <Link href="/register?role=operator" className="aestra-btn-primary">
+              {o.primaryCta} <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link href="/aircraft" className="aestra-btn-secondary">
+              {o.secondaryCta}
+            </Link>
           </div>
         </div>
+
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {o.models.map((model, idx) => (
+            <div
+              key={idx}
+              className="bg-[#0c1a12] border border-ivory/[0.08] rounded-[6px] p-7 sm:p-8 flex flex-col justify-between gap-8"
+            >
+              <div className="space-y-4">
+                <p className="text-xs font-medium text-gold-metallic">{model.eyebrow}</p>
+                <h2 className="font-serif text-3xl font-light text-ivory">{model.title}</h2>
+                <p className="text-sm text-ivory-muted leading-relaxed">{model.summary}</p>
+                <ul className="space-y-2.5 pt-2 text-sm text-ivory-muted">
+                  {model.points.map((pt, pi) => (
+                    <li key={pi} className="flex items-start gap-2.5">
+                      <Check className="w-4 h-4 text-gold-metallic shrink-0 mt-0.5" />
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <Link
+                  href={model.ctaHref || "/contact"}
+                  className={idx === 1 ? "aestra-btn-primary" : "aestra-btn-secondary"}
+                >
+                  {model.ctaLabel}
+                </Link>
+              </div>
+            </div>
+          ))}
+        </section>
+
+        <section className="border-t border-ivory/10 pt-10 space-y-5">
+          <h2 className="text-xl sm:text-2xl font-light">{o.advantagesHeading}</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-sm text-ivory-muted">
+            {operatorBenefits.map((item, idx) => (
+              <div key={idx} className="flex items-center gap-2.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-gold-antique shrink-0" />
+                <span>{item}</span>
+              </div>
+            ))}
+          </div>
+        </section>
       </main>
       <PublicFooter footerContent={c.footer} navConfig={c.pages.navigation} />
     </div>

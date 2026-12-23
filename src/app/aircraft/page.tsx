@@ -1,9 +1,9 @@
 import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { PublicHeader } from "@/components/layout/public-header";
 import { PublicFooter } from "@/components/layout/public-footer";
-import { Eyebrow, GoldDivider } from "@/components/ui/brand-primitives";
 import { AircraftCrewExplorer } from "@/components/operators/aircraft-crew-explorer";
 import { loadHomepageContent } from "@/lib/cms/load-homepage";
 
@@ -14,72 +14,50 @@ export default async function AircraftPage() {
   const acPage = c.pages.aircraft;
 
   return (
-    <div className="min-h-screen flex flex-col bg-forest-deep">
+    <div className="min-h-screen flex flex-col bg-forest-deep text-ivory">
       <PublicHeader navLinks={c.pages.navigation.headerLinks} />
-      <main className="flex-1 py-12 sm:py-16 lg:py-20">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-14 sm:space-y-20">
-          {/* HERO */}
-          <div>
-            <Eyebrow>{acPage.eyebrow}</Eyebrow>
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-[52px] font-light text-ivory mt-2.5 sm:mt-3 lg:whitespace-nowrap">
-              {acPage.heading}
-            </h1>
-            <GoldDivider className="my-5 sm:my-7" />
-            <p className="text-sm sm:text-base text-ivory-muted leading-relaxed max-w-3xl">
-              {acPage.intro}
-            </p>
-            <div className="mt-6 sm:mt-8 flex flex-wrap gap-3 sm:gap-4">
-              <a href="#crew-explorer" className="aestra-btn-primary">
-                {acPage.primaryCta}
-              </a>
-              <Link href="/register?role=professional" className="aestra-btn-secondary">
-                {acPage.secondaryCta}
-              </Link>
-            </div>
-          </div>
-
-          {/* 4-CARD PHOTO STRIP */}
-          <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-            {acPage.showcase.map((ac) => (
-              <Link
-                key={ac.id}
-                href={`/aircraft?class=${ac.id}#crew-explorer`}
-                className="group relative overflow-hidden rounded-[2px] border border-border-subtle hover:border-gold-antique/60 transition-all bg-forest-rich flex flex-col"
-              >
-                <div className="relative h-44 sm:h-48 overflow-hidden">
-                  <Image
-                    src={ac.imageUrl || "/images/hero-jet.jpg"}
-                    alt={ac.title}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-forest-deep via-forest-deep/25 to-transparent" />
-                </div>
-                <div className="p-4 sm:p-5 space-y-1.5 flex-1 flex flex-col justify-between bg-gradient-to-b from-emerald-dark/80 to-forest-deep">
-                  <div>
-                    <h2 className="font-serif text-xl text-ivory group-hover:text-gold-champagne transition-colors">
-                      {ac.title}
-                    </h2>
-                    <p className="text-[11px] text-ivory-muted mt-0.5">{ac.examples}</p>
-                  </div>
-                  <p className="text-[10px] uppercase tracking-[0.14em] text-gold-metallic pt-2 border-t border-border-subtle/70">
-                    {ac.crew}
-                  </p>
-                </div>
-              </Link>
-            ))}
-          </section>
-
-          {/* INTERACTIVE CREW COMPLEMENT EXPLORER */}
-          <Suspense fallback={<div className="aestra-card p-8 text-sm text-ivory-muted">Loading explorer...</div>}>
-            <AircraftCrewExplorer
-              eyebrow={acPage.explorerEyebrow}
-              heading={acPage.explorerHeading}
-              description={acPage.explorerDesc}
-              disclaimer={acPage.explorerDisclaimer}
-            />
-          </Suspense>
+      <main className="flex-1 max-w-6xl mx-auto w-full px-5 sm:px-8 py-14 sm:py-20 space-y-16">
+        <div className="space-y-4 max-w-2xl">
+          <h1 className="font-serif text-4xl sm:text-5xl font-light tracking-[-0.02em]">
+            {acPage.heading}
+          </h1>
+          <p className="text-base text-ivory-muted font-light leading-relaxed">{acPage.intro}</p>
         </div>
+
+        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {acPage.showcase.map((ac) => (
+            <Link
+              key={ac.id}
+              href={`/aircraft?class=${ac.id}#crew-explorer`}
+              className="group relative h-64 sm:h-72 overflow-hidden rounded-[6px] bg-[#0b1a12]"
+            >
+              <Image
+                src={ac.imageUrl || "/images/hero-jet.jpg"}
+                alt={ac.title}
+                fill
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-4 space-y-0.5">
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="text-base font-medium text-ivory">{ac.title}</h2>
+                  <ArrowUpRight className="w-4 h-4 text-ivory/70 group-hover:text-gold-champagne" />
+                </div>
+                <p className="text-xs text-ivory/70">{ac.examples}</p>
+                <p className="text-[11px] text-gold-metallic pt-1">{ac.crew}</p>
+              </div>
+            </Link>
+          ))}
+        </section>
+
+        <Suspense fallback={<div className="text-sm text-ivory-muted">Loading explorer...</div>}>
+          <AircraftCrewExplorer
+            eyebrow={acPage.explorerEyebrow}
+            heading={acPage.explorerHeading}
+            description={acPage.explorerDesc}
+            disclaimer={acPage.explorerDisclaimer}
+          />
+        </Suspense>
       </main>
       <PublicFooter footerContent={c.footer} navConfig={c.pages.navigation} />
     </div>

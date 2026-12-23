@@ -1,7 +1,7 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { PublicHeader } from "@/components/layout/public-header";
 import { PublicFooter } from "@/components/layout/public-footer";
-import { Eyebrow, GoldDivider } from "@/components/ui/brand-primitives";
 import { loadHomepageContent } from "@/lib/cms/load-homepage";
 
 export const revalidate = 60;
@@ -30,71 +30,49 @@ export default async function ServicesPage() {
     .map((svc, idx) => ({ svc, idx }))
     .filter(({ svc }) => !usedSlugs.has(svc.slug));
   if (leftovers.length > 0) {
-    groups.push({
-      eyebrow: "Additional",
-      title: "Platform Capabilities",
-      slugs: [],
-      entries: leftovers,
-    });
+    groups.push({ eyebrow: "More", title: "Additional", slugs: [], entries: leftovers });
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-forest-deep">
+    <div className="min-h-screen flex flex-col bg-forest-deep text-ivory">
       <PublicHeader navLinks={c.pages.navigation.headerLinks} />
-      <main className="flex-1 py-10 sm:py-14 lg:py-16">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <Eyebrow>{c.services.eyebrow}</Eyebrow>
-          <h1 className="font-serif text-3xl sm:text-5xl font-light text-ivory mt-2 lg:whitespace-nowrap">
+      <main className="flex-1 max-w-5xl mx-auto w-full px-5 sm:px-8 py-14 sm:py-20 space-y-14">
+        <div className="space-y-3 max-w-2xl">
+          <h1 className="font-serif text-4xl sm:text-5xl font-light tracking-[-0.02em]">
             {c.services.heading}
           </h1>
-          <GoldDivider className="my-4 sm:my-6" />
+          <p className="text-base text-ivory-muted font-light leading-relaxed">
+            Everything required to source, verify, schedule, and settle private aviation crew in one place.
+          </p>
+        </div>
 
-          <div className="space-y-8 sm:space-y-10 mt-6 sm:mt-8">
-            {groups.map((group) => (
-              <section key={group.title} className="space-y-3.5 sm:space-y-4">
-                <div className="flex items-baseline gap-3 border-b border-border-subtle pb-2">
-                  <span className="text-[10px] uppercase tracking-[0.2em] text-gold-metallic font-semibold shrink-0">
-                    {group.eyebrow}
-                  </span>
-                  <h2 className="font-serif text-xl sm:text-2xl text-ivory font-light">
-                    {group.title}
-                  </h2>
-                </div>
-
-                <div
-                  className={
-                    group.entries.length >= 4
-                      ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"
-                      : "grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4"
-                  }
-                >
-                  {group.entries.map(({ svc, idx }) => (
-                    <div
-                      key={svc.slug}
-                      id={svc.slug}
-                      className="aestra-card p-4 sm:p-5 scroll-mt-24 space-y-1.5 hover:border-gold-antique/50 transition-colors"
-                    >
-                      <div className="flex items-baseline justify-between gap-2">
-                        <h3 className="font-serif text-lg sm:text-xl font-medium text-ivory leading-snug">
-                          {svc.title}
-                        </h3>
-                        <span className="text-[11px] font-semibold text-gold-metallic tabular-nums shrink-0">
-                          {String(idx + 1).padStart(2, "0")}
-                        </span>
-                      </div>
-                      <p className="text-xs text-ivory-muted leading-relaxed">{svc.desc}</p>
+        <div className="space-y-12">
+          {groups.map((group) => (
+            <section key={group.title} className="space-y-5">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-metallic border-b border-ivory/10 pb-3">
+                {group.title}
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6">
+                {group.entries.map(({ svc, idx }) => (
+                  <div key={svc.slug} id={svc.slug} className="space-y-1.5 scroll-mt-24">
+                    <div className="flex items-baseline gap-3">
+                      <span className="text-xs text-ivory-subtle tabular-nums">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <h3 className="text-lg font-medium text-ivory">{svc.title}</h3>
                     </div>
-                  ))}
-                </div>
-              </section>
-            ))}
-          </div>
+                    <p className="text-sm text-ivory-muted leading-relaxed pl-7">{svc.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
 
-          <div className="mt-10 sm:mt-12 text-center">
-            <Link href="/register" className="aestra-btn-primary">
-              {c.pages.servicesMeta.ctaLabel}
-            </Link>
-          </div>
+        <div className="border-t border-ivory/10 pt-10 flex flex-wrap gap-3">
+          <Link href="/register" className="aestra-btn-primary">
+            {c.pages.servicesMeta.ctaLabel} <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
       </main>
       <PublicFooter footerContent={c.footer} navConfig={c.pages.navigation} />

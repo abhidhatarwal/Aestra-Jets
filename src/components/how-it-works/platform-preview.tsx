@@ -11,7 +11,6 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Eyebrow, GoldDivider } from "@/components/ui/brand-primitives";
 import type { SitePagesContent } from "@/lib/cms/homepage-schema";
 
 const OPERATOR_ICONS = [Search, ShieldCheck, CalendarCheck2];
@@ -29,22 +28,20 @@ export function PlatformPreview({
   return (
     <section className="space-y-7 sm:space-y-10">
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
-        <div>
-          <Eyebrow>{copy.platformEyebrow}</Eyebrow>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-[46px] font-light text-ivory mt-2.5 lg:whitespace-nowrap">
+        <div className="space-y-1.5">
+          <h2 className="text-2xl sm:text-3xl font-light text-ivory tracking-[-0.02em]">
             {copy.platformHeading}
           </h2>
-          <GoldDivider className="mt-5" />
         </div>
 
-        <div className="inline-flex border border-border-subtle rounded-[2px] overflow-hidden self-start lg:self-auto">
+        <div className="inline-flex border border-ivory/15 rounded-[4px] overflow-hidden self-start lg:self-auto">
           <button
             type="button"
             onClick={() => setMode("operator")}
             className={cn(
-              "px-4 py-2.5 text-[11px] uppercase tracking-[0.14em] transition-colors",
+              "px-4 py-2 text-xs font-medium transition-colors",
               mode === "operator"
-                ? "bg-gold-antique text-forest-deep font-semibold"
+                ? "bg-gold-antique text-forest-deep"
                 : "bg-forest-deep text-ivory-muted hover:text-ivory"
             )}
           >
@@ -54,9 +51,9 @@ export function PlatformPreview({
             type="button"
             onClick={() => setMode("crew")}
             className={cn(
-              "px-4 py-2.5 text-[11px] uppercase tracking-[0.14em] transition-colors",
+              "px-4 py-2 text-xs font-medium transition-colors",
               mode === "crew"
-                ? "bg-gold-antique text-forest-deep font-semibold"
+                ? "bg-gold-antique text-forest-deep"
                 : "bg-forest-deep text-ivory-muted hover:text-ivory"
             )}
           >
@@ -65,7 +62,7 @@ export function PlatformPreview({
         </div>
       </div>
 
-      <div className="luxury-frame bg-gradient-to-br from-emerald-dark via-forest-rich to-forest-deep p-6 sm:p-8 lg:p-10 space-y-6 sm:space-y-8">
+      <div className="bg-[#0c1a12] border border-ivory/[0.08] rounded-[6px] p-6 sm:p-8 space-y-6">
         <div className="max-w-2xl space-y-2">
           <p className="text-[10px] uppercase tracking-[0.2em] text-gold-metallic">
             {active.eyebrow}

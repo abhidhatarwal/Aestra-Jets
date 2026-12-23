@@ -4,14 +4,14 @@
 
 :root {
   --bg-deep: #07140d;
-  --bg-rich: #102317;
-  --bg-card: #172b1d;
+  --bg-rich: #0b1a12;
+  --bg-card: #0f2117;
   --gold-antique: #c49a45;
   --gold-metallic: #d5ae5b;
   --gold-champagne: #e6c985;
   --ivory: #f2eee3;
-  --ivory-muted: #bdb9aa;
-  --border-subtle: #354333;
+  --ivory-muted: #a9a598;
+  --border-subtle: rgba(242, 238, 227, 0.09);
 }
 
 html {
@@ -31,7 +31,6 @@ body {
   overflow-x: clip;
 }
 
-/* Eliminate awkward single-word orphan lines across all headings & paragraphs */
 h1, h2, h3, h4 {
   text-wrap: balance;
 }
@@ -44,48 +43,35 @@ p {
   font-variant-numeric: tabular-nums;
 }
 
-/* Signature double-line fine gold editorial frame from the Aestra Jets brochures */
+/* Clean modern container replacing legacy double-line bordered frame */
 .luxury-frame {
   position: relative;
-  border: 1px solid rgba(196, 154, 69, 0.35);
-}
-
-.luxury-frame::before {
-  content: "";
-  position: absolute;
-  inset: 5px;
-  border: 1px solid rgba(196, 154, 69, 0.16);
-  pointer-events: none;
+  border: 1px solid rgba(242, 238, 227, 0.1);
+  border-radius: 6px;
 }
 
 .gold-rule {
   height: 1px;
-  background: linear-gradient(
-    90deg,
-    rgba(196, 154, 69, 0) 0%,
-    rgba(196, 154, 69, 0.55) 50%,
-    rgba(196, 154, 69, 0) 100%
-  );
+  background: rgba(242, 238, 227, 0.08);
 }
 
 .gold-rule-left {
   height: 1px;
-  width: 48px;
-  background: linear-gradient(90deg, #c49a45 0%, rgba(196, 154, 69, 0.15) 100%);
+  width: 32px;
+  background: #c49a45;
 }
 
-/* Subtle slow ambient zoom for hero aviation photography */
 @keyframes hero-zoom {
   0% {
     transform: scale(1.0);
   }
   100% {
-    transform: scale(1.06);
+    transform: scale(1.05);
   }
 }
 
 .animate-hero-zoom {
-  animation: hero-zoom 22s ease-out forwards;
+  animation: hero-zoom 20s ease-out forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -94,7 +80,6 @@ p {
   }
 }
 
-/* Custom sleek dark scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -103,8 +88,8 @@ p {
   background: #07140d;
 }
 ::-webkit-scrollbar-thumb {
-  background: #354333;
-  border-radius: 2px;
+  background: #233329;
+  border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #c49a45;
@@ -146,21 +131,21 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 
 @layer components {
   .aestra-input {
-    @apply block w-full min-w-0 max-w-full box-border bg-forest-deep border border-border-subtle text-ivory placeholder:text-ivory-subtle px-3.5 py-2.5 text-sm rounded-[2px] focus:outline-none focus:border-gold-antique transition-colors;
+    @apply block w-full min-w-0 max-w-full box-border bg-forest-deep border border-ivory/15 text-ivory placeholder:text-ivory-subtle px-3.5 py-2.5 text-sm rounded-[4px] focus:outline-none focus:border-gold-antique transition-colors;
   }
   .aestra-card {
-    @apply bg-emerald-dark border border-border-subtle rounded-[2px] min-w-0;
+    @apply bg-[#0c1a12] border border-ivory/[0.08] rounded-[6px] min-w-0;
   }
   .aestra-label {
-    @apply block text-[11px] uppercase tracking-[0.16em] text-ivory-muted mb-1.5 font-medium;
+    @apply block text-[11px] font-medium text-ivory-muted mb-1.5 tracking-[0.04em];
   }
   .aestra-btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-gold-antique text-forest-deep text-xs font-semibold uppercase tracking-[0.18em] rounded-[2px] hover:bg-gold-champagne transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-gold-antique text-forest-deep text-[13px] font-semibold tracking-[0.01em] rounded-[4px] hover:bg-gold-champagne transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
   }
   .aestra-btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 border border-gold-antique/60 text-gold-champagne text-xs font-medium uppercase tracking-[0.18em] rounded-[2px] hover:bg-gold-antique/10 hover:border-gold-champagne transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 border border-ivory/20 text-ivory text-[13px] font-medium tracking-[0.01em] rounded-[4px] hover:bg-ivory/[0.06] hover:border-ivory/35 transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
   }
   .aestra-btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-xs text-ivory-muted uppercase tracking-[0.14em] rounded-[2px] hover:text-ivory hover:bg-forest-rich transition-colors;
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-[13px] text-ivory-muted rounded-[4px] hover:text-ivory hover:bg-ivory/[0.05] transition-colors;
   }
 }

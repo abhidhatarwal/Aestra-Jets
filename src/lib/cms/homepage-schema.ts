@@ -589,14 +589,14 @@ export const DEFAULT_SITE_PAGES: SitePagesContent = {
 
 export const DEFAULT_HOMEPAGE_CONTENT: HomepageContent = {
   hero: {
-    eyebrow: "Private Aviation Workforce Solutions",
+    eyebrow: "Private Aviation Workforce",
     supportingTagline: "Verified pilots. Verified crew. Global standards.",
-    headline: "Redefining Aviation Workforce.",
+    headline: "On-demand crew for private aviation.",
     subtitle:
-      "Connecting exceptional aviation professionals with the world's most discerning aviation operators.",
+      "Hire verified captains, first officers, and cabin crew — or find flexible contract rotations.",
     quote: "",
-    primaryCta: "Find Aviation Professionals",
-    secondaryCta: "Join Our Professional Network",
+    primaryCta: "Hire Crew",
+    secondaryCta: "Join as Crew",
     imageUrl: "/images/hero-jet.jpg",
   },
   intro: {

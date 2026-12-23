@@ -1,58 +1,46 @@
 import Link from "next/link";
-import { ShieldCheck, Compass, Handshake, Code2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { PublicHeader } from "@/components/layout/public-header";
 import { PublicFooter } from "@/components/layout/public-footer";
-import { Eyebrow, GoldDivider } from "@/components/ui/brand-primitives";
 import { loadHomepageContent } from "@/lib/cms/load-homepage";
 
 export const revalidate = 60;
-
-const FUNCTION_ICONS = [ShieldCheck, Compass, Handshake, Code2];
 
 export default async function CareersPage() {
   const c = await loadHomepageContent(false);
   const k = c.pages.careers;
 
   return (
-    <div className="min-h-screen flex flex-col bg-forest-deep">
+    <div className="min-h-screen flex flex-col bg-forest-deep text-ivory">
       <PublicHeader navLinks={c.pages.navigation.headerLinks} />
-      <main className="flex-1 py-12 sm:py-16 lg:py-20">
-        <div className="max-w-5xl mx-auto px-5 sm:px-8 space-y-8 sm:space-y-12">
-          <div>
-            <Eyebrow>{k.eyebrow}</Eyebrow>
-            <h1 className="font-serif text-4xl sm:text-5xl font-light text-ivory mt-2.5 sm:mt-3 lg:whitespace-nowrap">
-              {k.heading}
-            </h1>
-            <GoldDivider className="my-5 sm:my-7" />
-            <p className="text-sm sm:text-base text-ivory-muted leading-relaxed max-w-3xl">
-              {k.intro}
-            </p>
-          </div>
+      <main className="flex-1 max-w-5xl mx-auto w-full px-5 sm:px-8 py-14 sm:py-20 space-y-14">
+        <div className="space-y-4 max-w-2xl">
+          <h1 className="font-serif text-4xl sm:text-5xl font-light tracking-[-0.02em]">
+            {k.heading}
+          </h1>
+          <p className="text-base text-ivory-muted font-light leading-relaxed">{k.intro}</p>
+        </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-            {k.functions.map((fn, idx) => {
-              const Icon = FUNCTION_ICONS[idx % FUNCTION_ICONS.length];
-              return (
-                <div key={idx} className="aestra-card p-5 sm:p-7 space-y-2.5">
-                  <Icon className="w-5 h-5 text-gold-metallic stroke-[1.5]" />
-                  <h2 className="font-serif text-xl sm:text-2xl text-ivory">{fn.title}</h2>
-                  <p className="text-xs sm:text-sm text-ivory-muted leading-relaxed">{fn.desc}</p>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="luxury-frame bg-emerald-dark p-6 sm:p-10 space-y-3.5 sm:space-y-4">
-            <h2 className="font-serif text-2xl sm:text-3xl text-ivory">{k.boxHeading}</h2>
-            <p className="text-sm text-ivory-muted leading-relaxed">{k.boxDesc}</p>
-            <div className="pt-2 flex flex-wrap gap-3 sm:gap-4">
-              <Link href="/register?role=professional" className="aestra-btn-primary">
-                {k.primaryCta}
-              </Link>
-              <Link href="/contact" className="aestra-btn-secondary">
-                {k.secondaryCta}
-              </Link>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8 border-t border-ivory/10 pt-8">
+          {k.functions.map((fn, idx) => (
+            <div key={idx} className="space-y-1.5">
+              <span className="text-xs text-gold-metallic tabular-nums">0{idx + 1}</span>
+              <h2 className="text-lg font-medium text-ivory">{fn.title}</h2>
+              <p className="text-sm text-ivory-muted leading-relaxed">{fn.desc}</p>
             </div>
+          ))}
+        </div>
+
+        <div className="bg-[#0c1a12] border border-ivory/[0.08] rounded-[6px] p-7 sm:p-10 space-y-4">
+          <h2 className="font-serif text-2xl sm:text-3xl font-light text-ivory">{k.boxHeading}</h2>
+          <p className="text-sm text-ivory-muted leading-relaxed max-w-2xl">{k.boxDesc}</p>
+          <div className="pt-2 flex flex-wrap gap-3">
+            <Link href="/register?role=professional" className="aestra-btn-primary">
+              {k.primaryCta} <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link href="/contact" className="aestra-btn-secondary">
+              {k.secondaryCta}
+            </Link>
           </div>
         </div>
       </main>
