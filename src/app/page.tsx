@@ -14,6 +14,7 @@ import {
   CalendarCheck2,
   CreditCard,
   PlaneTakeoff,
+  FileText,
 } from "lucide-react";
 import { PublicHeader } from "@/components/layout/public-header";
 import { PublicFooter } from "@/components/layout/public-footer";
@@ -213,24 +214,38 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* 6. FINAL CTA */}
+        {/* 6. FINAL CTA — REDESIGNED EXECUTIVE BANNER */}
         <section className="py-24 bg-forest-deep">
-          <div className="max-w-5xl mx-auto px-5 sm:px-8">
-            <div className="luxury-frame bg-emerald-dark p-10 sm:p-16 text-center">
-              <Eyebrow>{c.finalCta.eyebrow}</Eyebrow>
-              <h2 className="font-serif text-3xl sm:text-5xl text-ivory font-light mt-3">
-                {c.finalCta.heading}
-              </h2>
-              <p className="text-sm text-ivory-muted max-w-xl mx-auto mt-5 leading-relaxed">
-                {c.finalCta.subtitle}
-              </p>
-              <div className="mt-10 flex flex-col sm:flex-row justify-center gap-4">
-                <Link href="/register?role=operator" className="aestra-btn-primary">
-                  {c.finalCta.primaryCta}
-                </Link>
-                <Link href="/register?role=professional" className="aestra-btn-secondary">
-                  {c.finalCta.secondaryCta}
-                </Link>
+          <div className="max-w-7xl mx-auto px-5 sm:px-8">
+            <div className="luxury-frame relative overflow-hidden bg-gradient-to-br from-emerald-dark via-forest-rich to-forest-deep p-8 sm:p-12 lg:p-16">
+              <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-gold-antique/10 blur-3xl" />
+              <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-10">
+                <div className="max-w-2xl space-y-4">
+                  <Eyebrow>{c.finalCta.eyebrow}</Eyebrow>
+                  <h2 className="font-serif text-3xl sm:text-5xl text-ivory font-light leading-[1.08]">
+                    {c.finalCta.heading}
+                  </h2>
+                  <GoldDivider />
+                  <p className="text-sm sm:text-base text-ivory-muted leading-relaxed max-w-xl">
+                    {c.finalCta.subtitle}
+                  </p>
+                </div>
+
+                <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3.5 shrink-0">
+                  <Link href="/contact" className="aestra-btn-primary whitespace-nowrap">
+                    Get in Touch
+                    <ArrowRight className="w-4 h-4 shrink-0" />
+                  </Link>
+                  <a
+                    href="/api/brochure"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="aestra-btn-secondary whitespace-nowrap"
+                  >
+                    <FileText className="w-4 h-4 shrink-0" />
+                    Get Brochure
+                  </a>
+                </div>
               </div>
             </div>
           </div>

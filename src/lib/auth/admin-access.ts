@@ -57,11 +57,11 @@ export const ADMIN_NAV_RULES: AdminRouteRule[] = [
     allowed: (u) => isLevel1Or2(u),
   },
   {
-    // Strictly Level 1 (CEO: Settings + Audit) and Level 2 (COO: Audit Logs read-only)
+    // CEO: Settings + Brochure + Audit; COO: Brochure + Audit; VP Ops / VP Compliance: Brochure only
     href: "/admin/settings",
     label: "Settings & Audit Logs",
     icon: "settings",
-    allowed: (u) => isLevel1Or2(u),
+    allowed: (u) => !u.isAdvisor && (isCeo(u) || u.hierarchyLevel === 2 || u.hierarchyLevel === 3),
   },
   {
     href: "/admin/messages",
@@ -81,8 +81,12 @@ export function getAllowedAdminNav(user: SessionUser) {
   return ADMIN_NAV_RULES.filter((rule) => rule.allowed(user)).map((rule) => ({
     href: rule.href,
     label:
-      rule.href === "/admin/settings" && !has(user, "settings.manage")
-        ? "Audit Logs"
+      rule.href === "/admin/settings"
+        ? has(user, "settings.manage")
+          ? rule.label
+          : !user.isAdvisor && user.hierarchyLevel === 2
+            ? "Brochure & Audit Logs"
+            : "Settings & Brochure"
         : rule.label,
     icon: rule.icon,
   }));
