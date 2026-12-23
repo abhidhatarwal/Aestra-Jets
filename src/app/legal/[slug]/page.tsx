@@ -17,10 +17,10 @@ export default async function LegalPage({
   return (
     <div className="min-h-screen flex flex-col bg-forest-deep">
       <PublicHeader />
-      <main className="flex-1 py-16 sm:py-20">
-        <div className="max-w-5xl mx-auto px-5 sm:px-8 space-y-10">
+      <main className="flex-1 py-10 sm:py-16 lg:py-20">
+        <div className="max-w-5xl mx-auto px-5 sm:px-8 space-y-7 sm:space-y-10">
           {/* Header */}
-          <div className="space-y-4">
+          <div className="space-y-3 sm:space-y-4">
             <Eyebrow>{doc.eyebrow}</Eyebrow>
             <h1 className="font-serif text-3xl sm:text-5xl font-light text-ivory leading-tight">
               {doc.title}
@@ -37,7 +37,7 @@ export default async function LegalPage({
           {/* Quick Legal Document Navigation */}
           <nav
             aria-label="Legal documents"
-            className="flex flex-wrap gap-2 border-y border-border-subtle py-4"
+            className="flex flex-wrap gap-2 border-y border-border-subtle py-3 sm:py-4"
           >
             {LEGAL_NAV_LIST.map((item) => {
               const active = item.slug === doc.slug;
@@ -58,10 +58,10 @@ export default async function LegalPage({
           </nav>
 
           {/* Document Body */}
-          <article className="aestra-card p-6 sm:p-10 space-y-9">
+          <article className="aestra-card p-5 sm:p-10 space-y-6 sm:space-y-9">
             {doc.sections.map((section) => (
-              <section key={section.heading} className="space-y-3">
-                <h2 className="font-serif text-2xl text-ivory">{section.heading}</h2>
+              <section key={section.heading} className="space-y-2.5 sm:space-y-3">
+                <h2 className="font-serif text-xl sm:text-2xl text-ivory">{section.heading}</h2>
                 <div className="space-y-3 text-sm text-ivory-muted leading-relaxed">
                   {section.paragraphs.map((p, idx) => (
                     <p key={idx}>{p}</p>

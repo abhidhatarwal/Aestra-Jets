@@ -41,9 +41,9 @@ export default function ContactPage() {
   return (
     <div className="min-h-screen flex flex-col bg-forest-deep">
       <PublicHeader />
-      <main className="flex-1 py-20">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
-          <div className="lg:col-span-5 space-y-6">
+      <main className="flex-1 py-12 sm:py-16 lg:py-20">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12">
+          <div className="lg:col-span-5 space-y-4 sm:space-y-6">
             <Eyebrow>Begin the Conversation</Eyebrow>
             <h1 className="font-serif text-4xl sm:text-5xl font-light text-ivory xl:whitespace-nowrap">
               Connect With Aestra Jets
@@ -69,9 +69,9 @@ export default function ContactPage() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="luxury-frame bg-emerald-dark p-8 sm:p-10">
+            <div className="luxury-frame bg-emerald-dark p-6 sm:p-10">
               {sent ? (
-                <div className="py-12 text-center space-y-4">
+                <div className="py-8 sm:py-12 text-center space-y-4">
                   <CheckCircle2 className="w-10 h-10 text-gold-champagne mx-auto" />
                   <h2 className="font-serif text-3xl text-ivory">Enquiry Received</h2>
                   <p className="text-sm text-ivory-muted max-w-md mx-auto">
@@ -80,7 +80,7 @@ export default function ContactPage() {
                   </p>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
+                <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="aestra-label">Full Name *</label>

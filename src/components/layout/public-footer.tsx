@@ -20,9 +20,9 @@ export function PublicFooter({
 
   return (
     <footer className="border-t border-gold-antique/25 bg-forest-deep text-ivory-muted">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-          <div className="lg:col-span-2 space-y-5">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 py-10 sm:py-14 lg:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-7 sm:gap-10">
+          <div className="lg:col-span-2 space-y-3.5 sm:space-y-5">
             <AestraLogo size="md" showText />
             <p className="font-serif italic text-gold-metallic text-lg">{tagline}</p>
             <p className="text-xs leading-relaxed max-w-sm text-ivory-muted">{description}</p>
@@ -72,7 +72,7 @@ export function PublicFooter({
           </div>
         </div>
 
-        <div className="gold-rule mt-12 mb-6" />
+        <div className="gold-rule mt-8 sm:mt-12 mb-5 sm:mb-6" />
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-ivory-subtle">
           <p>{copyright}</p>
           <p className="tracking-[0.14em] uppercase text-[10px]">{bottomTagline}</p>

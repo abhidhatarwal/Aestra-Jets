@@ -54,9 +54,9 @@ export default async function HomePage() {
           <div className="absolute inset-0 bg-gradient-to-b from-forest-deep/75 via-forest-deep/35 to-forest-deep" />
           <div className="absolute inset-0 bg-gradient-to-r from-forest-deep/90 via-forest-deep/45 to-transparent" />
 
-          <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-10 sm:py-12 lg:py-14 w-full">
-            <div className="luxury-frame max-w-2xl lg:max-w-[760px] bg-forest-deep/60 backdrop-blur-[2px] p-7 sm:p-10 lg:p-12">
-              <div className="mb-6">
+          <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-8 sm:py-12 lg:py-14 w-full">
+            <div className="luxury-frame max-w-2xl lg:max-w-[760px] bg-forest-deep/60 backdrop-blur-[2px] p-6 sm:p-10 lg:p-12">
+              <div className="mb-4 sm:mb-6">
                 <Eyebrow>{c.hero.eyebrow}</Eyebrow>
                 <p className="text-xs text-ivory-muted tracking-[0.12em] mt-1">
                   {c.hero.supportingTagline}
@@ -67,11 +67,11 @@ export default async function HomePage() {
                 {c.hero.headline}
               </h1>
 
-              <p className="mt-5 text-sm sm:text-base lg:text-lg text-ivory-muted font-light leading-relaxed max-w-2xl">
+              <p className="mt-4 sm:mt-5 text-sm sm:text-base lg:text-lg text-ivory-muted font-light leading-relaxed max-w-2xl">
                 {c.hero.subtitle}
               </p>
 
-              <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap lg:flex-nowrap gap-3.5">
+              <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap lg:flex-nowrap gap-3 sm:gap-3.5">
                 <Link href="/register?role=operator" className="aestra-btn-primary sm:whitespace-nowrap">
                   {c.hero.primaryCta}
                   <ArrowRight className="w-4 h-4 shrink-0" />
@@ -85,32 +85,32 @@ export default async function HomePage() {
         </section>
 
         {/* 2. HOW IT WORKS (6-STEP MISSION WORKFLOW) */}
-        <section className="py-24 bg-forest-rich border-b border-border-subtle">
+        <section className="py-12 sm:py-16 lg:py-24 bg-forest-rich border-b border-border-subtle">
           <div className="max-w-7xl mx-auto px-5 sm:px-8">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6 mb-8 sm:mb-12 lg:mb-14">
               <div>
                 <Eyebrow>{c.workflow.eyebrow}</Eyebrow>
-                <h2 className="font-serif text-3xl sm:text-5xl text-ivory font-light mt-3">
+                <h2 className="font-serif text-3xl sm:text-5xl text-ivory font-light mt-2.5 sm:mt-3">
                   {c.workflow.heading}
                 </h2>
-                <GoldDivider className="mt-6" />
+                <GoldDivider className="mt-4 sm:mt-6" />
               </div>
-              <Link href="/how-it-works" className="aestra-btn-secondary shrink-0">
+              <Link href="/how-it-works" className="aestra-btn-secondary shrink-0 self-start lg:self-auto">
                 {c.workflow.ctaLabel}
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
               {c.workflow.steps.map((step, i) => {
                 const Icon = WORKFLOW_ICONS[i % WORKFLOW_ICONS.length];
                 return (
                   <Link
                     key={i}
                     href="/how-it-works"
-                    className="relative min-h-[144px] bg-gradient-to-b from-emerald-dark to-forest-deep/90 border border-border-subtle border-t-gold-antique/55 px-5 py-7 rounded-[2px] flex flex-col items-center justify-center text-center gap-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-gold-antique hover:from-emerald-muted/50 hover:to-emerald-dark group"
+                    className="relative min-h-[108px] sm:min-h-[132px] lg:min-h-[144px] bg-gradient-to-b from-emerald-dark to-forest-deep/90 border border-border-subtle border-t-gold-antique/55 px-3 sm:px-5 py-5 sm:py-7 rounded-[2px] flex flex-col items-center justify-center text-center gap-2.5 sm:gap-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-gold-antique hover:from-emerald-muted/50 hover:to-emerald-dark group"
                   >
-                    <Icon className="w-5 h-5 text-gold-metallic stroke-[1.6] transition-transform duration-200 group-hover:scale-110" />
-                    <h3 className="font-serif text-[21px] font-semibold text-ivory leading-snug tracking-[0.01em] group-hover:text-gold-champagne transition-colors">
+                    <Icon className="w-5 h-5 text-gold-metallic stroke-[1.6] transition-transform duration-200 group-hover:scale-110 shrink-0" />
+                    <h3 className="font-serif text-[17px] sm:text-[19px] lg:text-[21px] font-semibold text-ivory leading-snug tracking-[0.01em] group-hover:text-gold-champagne transition-colors">
                       {step.title}
                     </h3>
                   </Link>
@@ -122,7 +122,7 @@ export default async function HomePage() {
 
         {/* 3. SAFETY & VERIFICATION VISUAL SPLIT */}
         <section className="grid grid-cols-1 lg:grid-cols-2 border-b border-border-subtle">
-          <div className="relative min-h-[380px] lg:min-h-[480px]">
+          <div className="relative min-h-[220px] sm:min-h-[340px] lg:min-h-[480px]">
             <Image
               src={c.trustSplit.imageUrl || "/images/cockpit-crew.jpg"}
               alt="Private business jet cockpit crew at night"
@@ -131,13 +131,13 @@ export default async function HomePage() {
             />
             <div className="absolute inset-0 bg-gradient-to-r from-transparent to-forest-deep/75 lg:to-forest-deep/90" />
           </div>
-          <div className="bg-forest-deep p-10 sm:p-16 flex flex-col justify-center">
+          <div className="bg-forest-deep p-6 sm:p-12 lg:p-16 flex flex-col justify-center">
             <Eyebrow>{c.trustSplit.eyebrow}</Eyebrow>
-            <h2 className="font-serif text-3xl sm:text-4xl text-ivory font-light mt-3 leading-tight">
+            <h2 className="font-serif text-3xl sm:text-4xl text-ivory font-light mt-2.5 sm:mt-3 leading-tight">
               {c.trustSplit.heading}
             </h2>
-            <GoldDivider className="my-6" />
-            <p className="text-sm text-ivory-muted leading-relaxed max-w-lg mb-8">
+            <GoldDivider className="my-4 sm:my-6" />
+            <p className="text-sm text-ivory-muted leading-relaxed max-w-lg mb-6 sm:mb-8">
               {c.trustSplit.body}
             </p>
             <div>
@@ -149,27 +149,27 @@ export default async function HomePage() {
         </section>
 
         {/* 4. WHO WE SERVE */}
-        <section className="py-24 bg-forest-deep border-b border-border-subtle">
+        <section className="py-12 sm:py-16 lg:py-24 bg-forest-deep border-b border-border-subtle">
           <div className="max-w-7xl mx-auto px-5 sm:px-8">
-            <div className="mb-14">
+            <div className="mb-8 sm:mb-12 lg:mb-14">
               <Eyebrow>{c.whoWeServe.eyebrow}</Eyebrow>
-              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-ivory font-light mt-3 lg:whitespace-nowrap">
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-ivory font-light mt-2.5 sm:mt-3 lg:whitespace-nowrap">
                 {c.whoWeServe.heading}
               </h2>
-              <GoldDivider className="mt-6" />
+              <GoldDivider className="mt-4 sm:mt-6" />
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
               {c.whoWeServe.items.map((cat, idx) => {
                 const Icon = SERVE_ICONS[idx % SERVE_ICONS.length];
                 return (
                   <Link
                     key={idx}
                     href="/operators"
-                    className="min-h-[136px] bg-gradient-to-b from-emerald-dark to-forest-deep/90 border border-border-subtle border-t-gold-antique/55 px-6 py-8 rounded-[2px] flex flex-col items-center justify-center text-center gap-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-gold-antique hover:from-emerald-muted/50 hover:to-emerald-dark group"
+                    className="min-h-[112px] sm:min-h-[136px] bg-gradient-to-b from-emerald-dark to-forest-deep/90 border border-border-subtle border-t-gold-antique/55 px-3 sm:px-6 py-5 sm:py-8 rounded-[2px] flex flex-col items-center justify-center text-center gap-2.5 sm:gap-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-gold-antique hover:from-emerald-muted/50 hover:to-emerald-dark group"
                   >
-                    <Icon className="w-6 h-6 text-gold-metallic stroke-[1.5] transition-transform duration-200 group-hover:scale-110" />
-                    <h3 className="font-serif text-[22px] font-semibold text-ivory leading-snug tracking-[0.01em] group-hover:text-gold-champagne transition-colors">
+                    <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-gold-metallic stroke-[1.5] transition-transform duration-200 group-hover:scale-110 shrink-0" />
+                    <h3 className="font-serif text-[16px] sm:text-[22px] font-semibold text-ivory leading-snug tracking-[0.01em] group-hover:text-gold-champagne transition-colors">
                       {cat.title}
                     </h3>
                   </Link>
@@ -180,31 +180,31 @@ export default async function HomePage() {
         </section>
 
         {/* 5. FOR PILOTS & CABIN CREW */}
-        <section id="crew" className="py-24 bg-forest-rich border-b border-border-subtle scroll-mt-20">
-          <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-7 space-y-5">
+        <section id="crew" className="py-12 sm:py-16 lg:py-24 bg-forest-rich border-b border-border-subtle scroll-mt-20">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-7 space-y-4 sm:space-y-5">
               <Eyebrow>For Pilots &amp; Cabin Crew</Eyebrow>
               <h2 className="font-serif text-3xl sm:text-4xl xl:text-[46px] font-light text-ivory leading-tight xl:whitespace-nowrap">
                 Fly Further, On Your Own Terms.
               </h2>
-              <GoldDivider className="my-5" />
-              <p className="text-base text-ivory-muted leading-relaxed max-w-xl">
+              <GoldDivider className="my-4 sm:my-5" />
+              <p className="text-sm sm:text-base text-ivory-muted leading-relaxed max-w-xl">
                 Manage your licences, aircraft type ratings, medical certificates, and availability
                 calendar inside a single discreet portal built for business aviation professionals.
                 Sensitive documents and licence numbers are never exposed publicly.
               </p>
-              <div className="pt-3 flex flex-wrap gap-4">
+              <div className="pt-2 sm:pt-3 flex flex-wrap gap-3 sm:gap-4">
                 <Link href="/register?role=professional" className="aestra-btn-primary">
                   Create Crew Profile
                 </Link>
               </div>
             </div>
 
-            <div className="lg:col-span-5 luxury-frame bg-emerald-dark p-8 sm:p-10">
-              <h3 className="font-serif text-2xl sm:text-3xl text-ivory mb-6">
+            <div className="lg:col-span-5 luxury-frame bg-emerald-dark p-6 sm:p-8 lg:p-10">
+              <h3 className="font-serif text-2xl sm:text-3xl text-ivory mb-4 sm:mb-6">
                 Built Around Your Career
               </h3>
-              <ul className="flex flex-col space-y-3.5 text-sm text-ivory-muted">
+              <ul className="flex flex-col space-y-2.5 sm:space-y-3.5 text-sm text-ivory-muted">
                 {BENEFITS_COLUMNS[1].items.map((item) => (
                   <li key={item} className="flex items-center gap-3">
                     <span className="text-gold-antique shrink-0">◆</span>
@@ -217,12 +217,12 @@ export default async function HomePage() {
         </section>
 
         {/* 6. FINAL CTA — REDESIGNED EXECUTIVE BANNER */}
-        <section className="py-24 bg-forest-deep">
+        <section className="py-12 sm:py-16 lg:py-24 bg-forest-deep">
           <div className="max-w-7xl mx-auto px-5 sm:px-8">
-            <div className="luxury-frame relative overflow-hidden bg-gradient-to-br from-emerald-dark via-forest-rich to-forest-deep p-8 sm:p-12 lg:p-16">
+            <div className="luxury-frame relative overflow-hidden bg-gradient-to-br from-emerald-dark via-forest-rich to-forest-deep p-6 sm:p-12 lg:p-16">
               <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-gold-antique/10 blur-3xl" />
-              <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-10">
-                <div className="max-w-2xl space-y-4">
+              <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-10">
+                <div className="max-w-2xl space-y-3.5 sm:space-y-4">
                   <Eyebrow>{c.finalCta.eyebrow}</Eyebrow>
                   <h2 className="font-serif text-3xl sm:text-5xl text-ivory font-light leading-[1.08]">
                     {c.finalCta.heading}
@@ -233,7 +233,7 @@ export default async function HomePage() {
                   </p>
                 </div>
 
-                <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3.5 shrink-0">
+                <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 sm:gap-3.5 shrink-0">
                   <Link href="/contact" className="aestra-btn-primary whitespace-nowrap">
                     Get in Touch
                     <ArrowRight className="w-4 h-4 shrink-0" />
