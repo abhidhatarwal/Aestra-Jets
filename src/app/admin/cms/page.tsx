@@ -634,35 +634,11 @@ export default function AdminWebsiteCmsPage() {
       {pageTab === "howItWorks" && (
         <div className="space-y-5">
           <div className="aestra-card p-6 space-y-4">
-            <h2 className="font-serif text-2xl text-ivory">How It Works · Header &amp; Platform Preview</h2>
+            <h2 className="font-serif text-2xl text-ivory">How It Works · Header Buttons</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <Field label="Eyebrow" value={p.howItWorks.eyebrow} onChange={(v) => updatePages({ howItWorks: { ...p.howItWorks, eyebrow: v } })} />
               <Field label="Primary Button" value={p.howItWorks.primaryCta} onChange={(v) => updatePages({ howItWorks: { ...p.howItWorks, primaryCta: v } })} />
               <Field label="Secondary Button" value={p.howItWorks.secondaryCta} onChange={(v) => updatePages({ howItWorks: { ...p.howItWorks, secondaryCta: v } })} />
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 border-t border-border-subtle pt-4">
-              <Field label="Preview Eyebrow" value={p.howItWorks.platformEyebrow} onChange={(v) => updatePages({ howItWorks: { ...p.howItWorks, platformEyebrow: v } })} />
-              <Field label="Preview Heading" value={p.howItWorks.platformHeading} onChange={(v) => updatePages({ howItWorks: { ...p.howItWorks, platformHeading: v } })} />
-            </div>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              {(["operatorTrack", "crewTrack"] as const).map((tk) => {
-                const tr = p.howItWorks[tk];
-                return (
-                  <div key={tk} className="border border-border-subtle bg-forest-deep p-4 space-y-3 rounded-[2px]">
-                    <p className="text-xs font-semibold text-gold-champagne uppercase tracking-[0.14em]">
-                      {tk === "operatorTrack" ? "Operator Tab" : "Pilots & Crew Tab"}
-                    </p>
-                    <Field label="Title" value={tr.title} onChange={(v) => updatePages({ howItWorks: { ...p.howItWorks, [tk]: { ...tr, title: v } } })} />
-                    <Field label="Description" rows={2} value={tr.desc} onChange={(v) => updatePages({ howItWorks: { ...p.howItWorks, [tk]: { ...tr, desc: v } } })} />
-                    {tr.cards.map((cd, ci) => (
-                      <div key={ci} className="border border-border-subtle/70 p-3 space-y-1.5 rounded-[2px]">
-                        <input className="aestra-input !text-xs" value={cd.title} onChange={(e) => { const next = [...tr.cards]; next[ci] = { ...cd, title: e.target.value }; updatePages({ howItWorks: { ...p.howItWorks, [tk]: { ...tr, cards: next } } }); }} />
-                        <textarea rows={2} className="aestra-input !text-xs" value={cd.detail} onChange={(e) => { const next = [...tr.cards]; next[ci] = { ...cd, detail: e.target.value }; updatePages({ howItWorks: { ...p.howItWorks, [tk]: { ...tr, cards: next } } }); }} />
-                      </div>
-                    ))}
-                  </div>
-                );
-              })}
             </div>
           </div>
 
