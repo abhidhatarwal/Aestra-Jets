@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { PublicHeader } from "@/components/layout/public-header";
 import { PublicFooter } from "@/components/layout/public-footer";
 import { loadHomepageContent } from "@/lib/cms/load-homepage";
@@ -14,27 +14,35 @@ export default async function OperatorsInfoPage() {
   return (
     <div className="min-h-screen flex flex-col bg-forest-deep text-ivory">
       <PublicHeader navLinks={c.pages.navigation.headerLinks} />
-      <main className="flex-1 max-w-5xl mx-auto w-full px-5 sm:px-8 py-14 sm:py-20 space-y-16">
+      <main className="flex-1 max-w-5xl mx-auto w-full px-5 sm:px-8 py-16 sm:py-24 space-y-16 sm:space-y-20">
         <div className="space-y-4 max-w-2xl">
           <h1 className="font-serif text-4xl sm:text-5xl font-light tracking-[-0.02em] leading-[1.06]">
             {o.heading}
           </h1>
           <p className="text-base text-ivory-muted font-light leading-relaxed">{o.intro}</p>
-          <div className="pt-3 flex flex-wrap gap-3">
+          <div className="pt-3 flex flex-wrap items-center gap-3">
             <Link href="/register?role=operator" className="aestra-btn-primary">
               {o.primaryCta} <ArrowRight className="w-4 h-4" />
             </Link>
             <Link href="/aircraft" className="aestra-btn-secondary">
               {o.secondaryCta}
             </Link>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-1 text-sm text-ivory-muted hover:text-gold-champagne transition-colors px-2 py-2"
+            >
+              Enquire <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
         </div>
 
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <section className="border-t border-ivory/10 pt-12 sm:pt-14 grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-ivory/10">
           {o.models.map((model, idx) => (
             <div
               key={idx}
-              className="bg-[#0c1a12] border border-ivory/[0.08] rounded-[6px] p-7 sm:p-8 flex flex-col justify-between gap-8"
+              className={`flex flex-col justify-between gap-8 ${
+                idx === 0 ? "pb-10 md:pb-0 md:pr-12" : "pt-10 md:pt-0 md:pl-12"
+              }`}
             >
               <div className="space-y-4">
                 <p className="text-xs font-medium text-gold-metallic">{model.eyebrow}</p>
@@ -61,7 +69,7 @@ export default async function OperatorsInfoPage() {
           ))}
         </section>
 
-        <section className="border-t border-ivory/10 pt-10 space-y-5">
+        <section className="border-t border-ivory/10 pt-12 space-y-5">
           <h2 className="text-xl sm:text-2xl font-light">{o.advantagesHeading}</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-sm text-ivory-muted">
             {operatorBenefits.map((item, idx) => (
