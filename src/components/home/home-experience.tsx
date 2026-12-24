@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, ChevronDown, FileText } from "lucide-react";
@@ -35,102 +34,159 @@ const QUICK_STEPS = [
   },
 ];
 
+// Ultra-fine monochrome film grain encoded inline (zero network request, crisp on Retina)
+const GRAIN_DATA_URI =
+  "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E\")";
+
 export function HomeExperience({ content: c }: { content: HomepageContent }) {
   return (
     <main className="flex-1 bg-forest-deep text-ivory">
-      {/* 1. FLAGSHIP EDITORIAL HERO */}
-      <section className="relative min-h-[calc(100svh-4.5rem)] flex flex-col justify-between overflow-hidden bg-forest-deep">
-        {/* Full-bleed twilight business jet photograph */}
-        <div className="absolute inset-0 animate-hero-zoom">
-          <Image
-            src={c.hero.imageUrl || "/images/hero-jet.jpg"}
-            alt="Ultra-long-range business jet on private apron at dusk"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-[70%_center] lg:object-[62%_60%]"
-          />
+      {/* 1. TEXTURED EMERALD & GOLD GRADIENT HERO */}
+      <section className="relative min-h-[calc(100svh-4.5rem)] flex flex-col justify-between overflow-hidden bg-[#06110B]">
+        {/* Base multi-layered luxury gradient mesh */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background: [
+              // Rich emerald crown lighting
+              "radial-gradient(ellipse 75% 55% at 50% 0%, rgba(28, 62, 42, 0.85) 0%, rgba(11, 27, 18, 0.25) 55%, rgba(6, 17, 11, 0) 80%)",
+              // Warm brushed antique-gold aura rising from right-center
+              "radial-gradient(ellipse 48% 42% at 78% 48%, rgba(196, 154, 69, 0.14) 0%, rgba(196, 154, 69, 0.04) 42%, transparent 72%)",
+              // Subtle secondary gold warmth lower-left for depth balance
+              "radial-gradient(ellipse 52% 40% at 18% 82%, rgba(196, 154, 69, 0.10) 0%, rgba(16, 35, 23, 0.35) 50%, transparent 78%)",
+              // Deep obsidian-emerald structural wash
+              "linear-gradient(155deg, #091B12 0%, #06120C 48%, #0A1D13 100%)",
+            ].join(", "),
+          }}
+        />
+
+        {/* Delicate concentric arc texture (subtle flight-chart / horology motif) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"
+        >
+          <svg
+            viewBox="0 0 1200 720"
+            preserveAspectRatio="xMidYMid slice"
+            className="w-full h-full opacity-[0.14]"
+          >
+            <defs>
+              <linearGradient id="aestra-arc" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#C49A45" stopOpacity="0" />
+                <stop offset="50%" stopColor="#D5AE5B" stopOpacity="0.65" />
+                <stop offset="100%" stopColor="#C49A45" stopOpacity="0" />
+              </linearGradient>
+              <radialGradient id="aestra-ring-mask" cx="50%" cy="46%" r="52%">
+                <stop offset="0%" stopColor="white" stopOpacity="0.85" />
+                <stop offset="70%" stopColor="white" stopOpacity="0.25" />
+                <stop offset="100%" stopColor="white" stopOpacity="0" />
+              </radialGradient>
+              <mask id="hero-arc-mask">
+                <rect width="1200" height="720" fill="url(#aestra-ring-mask)" />
+              </mask>
+            </defs>
+            <g mask="url(#hero-arc-mask)" fill="none" stroke="url(#aestra-arc)">
+              <circle cx="600" cy="400" r="240" strokeWidth="0.6" />
+              <circle cx="600" cy="400" r="370" strokeWidth="0.55" strokeDasharray="3 6" />
+              <circle cx="600" cy="400" r="500" strokeWidth="0.5" />
+              <line x1="600" y1="0" x2="600" y2="720" strokeWidth="0.45" strokeOpacity="0.5" />
+              <line x1="0" y1="400" x2="1200" y2="400" strokeWidth="0.45" strokeOpacity="0.4" />
+            </g>
+          </svg>
         </div>
 
-        {/* Precision color-matched scrims: crystal-clear jet right, effortless text contrast left */}
+        {/* Fine diagonal brushed sheen */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
+          className="pointer-events-none absolute inset-0 opacity-[0.035]"
           style={{
-            background:
-              "linear-gradient(100deg, rgba(7,20,13,0.92) 0%, rgba(7,20,13,0.68) 38%, rgba(7,20,13,0.18) 68%, rgba(7,20,13,0.12) 100%)",
+            backgroundImage:
+              "repeating-linear-gradient(125deg, rgba(242,238,227,0.6) 0px, rgba(242,238,227,0.6) 1px, transparent 1px, transparent 18px)",
+            maskImage: "radial-gradient(ellipse 75% 65% at 50% 45%, black 10%, transparent 100%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 75% 65% at 50% 45%, black 10%, transparent 100%)",
           }}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(7,20,13,0.55) 0%, rgba(7,20,13,0) 24%, rgba(7,20,13,0) 64%, rgba(10,24,16,0.96) 100%)",
-          }}
-        />
-        {/* Mobile readability tint so headline stays crisp above the jet */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-forest-deep/50 via-forest-deep/20 to-forest-deep/85 lg:hidden"
         />
 
-        {/* Top breathing space */}
+        {/* Tactile film grain overlay */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.16] mix-blend-soft-light"
+          style={{
+            backgroundImage: GRAIN_DATA_URI,
+            backgroundRepeat: "repeat",
+            backgroundSize: "180px 180px",
+          }}
+        />
+
+        {/* Subtle bottom blend into next section */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#0a1810] to-transparent"
+        />
+
+        {/* Soft tapered gold accent rule at the very top horizon */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold-antique/35 to-transparent"
+        />
+
+        {/* Top breathing spacer */}
         <div className="h-12 sm:h-16 lg:h-20 shrink-0" />
 
-        {/* Main Hero Editorial Block — poised cleanly in left negative space */}
-        <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 w-full py-10 sm:py-14">
-          <div className="max-w-xl lg:max-w-[600px]">
-            <motion.p
-              initial="hidden"
-              animate="visible"
-              custom={0.04}
-              variants={reveal}
-              className="text-xs font-medium text-gold-champagne/90 tracking-[0.14em] uppercase mb-5 flex items-center gap-3"
-            >
-              <span className="h-px w-7 bg-gold-antique/80 shrink-0" />
-              {c.hero.eyebrow}
-            </motion.p>
+        {/* Centered Editorial Content */}
+        <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 w-full py-12 sm:py-16 text-center">
+          <motion.p
+            initial="hidden"
+            animate="visible"
+            custom={0.04}
+            variants={reveal}
+            className="text-xs font-medium text-gold-champagne/90 tracking-[0.18em] uppercase mb-6 inline-flex items-center justify-center gap-3"
+          >
+            <span className="h-px w-6 bg-gold-antique/70" />
+            {c.hero.eyebrow}
+            <span className="h-px w-6 bg-gold-antique/70" />
+          </motion.p>
 
-            <motion.h1
-              initial="hidden"
-              animate="visible"
-              custom={0.12}
-              variants={reveal}
-              className="font-serif text-[40px] sm:text-[54px] lg:text-[66px] font-light leading-[1.03] tracking-[-0.022em] text-ivory drop-shadow-[0_2px_20px_rgba(0,0,0,0.35)]"
-            >
-              {c.hero.headline}
-            </motion.h1>
+          <motion.h1
+            initial="hidden"
+            animate="visible"
+            custom={0.12}
+            variants={reveal}
+            className="font-serif text-[42px] sm:text-6xl lg:text-[78px] font-light leading-[1.03] tracking-[-0.025em] text-ivory"
+          >
+            {c.hero.headline}
+          </motion.h1>
 
-            <motion.p
-              initial="hidden"
-              animate="visible"
-              custom={0.22}
-              variants={reveal}
-              className="mt-5 sm:mt-6 text-[15px] sm:text-[17px] text-ivory/82 font-light leading-relaxed max-w-md"
-            >
-              {c.hero.subtitle}
-            </motion.p>
+          <motion.p
+            initial="hidden"
+            animate="visible"
+            custom={0.22}
+            variants={reveal}
+            className="mt-6 text-base sm:text-lg text-ivory/75 font-light leading-relaxed max-w-xl mx-auto"
+          >
+            {c.hero.subtitle}
+          </motion.p>
 
-            <motion.div
-              initial="hidden"
-              animate="visible"
-              custom={0.32}
-              variants={reveal}
-              className="mt-8 sm:mt-9 flex flex-col sm:flex-row sm:items-center gap-3"
+          <motion.div
+            initial="hidden"
+            animate="visible"
+            custom={0.32}
+            variants={reveal}
+            className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5"
+          >
+            <Link href="/register?role=operator" className="aestra-btn-primary w-full sm:w-auto sm:whitespace-nowrap">
+              {c.hero.primaryCta}
+              <ArrowRight className="w-4 h-4 shrink-0" />
+            </Link>
+            <Link
+              href="/register?role=professional"
+              className="aestra-btn-secondary w-full sm:w-auto bg-forest-deep/35 backdrop-blur-sm border-ivory/25 hover:border-gold-antique/60 sm:whitespace-nowrap"
             >
-              <Link href="/register?role=operator" className="aestra-btn-primary sm:whitespace-nowrap">
-                {c.hero.primaryCta}
-                <ArrowRight className="w-4 h-4 shrink-0" />
-              </Link>
-              <Link
-                href="/register?role=professional"
-                className="aestra-btn-secondary bg-forest-deep/45 backdrop-blur-md border-ivory/25 hover:border-ivory/50 sm:whitespace-nowrap"
-              >
-                {c.hero.secondaryCta}
-              </Link>
-            </motion.div>
-          </div>
+              {c.hero.secondaryCta}
+            </Link>
+          </motion.div>
         </div>
 
         {/* Anchored hairline bottom bar */}
@@ -140,11 +196,11 @@ export function HomeExperience({ content: c }: { content: HomepageContent }) {
           transition={{ delay: 0.65, duration: 0.7 }}
           className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 w-full pb-6 sm:pb-8"
         >
-          <div className="pt-4 border-t border-ivory/15 flex items-center justify-between gap-4 text-[11px] tracking-[0.1em] text-ivory/65">
+          <div className="pt-4 border-t border-ivory/10 flex items-center justify-between gap-4 text-[11px] tracking-[0.1em] text-ivory/60">
             <span className="truncate">{c.hero.supportingTagline}</span>
             <a
               href="#how"
-              className="inline-flex items-center gap-1.5 text-ivory/80 hover:text-gold-champagne transition-colors shrink-0"
+              className="inline-flex items-center gap-1.5 text-ivory/75 hover:text-gold-champagne transition-colors shrink-0"
             >
               <span className="hidden sm:inline uppercase tracking-[0.18em] text-[10px]">
                 Explore
