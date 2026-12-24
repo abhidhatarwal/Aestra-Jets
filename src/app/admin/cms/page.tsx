@@ -415,9 +415,9 @@ export default function AdminWebsiteCmsPage() {
             }
           />
           <CmsMenuEditor
-            title="Footer · Company Column"
-            hint="Control the heading, order, and visibility of links in the Company footer column (including FAQ)."
-            headingLabel="Column Heading"
+            title="Footer Links"
+            hint="Use ↑ / ↓ to reorder the compact footer links (Careers, FAQ, Contact). Individual legal policies are grouped automatically on /legal."
+            headingLabel="Column Heading (Legacy / Optional)"
             headingValue={p.navigation.footerCompanyHeading}
             onHeadingChange={(footerCompanyHeading) =>
               updatePages({ navigation: { ...p.navigation, footerCompanyHeading } })
@@ -428,9 +428,9 @@ export default function AdminWebsiteCmsPage() {
             }
           />
           <CmsMenuEditor
-            title="Footer · Legal & Governance Column"
-            hint="Control the heading, order, and visibility of legal policy links in the footer."
-            headingLabel="Column Heading"
+            title="Legal Policies Hub (/legal)"
+            hint="All policies are hosted on the dedicated /legal page instead of bloating the footer."
+            headingLabel="Legal Hub Heading"
             headingValue={p.navigation.footerLegalHeading}
             onHeadingChange={(footerLegalHeading) =>
               updatePages({ navigation: { ...p.navigation, footerLegalHeading } })

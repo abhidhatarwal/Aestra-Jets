@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
 import { PublicHeader } from "@/components/layout/public-header";
 import { PublicFooter } from "@/components/layout/public-footer";
-import { Eyebrow, GoldDivider } from "@/components/ui/brand-primitives";
 import { LEGAL_DOCUMENTS, LEGAL_NAV_LIST } from "@/lib/legal/documents";
 import { loadHomepageContent } from "@/lib/cms/load-homepage";
 
@@ -19,29 +19,32 @@ export default async function LegalPage({
   const c = await loadHomepageContent(false);
 
   return (
-    <div className="min-h-screen flex flex-col bg-forest-deep">
+    <div className="min-h-screen flex flex-col bg-forest-deep text-ivory">
       <PublicHeader navLinks={c.pages.navigation.headerLinks} />
-      <main className="flex-1 py-10 sm:py-16 lg:py-20">
-        <div className="max-w-5xl mx-auto px-5 sm:px-8 space-y-7 sm:space-y-10">
-          {/* Header */}
-          <div className="space-y-3 sm:space-y-4">
-            <Eyebrow>{doc.eyebrow}</Eyebrow>
-            <h1 className="font-serif text-3xl sm:text-5xl font-light text-ivory leading-tight">
+      <main className="flex-1 py-12 sm:py-16 lg:py-20">
+        <div className="max-w-4xl mx-auto px-5 sm:px-8 space-y-8">
+          <Link
+            href="/legal"
+            className="inline-flex items-center gap-1.5 text-xs text-ivory-muted hover:text-gold-champagne transition-colors"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" /> All Legal &amp; Policies
+          </Link>
+
+          <div className="space-y-3">
+            <h1 className="font-serif text-3xl sm:text-5xl font-light text-ivory leading-tight tracking-[-0.02em]">
               {doc.title}
             </h1>
-            <GoldDivider />
-            <p className="text-xs uppercase tracking-[0.16em] text-ivory-subtle">
-              Effective Date: {doc.effectiveDate} · Applies to www.aestrajets.com
+            <p className="text-xs text-ivory-subtle">
+              Effective {doc.effectiveDate} · www.aestrajets.com
             </p>
-            <p className="text-sm sm:text-base text-ivory-muted leading-relaxed max-w-3xl">
+            <p className="text-sm sm:text-base text-ivory-muted font-light leading-relaxed max-w-3xl">
               {doc.summary}
             </p>
           </div>
 
-          {/* Quick Legal Document Navigation */}
           <nav
             aria-label="Legal documents"
-            className="flex flex-wrap gap-2 border-y border-border-subtle py-3 sm:py-4"
+            className="flex flex-wrap gap-2 border-y border-ivory/10 py-3"
           >
             {LEGAL_NAV_LIST.map((item) => {
               const active = item.slug === doc.slug;
@@ -49,10 +52,10 @@ export default async function LegalPage({
                 <Link
                   key={item.slug}
                   href={`/legal/${item.slug}`}
-                  className={`px-3 py-1.5 text-[11px] uppercase tracking-[0.12em] rounded-[2px] border transition-colors ${
+                  className={`px-3 py-1.5 text-xs rounded-[4px] border transition-colors ${
                     active
-                      ? "border-gold-antique bg-gold-antique/15 text-gold-champagne"
-                      : "border-border-subtle text-ivory-muted hover:text-ivory hover:border-gold-antique/45"
+                      ? "border-gold-antique/60 bg-gold-antique/10 text-gold-champagne"
+                      : "border-ivory/10 text-ivory-muted hover:text-ivory hover:border-ivory/25"
                   }`}
                 >
                   {item.label}
@@ -61,11 +64,12 @@ export default async function LegalPage({
             })}
           </nav>
 
-          {/* Document Body */}
-          <article className="aestra-card p-5 sm:p-10 space-y-6 sm:space-y-9">
+          <article className="bg-[#0c1a12] border border-ivory/[0.08] rounded-[6px] p-6 sm:p-10 space-y-8">
             {doc.sections.map((section) => (
-              <section key={section.heading} className="space-y-2.5 sm:space-y-3">
-                <h2 className="font-serif text-xl sm:text-2xl text-ivory">{section.heading}</h2>
+              <section key={section.heading} className="space-y-3">
+                <h2 className="font-serif text-xl sm:text-2xl font-light text-ivory">
+                  {section.heading}
+                </h2>
                 <div className="space-y-3 text-sm text-ivory-muted leading-relaxed">
                   {section.paragraphs.map((p, idx) => (
                     <p key={idx}>{p}</p>
@@ -73,8 +77,8 @@ export default async function LegalPage({
                   {section.bullets && section.bullets.length > 0 && (
                     <ul className="space-y-2 pt-1 pl-1">
                       {section.bullets.map((b, idx) => (
-                        <li key={idx} className="flex items-start gap-3">
-                          <span className="text-gold-antique text-[10px] mt-1.5 shrink-0">◆</span>
+                        <li key={idx} className="flex items-start gap-2.5">
+                          <span className="h-1.5 w-1.5 rounded-full bg-gold-antique mt-2 shrink-0" />
                           <span>{b}</span>
                         </li>
                       ))}
@@ -85,17 +89,12 @@ export default async function LegalPage({
             ))}
           </article>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-ivory-subtle pt-2">
-            <p>
-              Questions about this document? Contact{" "}
-              <a href="mailto:fly@aestrajets.com" className="text-gold-champagne hover:underline">
-                fly@aestrajets.com
-              </a>
-            </p>
-            <Link href="/" className="text-gold-champagne hover:underline">
-              Back to Homepage
-            </Link>
-          </div>
+          <p className="text-xs text-ivory-subtle">
+            Questions about this document? Contact{" "}
+            <a href="mailto:fly@aestrajets.com" className="text-gold-champagne hover:underline">
+              fly@aestrajets.com
+            </a>
+          </p>
         </div>
       </main>
       <PublicFooter footerContent={c.footer} navConfig={c.pages.navigation} />

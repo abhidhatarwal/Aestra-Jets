@@ -259,9 +259,7 @@ export const DEFAULT_SITE_PAGES: SitePagesContent = {
     footerCompanyLinks: [
       { id: "careers", label: "Careers", href: "/careers", visible: true },
       { id: "faq", label: "FAQ", href: "/faq", visible: true },
-      { id: "contact", label: "Contact Us", href: "/contact", visible: true },
-      { id: "reg-operator", label: "Register Organisation", href: "/register?role=operator", visible: true },
-      { id: "reg-crew", label: "Register as Crew", href: "/register?role=professional", visible: true },
+      { id: "contact", label: "Contact", href: "/contact", visible: true },
     ],
     footerLegalHeading: "Legal & Governance",
     footerLegalLinks: [

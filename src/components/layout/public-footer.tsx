@@ -13,67 +13,66 @@ export function PublicFooter({
   footerContent?: HomepageContent["footer"];
   navConfig?: SitePagesContent["navigation"];
 }) {
-  const description =
-    footerContent?.description ||
-    "On-demand workforce platform connecting verified pilots and cabin crew with private aviation operators. We do not operate aircraft or sell flights.";
   const email = footerContent?.email || "fly@aestrajets.com";
-  const bottomTagline =
-    footerContent?.bottomTagline || "Verified Pilots · Verified Crew · Global Standards";
   const copyright =
     footerContent?.copyright || `© ${new Date().getFullYear()} Aestra Jets. All rights reserved.`;
 
   const nav = navConfig || DEFAULT_SITE_PAGES.navigation;
-  const companyLinks = (nav.footerCompanyLinks || []).filter((l) => l.visible !== false);
-  const legalLinks = (nav.footerLegalLinks || []).filter((l) => l.visible !== false);
+  // Keep footer compact: essential links only (excluding individual /legal/* & /register duplicates)
+  const rawLinks = (nav.footerCompanyLinks || []).filter(
+    (l) =>
+      l.visible !== false &&
+      !l.href.startsWith("/legal") &&
+      !l.href.startsWith("/register")
+  );
+  const essentialLinks =
+    rawLinks.length > 0
+      ? rawLinks
+      : [
+          { id: "careers", label: "Careers", href: "/careers", visible: true },
+          { id: "faq", label: "FAQ", href: "/faq", visible: true },
+          { id: "contact", label: "Contact", href: "/contact", visible: true },
+        ];
 
   return (
     <footer className="border-t border-ivory/[0.07] bg-forest-deep text-ivory-muted">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-          <div className="lg:col-span-2 space-y-4">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 py-7 sm:py-8">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <Link href="/" className="shrink-0 hover:opacity-90 transition-opacity">
             <AestraLogo size="sm" showText />
-            <p className="text-sm leading-relaxed max-w-sm text-ivory-muted">{description}</p>
-            <p className="text-sm">
-              <a href={`mailto:${email}`} className="text-ivory hover:text-gold-champagne transition-colors">
-                {email}
-              </a>
-            </p>
-          </div>
+          </Link>
 
-          <div>
-            <h4 className="text-xs font-semibold text-ivory mb-4">
-              {nav.footerCompanyHeading || "Company"}
-            </h4>
-            <ul className="space-y-2.5 text-sm">
-              {companyLinks.map((item) => (
-                <li key={item.id || item.href}>
-                  <Link href={item.href} className="hover:text-ivory transition-colors">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="text-xs font-semibold text-ivory mb-4">
-              {nav.footerLegalHeading || "Legal"}
-            </h4>
-            <ul className="space-y-2.5 text-sm">
-              {legalLinks.map((item) => (
-                <li key={item.id || item.href}>
-                  <Link href={item.href} className="hover:text-ivory transition-colors">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <nav
+            aria-label="Footer navigation"
+            className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px]"
+          >
+            {essentialLinks.map((item) => (
+              <Link
+                key={item.id || item.href}
+                href={item.href}
+                className="text-ivory-muted hover:text-ivory transition-colors"
+              >
+                {item.label}
+              </Link>
+            ))}
+            <Link
+              href="/legal"
+              className="text-ivory-muted hover:text-ivory transition-colors"
+            >
+              Legal
+            </Link>
+            <a
+              href={`mailto:${email}`}
+              className="text-ivory hover:text-gold-champagne transition-colors"
+            >
+              {email}
+            </a>
+          </nav>
         </div>
 
-        <div className="border-t border-ivory/[0.07] mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ivory-subtle">
+        <div className="mt-5 pt-4 border-t border-ivory/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-ivory-subtle">
           <p>{copyright}</p>
-          <p>{bottomTagline}</p>
+          <p>Workforce platform · We do not operate aircraft or sell flights.</p>
         </div>
       </div>
     </footer>
