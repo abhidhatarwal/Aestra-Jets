@@ -206,7 +206,7 @@ export function HomeExperience({ content: c }: { content: HomepageContent }) {
           <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
+            viewport={{ once: true, amount: "some" }}
             variants={reveal}
             className="max-w-xl space-y-2.5"
           >
@@ -218,130 +218,98 @@ export function HomeExperience({ content: c }: { content: HomepageContent }) {
             </h2>
           </motion.div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: "some" }}
+            custom={0.06}
+            variants={reveal}
+            className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5"
+          >
             {/* Problem Card */}
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.25 }}
-              variants={reveal}
-            >
-              <SpotlightCard className="h-full rounded-[6px] border border-ivory/[0.08] bg-forest-deep/75 p-6 sm:p-8 flex flex-col gap-5">
-                <div className="relative pb-3.5 flex items-center justify-between">
-                  <h3 className="font-serif text-2xl font-light text-ivory/90">{ps.problemHeading}</h3>
-                  <span className="text-[10px] uppercase tracking-[0.16em] text-ivory-subtle">
-                    {ps.problemTag}
-                  </span>
-                  <motion.span
-                    aria-hidden="true"
-                    initial={{ scaleX: 0 }}
-                    whileInView={{ scaleX: 1 }}
-                    viewport={{ once: true, amount: 0.4 }}
-                    transition={{ duration: 0.7, ease: EASE }}
-                    className="absolute inset-x-0 bottom-0 h-px origin-left bg-ivory/[0.10]"
-                  />
-                </div>
-                <ul className="space-y-2.5" onMouseLeave={() => setHoveredPair(null)}>
-                  {ps.pairs.map((item, idx) => {
-                    const isActive = hoveredPair === idx;
-                    const isDimmed = hoveredPair !== null && !isActive;
-                    return (
-                      <motion.li
-                        key={idx}
-                        initial={{ opacity: 0, x: -8 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true, amount: 0.3 }}
-                        transition={{ duration: 0.45, delay: 0.08 + idx * 0.06, ease: EASE }}
-                        onMouseEnter={() => setHoveredPair(idx)}
-                        className={`flex items-center gap-3.5 rounded-[4px] px-2.5 py-2 -mx-2.5 transition-all duration-200 cursor-default ${
+            <SpotlightCard className="h-full rounded-[6px] border border-ivory/[0.08] bg-forest-deep/75 p-6 sm:p-8 flex flex-col gap-5">
+              <div className="pb-3.5 flex items-center justify-between border-b border-ivory/[0.10]">
+                <h3 className="font-serif text-2xl font-light text-ivory/90">{ps.problemHeading}</h3>
+                <span className="text-[10px] uppercase tracking-[0.16em] text-ivory-subtle">
+                  {ps.problemTag}
+                </span>
+              </div>
+              <ul className="space-y-2.5" onMouseLeave={() => setHoveredPair(null)}>
+                {ps.pairs.map((item, idx) => {
+                  const isActive = hoveredPair === idx;
+                  const isDimmed = hoveredPair !== null && !isActive;
+                  return (
+                    <li
+                      key={idx}
+                      onMouseEnter={() => setHoveredPair(idx)}
+                      className={`flex items-center gap-3.5 rounded-[4px] px-2.5 py-2 -mx-2.5 transition-[background-color,opacity,box-shadow] duration-200 cursor-default ${
+                        isActive
+                          ? "bg-ivory/[0.04]"
+                          : isDimmed
+                            ? "opacity-45"
+                            : "opacity-100"
+                      }`}
+                    >
+                      <span
+                        className={`h-5 w-5 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
                           isActive
-                            ? "bg-ivory/[0.04]"
-                            : isDimmed
-                              ? "opacity-45"
-                              : "opacity-100"
+                            ? "border-ivory/35 bg-ivory/[0.08]"
+                            : "border-ivory/15 bg-ivory/[0.04]"
                         }`}
                       >
-                        <span
-                          className={`h-5 w-5 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
-                            isActive
-                              ? "border-ivory/35 bg-ivory/[0.08]"
-                              : "border-ivory/15 bg-ivory/[0.04]"
-                          }`}
-                        >
-                          <Minus className="w-3 h-3 text-ivory-subtle" />
-                        </span>
-                        <p className="text-sm sm:text-[15px] font-medium text-ivory/90 leading-snug">
-                          {item.problemTitle}
-                        </p>
-                      </motion.li>
-                    );
-                  })}
-                </ul>
-              </SpotlightCard>
-            </motion.div>
+                        <Minus className="w-3 h-3 text-ivory-subtle" />
+                      </span>
+                      <p className="text-sm sm:text-[15px] font-medium text-ivory/90 leading-snug">
+                        {item.problemTitle}
+                      </p>
+                    </li>
+                  );
+                })}
+              </ul>
+            </SpotlightCard>
 
             {/* Solution Card */}
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.25 }}
-              custom={0.08}
-              variants={reveal}
-            >
-              <SpotlightCard className="h-full rounded-[6px] border border-gold-antique/30 border-t-gold-antique/70 bg-[#0d1f15] p-6 sm:p-8 flex flex-col gap-5">
-                <div className="relative pb-3.5 flex items-center justify-between">
-                  <h3 className="font-serif text-2xl font-light text-ivory">{ps.solutionHeading}</h3>
-                  <span className="text-[10px] uppercase tracking-[0.16em] text-gold-champagne">
-                    {ps.solutionTag}
-                  </span>
-                  <motion.span
-                    aria-hidden="true"
-                    initial={{ scaleX: 0 }}
-                    whileInView={{ scaleX: 1 }}
-                    viewport={{ once: true, amount: 0.4 }}
-                    transition={{ duration: 0.7, delay: 0.1, ease: EASE }}
-                    className="absolute inset-x-0 bottom-0 h-px origin-left bg-gold-antique/25"
-                  />
-                </div>
-                <ul className="space-y-2.5" onMouseLeave={() => setHoveredPair(null)}>
-                  {ps.pairs.map((item, idx) => {
-                    const isActive = hoveredPair === idx;
-                    const isDimmed = hoveredPair !== null && !isActive;
-                    return (
-                      <motion.li
-                        key={idx}
-                        initial={{ opacity: 0, x: -8 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true, amount: 0.3 }}
-                        transition={{ duration: 0.45, delay: 0.14 + idx * 0.06, ease: EASE }}
-                        onMouseEnter={() => setHoveredPair(idx)}
-                        className={`flex items-center gap-3.5 rounded-[4px] px-2.5 py-2 -mx-2.5 transition-all duration-200 cursor-default ${
+            <SpotlightCard className="h-full rounded-[6px] border border-gold-antique/30 border-t-gold-antique/70 bg-[#0d1f15] p-6 sm:p-8 flex flex-col gap-5">
+              <div className="pb-3.5 flex items-center justify-between border-b border-gold-antique/25">
+                <h3 className="font-serif text-2xl font-light text-ivory">{ps.solutionHeading}</h3>
+                <span className="text-[10px] uppercase tracking-[0.16em] text-gold-champagne">
+                  {ps.solutionTag}
+                </span>
+              </div>
+              <ul className="space-y-2.5" onMouseLeave={() => setHoveredPair(null)}>
+                {ps.pairs.map((item, idx) => {
+                  const isActive = hoveredPair === idx;
+                  const isDimmed = hoveredPair !== null && !isActive;
+                  return (
+                    <li
+                      key={idx}
+                      onMouseEnter={() => setHoveredPair(idx)}
+                      className={`flex items-center gap-3.5 rounded-[4px] px-2.5 py-2 -mx-2.5 transition-[background-color,opacity,box-shadow] duration-200 cursor-default ${
+                        isActive
+                          ? "bg-gold-antique/[0.09] shadow-[inset_0_0_0_1px_rgba(196,154,69,0.25)]"
+                          : isDimmed
+                            ? "opacity-45"
+                            : "opacity-100"
+                      }`}
+                    >
+                      <span
+                        className={`h-5 w-5 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
                           isActive
-                            ? "bg-gold-antique/[0.09] shadow-[inset_0_0_0_1px_rgba(196,154,69,0.25)]"
-                            : isDimmed
-                              ? "opacity-45"
-                              : "opacity-100"
+                            ? "border-gold-champagne bg-gold-antique/25"
+                            : "border-gold-antique/50 bg-gold-antique/12"
                         }`}
                       >
-                        <span
-                          className={`h-5 w-5 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
-                            isActive
-                              ? "border-gold-champagne bg-gold-antique/25"
-                              : "border-gold-antique/50 bg-gold-antique/12"
-                          }`}
-                        >
-                          <Check className="w-3 h-3 text-gold-champagne stroke-[2.2]" />
-                        </span>
-                        <p className="text-sm sm:text-[15px] font-medium text-ivory leading-snug">
-                          {item.solutionTitle}
-                        </p>
-                      </motion.li>
-                    );
-                  })}
-                </ul>
-              </SpotlightCard>
-            </motion.div>
-          </div>
+                        <Check className="w-3 h-3 text-gold-champagne stroke-[2.2]" />
+                      </span>
+                      <p className="text-sm sm:text-[15px] font-medium text-ivory leading-snug">
+                        {item.solutionTitle}
+                      </p>
+                    </li>
+                  );
+                })}
+              </ul>
+            </SpotlightCard>
+          </motion.div>
         </div>
       </section>
 
