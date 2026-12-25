@@ -60,7 +60,7 @@ export default async function AboutPage() {
               <p className="text-sm text-ivory-muted leading-relaxed">{a.governanceDesc}</p>
             </div>
             <Link
-              href="/how-it-works#safety"
+              href="/services#safety"
               className="text-sm text-gold-champagne hover:text-ivory inline-flex items-center gap-1.5 shrink-0"
             >
               {a.governanceCtaLabel} <ArrowRight className="w-4 h-4" />

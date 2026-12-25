@@ -279,7 +279,6 @@ export const DEFAULT_SITE_PAGES: SitePagesContent = {
       { id: "services", label: "Services", href: "/services", visible: true },
       { id: "operators", label: "Operators", href: "/operators", visible: true },
       { id: "aircraft", label: "Aircraft", href: "/aircraft", visible: true },
-      { id: "how-it-works", label: "How It Works", href: "/how-it-works", visible: true },
     ],
     footerCompanyHeading: "Company",
     footerCompanyLinks: [
@@ -356,9 +355,9 @@ export const DEFAULT_SITE_PAGES: SitePagesContent = {
     ],
   },
   homeProcess: {
-    eyebrow: "How It Works",
+    eyebrow: "Delivery",
     heading: "Three steps to flight readiness.",
-    ctaLabel: "Full process & verification",
+    ctaLabel: "Services & verification",
     steps: [
       {
         num: "01",
@@ -800,7 +799,9 @@ function mergePages(raw?: Partial<SitePagesContent>): SitePagesContent {
     navigation: {
       headerLinks:
         Array.isArray(s.navigation?.headerLinks) && s.navigation.headerLinks.length > 0
-          ? s.navigation.headerLinks
+          ? s.navigation.headerLinks.filter(
+              (l) => l.href !== "/how-it-works" && l.id !== "how-it-works"
+            )
           : DEFAULT_SITE_PAGES.navigation.headerLinks,
       footerCompanyHeading:
         s.navigation?.footerCompanyHeading || DEFAULT_SITE_PAGES.navigation.footerCompanyHeading,

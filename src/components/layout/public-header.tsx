@@ -13,7 +13,6 @@ const DEFAULT_NAV_LINKS = [
   { href: "/services", label: "Services", visible: true },
   { href: "/operators", label: "Operators", visible: true },
   { href: "/aircraft", label: "Aircraft", visible: true },
-  { href: "/how-it-works", label: "How It Works", visible: true },
 ];
 
 interface CurrentUserInfo {
@@ -68,7 +67,7 @@ export function PublicHeader({
     restDelta: 0.001,
   });
   const visibleLinks = (navLinks && navLinks.length > 0 ? navLinks : DEFAULT_NAV_LINKS).filter(
-    (item) => item.visible !== false
+    (item) => item.visible !== false && item.href !== "/how-it-works"
   );
 
   useEffect(() => {

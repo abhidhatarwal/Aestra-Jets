@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
 export default function SafetyRedirect() {
-  redirect("/how-it-works#safety");
+  redirect("/services#safety");
 }

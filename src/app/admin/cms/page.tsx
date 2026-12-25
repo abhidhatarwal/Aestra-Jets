@@ -18,7 +18,6 @@ type PageTab =
   | "services"
   | "operators"
   | "aircraft"
-  | "howItWorks"
   | "careers"
   | "contact"
   | "faqFooter";
@@ -36,7 +35,6 @@ const PAGE_TABS: Array<{ key: PageTab; label: string; href: string }> = [
   { key: "services", label: "Services", href: "/services" },
   { key: "operators", label: "Operators", href: "/operators" },
   { key: "aircraft", label: "Aircraft", href: "/aircraft" },
-  { key: "howItWorks", label: "How It Works", href: "/how-it-works" },
   { key: "careers", label: "Careers", href: "/careers" },
   { key: "contact", label: "Contact", href: "/contact" },
   { key: "faqFooter", label: "FAQ & Footer", href: "/faq" },
@@ -485,29 +483,54 @@ export default function AdminWebsiteCmsPage() {
       {pageTab === "services" && (
         <div className="space-y-5">
           <div className="aestra-card p-6 space-y-4">
-            <h2 className="font-serif text-2xl text-ivory">Services · Header &amp; Pillar Titles</h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <Field label="Eyebrow" value={content.services.eyebrow} onChange={(v) => setContent({ ...content, services: { ...content.services, eyebrow: v } })} />
+            <h2 className="font-serif text-2xl text-ivory">Services · Header</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <Field label="Heading" value={content.services.heading} onChange={(v) => setContent({ ...content, services: { ...content.services, heading: v } })} />
               <Field label="Bottom CTA Button" value={p.servicesMeta.ctaLabel} onChange={(v) => updatePages({ servicesMeta: { ...p.servicesMeta, ctaLabel: v } })} />
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {p.servicesMeta.pillars.map((pl, i) => (
+          </div>
+
+          <div className="aestra-card p-6 space-y-4">
+            <h2 className="font-serif text-2xl text-ivory">Services · Core Offerings</h2>
+            <p className="text-xs text-ivory-muted">
+              Verification, scheduling, booking, and payment items are shown inside the 6-Stage Process and Safety sections below to avoid repetition.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {content.services.items.map((svc, i) => (
+                <div key={svc.slug} className="border border-border-subtle bg-forest-deep p-4 space-y-2 rounded-[2px]">
+                  <Field label={`Offering ${String(i + 1).padStart(2, "0")} Title`} value={svc.title} onChange={(v) => { const next = [...content.services.items]; next[i] = { ...svc, title: v }; setContent({ ...content, services: { ...content.services, items: next } }); }} />
+                  <Field label="Description" rows={2} value={svc.desc} onChange={(v) => { const next = [...content.services.items]; next[i] = { ...svc, desc: v }; setContent({ ...content, services: { ...content.services, items: next } }); }} />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="aestra-card p-6 space-y-5">
+            <h2 className="font-serif text-2xl text-ivory">Services · 6-Stage Process</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <Field label="Heading" value={content.workflow.heading} onChange={(v) => setContent({ ...content, workflow: { ...content.workflow, heading: v } })} />
+              <Field label="Eyebrow" value={content.workflow.eyebrow} onChange={(v) => setContent({ ...content, workflow: { ...content.workflow, eyebrow: v } })} />
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {content.workflow.steps.map((s, i) => (
                 <div key={i} className="border border-border-subtle bg-forest-deep p-4 space-y-2 rounded-[2px]">
-                  <Field label={`Pillar ${i + 1} Eyebrow`} value={pl.eyebrow} onChange={(v) => { const next = [...p.servicesMeta.pillars]; next[i] = { ...pl, eyebrow: v }; updatePages({ servicesMeta: { ...p.servicesMeta, pillars: next } }); }} />
-                  <Field label="Pillar Title" value={pl.title} onChange={(v) => { const next = [...p.servicesMeta.pillars]; next[i] = { ...pl, title: v }; updatePages({ servicesMeta: { ...p.servicesMeta, pillars: next } }); }} />
+                  <Field label={`Stage ${String(i + 1).padStart(2, "0")} Title`} value={s.title} onChange={(v) => { const next = [...content.workflow.steps]; next[i] = { ...s, title: v }; setContent({ ...content, workflow: { ...content.workflow, steps: next } }); }} />
+                  <Field label="Description" rows={2} value={s.desc} onChange={(v) => { const next = [...content.workflow.steps]; next[i] = { ...s, desc: v }; setContent({ ...content, workflow: { ...content.workflow, steps: next } }); }} />
                 </div>
               ))}
             </div>
           </div>
 
           <div className="aestra-card p-6 space-y-4">
-            <h2 className="font-serif text-2xl text-ivory">10 Service Cards</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {content.services.items.map((svc, i) => (
-                <div key={svc.slug} className="border border-border-subtle bg-forest-deep p-4 space-y-2 rounded-[2px]">
-                  <Field label={`Service ${String(i + 1).padStart(2, "0")} Title`} value={svc.title} onChange={(v) => { const next = [...content.services.items]; next[i] = { ...svc, title: v }; setContent({ ...content, services: { ...content.services, items: next } }); }} />
-                  <Field label="Description" rows={2} value={svc.desc} onChange={(v) => { const next = [...content.services.items]; next[i] = { ...svc, desc: v }; setContent({ ...content, services: { ...content.services, items: next } }); }} />
+            <h2 className="font-serif text-2xl text-ivory">Services · Safety &amp; Verification (4 Cards)</h2>
+            <Field label="Heading" value={p.howItWorks.safetyHeading} onChange={(v) => updatePages({ howItWorks: { ...p.howItWorks, safetyHeading: v } })} />
+            <Field label="Intro Paragraph" rows={2} value={p.howItWorks.safetyIntro} onChange={(v) => updatePages({ howItWorks: { ...p.howItWorks, safetyIntro: v } })} />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {p.howItWorks.safetySteps.map((st, i) => (
+                <div key={i} className="border border-border-subtle bg-forest-deep p-4 space-y-2 rounded-[2px]">
+                  <Field label="Step Label" value={st.step} onChange={(v) => { const next = [...p.howItWorks.safetySteps]; next[i] = { ...st, step: v }; updatePages({ howItWorks: { ...p.howItWorks, safetySteps: next } }); }} />
+                  <Field label="Title" value={st.title} onChange={(v) => { const next = [...p.howItWorks.safetySteps]; next[i] = { ...st, title: v }; updatePages({ howItWorks: { ...p.howItWorks, safetySteps: next } }); }} />
+                  <Field label="Description" rows={2} value={st.desc} onChange={(v) => { const next = [...p.howItWorks.safetySteps]; next[i] = { ...st, desc: v }; updatePages({ howItWorks: { ...p.howItWorks, safetySteps: next } }); }} />
                 </div>
               ))}
             </div>
@@ -604,55 +627,6 @@ export default function AdminWebsiteCmsPage() {
             </div>
             <Field label="Description" rows={2} value={p.aircraft.explorerDesc} onChange={(v) => updatePages({ aircraft: { ...p.aircraft, explorerDesc: v } })} />
             <Field label="Indicative Disclaimer" rows={2} value={p.aircraft.explorerDisclaimer} onChange={(v) => updatePages({ aircraft: { ...p.aircraft, explorerDisclaimer: v } })} />
-          </div>
-        </div>
-      )}
-
-      {/* ================= HOW IT WORKS PAGE ================= */}
-      {pageTab === "howItWorks" && (
-        <div className="space-y-5">
-          <div className="aestra-card p-6 space-y-4">
-            <h2 className="font-serif text-2xl text-ivory">How It Works · Header Buttons</h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <Field label="Eyebrow" value={p.howItWorks.eyebrow} onChange={(v) => updatePages({ howItWorks: { ...p.howItWorks, eyebrow: v } })} />
-              <Field label="Primary Button" value={p.howItWorks.primaryCta} onChange={(v) => updatePages({ howItWorks: { ...p.howItWorks, primaryCta: v } })} />
-              <Field label="Secondary Button" value={p.howItWorks.secondaryCta} onChange={(v) => updatePages({ howItWorks: { ...p.howItWorks, secondaryCta: v } })} />
-            </div>
-          </div>
-
-          <div className="aestra-card p-6 space-y-5">
-            <h2 className="font-serif text-2xl text-ivory">How It Works · 6-Stage Workflow</h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <Field label="Eyebrow" value={content.workflow.eyebrow} onChange={(v) => setContent({ ...content, workflow: { ...content.workflow, eyebrow: v } })} />
-              <Field label="Heading" value={content.workflow.heading} onChange={(v) => setContent({ ...content, workflow: { ...content.workflow, heading: v } })} />
-              <Field label="Button Label" value={content.workflow.ctaLabel} onChange={(v) => setContent({ ...content, workflow: { ...content.workflow, ctaLabel: v } })} />
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {content.workflow.steps.map((s, i) => (
-                <div key={i} className="border border-border-subtle bg-forest-deep p-4 space-y-2 rounded-[2px]">
-                  <Field label={`Stage ${String(i + 1).padStart(2, "0")} Title`} value={s.title} onChange={(v) => { const next = [...content.workflow.steps]; next[i] = { ...s, title: v }; setContent({ ...content, workflow: { ...content.workflow, steps: next } }); }} />
-                  <Field label="Description" rows={2} value={s.desc} onChange={(v) => { const next = [...content.workflow.steps]; next[i] = { ...s, desc: v }; setContent({ ...content, workflow: { ...content.workflow, steps: next } }); }} />
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="aestra-card p-6 space-y-4">
-            <h2 className="font-serif text-2xl text-ivory">How It Works · Safety &amp; Verification (4 Cards)</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <Field label="Eyebrow" value={p.howItWorks.safetyEyebrow} onChange={(v) => updatePages({ howItWorks: { ...p.howItWorks, safetyEyebrow: v } })} />
-              <Field label="Heading" value={p.howItWorks.safetyHeading} onChange={(v) => updatePages({ howItWorks: { ...p.howItWorks, safetyHeading: v } })} />
-            </div>
-            <Field label="Intro Paragraph" rows={2} value={p.howItWorks.safetyIntro} onChange={(v) => updatePages({ howItWorks: { ...p.howItWorks, safetyIntro: v } })} />
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {p.howItWorks.safetySteps.map((st, i) => (
-                <div key={i} className="border border-border-subtle bg-forest-deep p-4 space-y-2 rounded-[2px]">
-                  <Field label="Step Label" value={st.step} onChange={(v) => { const next = [...p.howItWorks.safetySteps]; next[i] = { ...st, step: v }; updatePages({ howItWorks: { ...p.howItWorks, safetySteps: next } }); }} />
-                  <Field label="Title" value={st.title} onChange={(v) => { const next = [...p.howItWorks.safetySteps]; next[i] = { ...st, title: v }; updatePages({ howItWorks: { ...p.howItWorks, safetySteps: next } }); }} />
-                  <Field label="Description" rows={2} value={st.desc} onChange={(v) => { const next = [...p.howItWorks.safetySteps]; next[i] = { ...st, desc: v }; updatePages({ howItWorks: { ...p.howItWorks, safetySteps: next } }); }} />
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       )}

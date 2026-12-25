@@ -67,7 +67,7 @@ export function ProcessStepper({
             </h2>
           </div>
           <Link
-            href="/how-it-works"
+            href="/services#process"
             data-track-label="Full process & verification"
             className="inline-flex items-center gap-1.5 text-sm text-gold-champagne hover:text-ivory transition-colors shrink-0"
           >

@@ -9,7 +9,7 @@ function classifyInterest(pages: string[], clicks: string[]): string {
   const hasOp = /\/operators|register organisation|operator|hire crew|request /.test(joined);
   const hasCrew = /\/register\?role=professional|create crew|join as crew|cabin|pilot/.test(joined);
   const hasAircraft = /\/aircraft/.test(joined);
-  const hasSafety = /\/how-it-works|#safety|verification/.test(joined);
+  const hasSafety = /\/services#safety|\/how-it-works|#safety|verification/.test(joined);
   const hasBrochure = /brochure|\/contact|enquir/.test(joined);
 
   if (hasBrochure) return "Enquiry / Brochure";
