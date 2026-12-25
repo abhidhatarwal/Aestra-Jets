@@ -484,10 +484,7 @@ export default function AdminWebsiteCmsPage() {
         <div className="space-y-5">
           <div className="aestra-card p-6 space-y-4">
             <h2 className="font-serif text-2xl text-ivory">Services · Header</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <Field label="Heading" value={content.services.heading} onChange={(v) => setContent({ ...content, services: { ...content.services, heading: v } })} />
-              <Field label="Bottom CTA Button" value={p.servicesMeta.ctaLabel} onChange={(v) => updatePages({ servicesMeta: { ...p.servicesMeta, ctaLabel: v } })} />
-            </div>
+            <Field label="Heading" value={content.services.heading} onChange={(v) => setContent({ ...content, services: { ...content.services, heading: v } })} />
           </div>
 
           <div className="aestra-card p-6 space-y-4">
