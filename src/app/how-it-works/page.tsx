@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { PublicHeader } from "@/components/layout/public-header";
 import { PublicFooter } from "@/components/layout/public-footer";
 import { RevealBlock } from "@/components/motion/motion-primitives";
@@ -38,12 +38,15 @@ export default async function HowItWorksPage() {
             ))}
           </div>
 
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             <Link href="/register?role=operator" className="aestra-btn-primary">
               {hw.primaryCta} <ArrowRight className="w-4 h-4" />
             </Link>
             <Link href="/register?role=professional" className="aestra-btn-secondary">
               {hw.secondaryCta}
+            </Link>
+            <Link href="/aircraft" className="aestra-btn-ghost">
+              Aircraft Hub <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
           </div>
         </section>

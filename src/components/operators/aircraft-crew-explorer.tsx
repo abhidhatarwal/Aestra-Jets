@@ -299,13 +299,11 @@ export function AircraftCrewExplorer({
 
   return (
     <section id="crew-explorer" className="scroll-mt-24 space-y-6 sm:space-y-8">
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-        <div className="space-y-2">
-          <h2 className="text-2xl sm:text-3xl font-light text-ivory tracking-[-0.02em]">
-            {heading}
-          </h2>
-          <p className="text-sm text-ivory-muted max-w-xl leading-relaxed">{description}</p>
-        </div>
+      <div className="space-y-2 max-w-xl">
+        <h2 className="text-2xl sm:text-3xl font-light text-ivory tracking-[-0.02em]">
+          {heading}
+        </h2>
+        <p className="text-sm text-ivory-muted leading-relaxed">{description}</p>
       </div>
 
       {/* Category Tabs */}
@@ -318,25 +316,23 @@ export function AircraftCrewExplorer({
               type="button"
               onClick={() => selectCategory(cat.id)}
               className={cn(
-                "relative px-4 py-3 text-left rounded-[4px] border transition-colors overflow-hidden",
+                "relative px-4 py-3 text-left rounded-[6px] border transition-colors overflow-hidden",
                 active
-                  ? "border-gold-antique text-gold-champagne"
-                  : "border-border-subtle bg-forest-deep text-ivory-muted hover:text-ivory hover:border-gold-antique/45"
+                  ? "border-gold-antique/55 text-gold-champagne"
+                  : "border-ivory/[0.08] bg-[#0a1810] text-ivory-muted hover:text-ivory hover:border-ivory/20"
               )}
             >
               {active && (
                 <motion.span
                   layoutId="aircraft-class-indicator"
                   transition={{ type: "spring", stiffness: 360, damping: 32 }}
-                  className="absolute inset-0 bg-gradient-to-b from-emerald-dark to-forest-rich"
+                  className="absolute inset-0 bg-[#0e2116]"
                   aria-hidden="true"
                 />
               )}
               <div className="relative z-10">
-                <p className="text-[10px] uppercase tracking-[0.18em] text-gold-metallic/80">
-                  Class
-                </p>
-                <p className="font-serif text-lg sm:text-xl mt-0.5 leading-tight">{cat.shortLabel}</p>
+                <p className="font-serif text-lg sm:text-xl leading-tight">{cat.shortLabel}</p>
+                <p className="text-[11px] text-ivory-subtle mt-0.5 truncate">{cat.models.length} models</p>
               </div>
             </button>
           );
@@ -344,13 +340,11 @@ export function AircraftCrewExplorer({
       </div>
 
       {/* Explorer Panel */}
-      <SpotlightCard className="luxury-frame bg-gradient-to-br from-emerald-dark via-forest-rich to-forest-deep p-5 sm:p-8 lg:p-10 space-y-6 sm:space-y-8">
+      <SpotlightCard className="rounded-[6px] border border-ivory/[0.08] bg-[#0c1a12] p-5 sm:p-8 space-y-6 sm:space-y-7">
         {/* Model Selector */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border-subtle pb-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-ivory/[0.08] pb-5">
           <div className="space-y-1">
-            <p className="text-[10px] uppercase tracking-[0.2em] text-gold-metallic">
-              {activeCategory.label}
-            </p>
+            <p className="text-xs font-medium text-gold-metallic">{activeCategory.label}</p>
             <p className="text-xs sm:text-sm text-ivory-muted">{activeCategory.summary}</p>
           </div>
           <div className="flex flex-wrap gap-2 shrink-0">
@@ -365,7 +359,7 @@ export function AircraftCrewExplorer({
                     "relative px-3.5 py-2 text-xs rounded-[4px] border transition-colors whitespace-nowrap overflow-hidden",
                     isSelected
                       ? "border-gold-antique text-forest-deep font-semibold"
-                      : "border-border-subtle bg-forest-deep/70 text-ivory-muted hover:text-ivory hover:border-gold-antique/45"
+                      : "border-ivory/[0.10] bg-forest-deep/70 text-ivory-muted hover:text-ivory hover:border-ivory/25"
                   )}
                 >
                   {isSelected && (
@@ -393,126 +387,114 @@ export function AircraftCrewExplorer({
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8"
           >
-          <div className="lg:col-span-6 space-y-5">
-            <div>
-              <p className="text-[11px] uppercase tracking-[0.18em] text-ivory-subtle">
-                {activeModel.manufacturer}
-              </p>
-              <h3 className="font-serif text-3xl sm:text-4xl text-ivory mt-1">
-                {activeModel.name}
-              </h3>
-            </div>
+            <div className="lg:col-span-6 space-y-5">
+              <div>
+                <p className="text-xs text-ivory-subtle">{activeModel.manufacturer}</p>
+                <h3 className="font-serif text-3xl sm:text-4xl font-light text-ivory mt-0.5">
+                  {activeModel.name}
+                </h3>
+              </div>
 
-            <div className="grid grid-cols-3 gap-3">
-              <div className="border border-border-subtle bg-forest-deep/75 p-3.5 rounded-[2px]">
-                <Plane className="w-4 h-4 text-gold-metallic mb-2" />
-                <p className="text-[10px] uppercase tracking-[0.14em] text-ivory-subtle">Range</p>
-                <p className="text-sm sm:text-base text-ivory font-medium tabular-nums mt-0.5">
-                  {activeModel.typicalRange}
-                </p>
-              </div>
-              <div className="border border-border-subtle bg-forest-deep/75 p-3.5 rounded-[2px]">
-                <Clock className="w-4 h-4 text-gold-metallic mb-2" />
-                <p className="text-[10px] uppercase tracking-[0.14em] text-ivory-subtle">Endurance</p>
-                <p className="text-sm sm:text-base text-ivory font-medium tabular-nums mt-0.5">
-                  {activeModel.typicalDuration}
-                </p>
-              </div>
-              <div className="border border-border-subtle bg-forest-deep/75 p-3.5 rounded-[2px]">
-                <Users className="w-4 h-4 text-gold-metallic mb-2" />
-                <p className="text-[10px] uppercase tracking-[0.14em] text-ivory-subtle">Cabin</p>
-                <p className="text-sm sm:text-base text-ivory font-medium tabular-nums mt-0.5">
-                  {activeModel.passengers}
-                </p>
-              </div>
-            </div>
-
-            <div className="border border-gold-antique/35 bg-forest-deep/80 p-4 sm:p-5 rounded-[2px] space-y-3">
-              <p className="text-[10px] uppercase tracking-[0.18em] text-gold-champagne font-semibold">
-                Typical Crew Complement
-              </p>
-              <div className="grid grid-cols-3 gap-3 text-center">
-                <div>
-                  <p className="text-2xl sm:text-3xl font-light text-ivory tabular-nums">
-                    {activeModel.captains}
-                  </p>
-                  <p className="text-[10px] uppercase tracking-[0.14em] text-ivory-muted mt-0.5">
-                    Captain{activeModel.captains > 1 ? "s" : ""}
+              <div className="grid grid-cols-3 gap-3">
+                <div className="border border-ivory/[0.08] bg-forest-deep/70 p-3.5 rounded-[6px]">
+                  <Plane className="w-4 h-4 text-gold-metallic mb-2" />
+                  <p className="text-[11px] text-ivory-subtle">Range</p>
+                  <p className="text-sm sm:text-base text-ivory font-medium tabular-nums mt-0.5">
+                    {activeModel.typicalRange}
                   </p>
                 </div>
-                <div className="border-x border-border-subtle/80">
-                  <p className="text-2xl sm:text-3xl font-light text-ivory tabular-nums">
-                    {activeModel.firstOfficers}
-                  </p>
-                  <p className="text-[10px] uppercase tracking-[0.14em] text-ivory-muted mt-0.5">
-                    First Officer{activeModel.firstOfficers > 1 ? "s" : ""}
+                <div className="border border-ivory/[0.08] bg-forest-deep/70 p-3.5 rounded-[6px]">
+                  <Clock className="w-4 h-4 text-gold-metallic mb-2" />
+                  <p className="text-[11px] text-ivory-subtle">Endurance</p>
+                  <p className="text-sm sm:text-base text-ivory font-medium tabular-nums mt-0.5">
+                    {activeModel.typicalDuration}
                   </p>
                 </div>
-                <div>
-                  <p className="text-sm sm:text-base font-medium text-gold-champagne mt-2 leading-tight">
-                    {activeModel.cabinCrew}
-                  </p>
-                  <p className="text-[10px] uppercase tracking-[0.14em] text-ivory-muted mt-1">
-                    Cabin Crew
+                <div className="border border-ivory/[0.08] bg-forest-deep/70 p-3.5 rounded-[6px]">
+                  <Users className="w-4 h-4 text-gold-metallic mb-2" />
+                  <p className="text-[11px] text-ivory-subtle">Cabin</p>
+                  <p className="text-sm sm:text-base text-ivory font-medium tabular-nums mt-0.5">
+                    {activeModel.passengers}
                   </p>
                 </div>
               </div>
-              <p className="text-xs text-ivory-subtle border-t border-border-subtle/70 pt-3 leading-relaxed">
-                {activeModel.augmentationNote}
-              </p>
-            </div>
-          </div>
 
-          <div className="lg:col-span-6 flex flex-col justify-between gap-6">
-            <div className="space-y-4">
-              <div className="flex items-center gap-2 text-gold-champagne">
-                <ShieldCheck className="w-4 h-4 shrink-0" />
-                <p className="text-[10px] uppercase tracking-[0.18em] font-semibold">
-                  Standard Verification Checklist
+              <div className="border border-gold-antique/25 bg-[#0a1810] p-4 sm:p-5 rounded-[6px] space-y-3">
+                <p className="text-xs font-medium text-gold-champagne">Typical Crew</p>
+                <div className="grid grid-cols-3 gap-3 text-center">
+                  <div>
+                    <p className="text-2xl sm:text-3xl font-light text-ivory tabular-nums">
+                      {activeModel.captains}
+                    </p>
+                    <p className="text-[11px] text-ivory-muted mt-0.5">
+                      Captain{activeModel.captains > 1 ? "s" : ""}
+                    </p>
+                  </div>
+                  <div className="border-x border-ivory/[0.08]">
+                    <p className="text-2xl sm:text-3xl font-light text-ivory tabular-nums">
+                      {activeModel.firstOfficers}
+                    </p>
+                    <p className="text-[11px] text-ivory-muted mt-0.5">
+                      First Officer{activeModel.firstOfficers > 1 ? "s" : ""}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-sm sm:text-base font-medium text-gold-champagne mt-2 leading-tight">
+                      {activeModel.cabinCrew}
+                    </p>
+                    <p className="text-[11px] text-ivory-muted mt-1">Cabin Crew</p>
+                  </div>
+                </div>
+                <p className="text-xs text-ivory-subtle border-t border-ivory/[0.07] pt-3 leading-relaxed">
+                  {activeModel.augmentationNote}
                 </p>
               </div>
-              <ul className="space-y-2.5 text-sm text-ivory-muted">
-                {activeModel.requiredDocs.map((doc) => (
-                  <li key={doc} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-gold-metallic shrink-0 mt-0.5" />
-                    <span>{doc}</span>
-                  </li>
-                ))}
-              </ul>
+            </div>
 
-              <div className="pt-2">
-                <p className="text-[10px] uppercase tracking-[0.16em] text-ivory-subtle mb-2">
-                  Key Endorsements &amp; Operational Tags
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {activeModel.typicalRatings.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] text-gold-champagne border border-gold-antique/40 bg-gold-antique/10 rounded-[2px]"
-                    >
-                      {tag}
-                    </span>
+            <div className="lg:col-span-6 flex flex-col justify-between gap-6">
+              <div className="space-y-4">
+                <div className="flex items-center gap-2 text-gold-champagne">
+                  <ShieldCheck className="w-4 h-4 shrink-0" />
+                  <p className="text-xs font-medium">Verification Checklist</p>
+                </div>
+                <ul className="space-y-2.5 text-sm text-ivory-muted">
+                  {activeModel.requiredDocs.map((doc) => (
+                    <li key={doc} className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 text-gold-metallic shrink-0 mt-0.5" />
+                      <span>{doc}</span>
+                    </li>
                   ))}
+                </ul>
+
+                <div className="pt-1">
+                  <p className="text-[11px] text-ivory-subtle mb-2">Typical Endorsements</p>
+                  <div className="flex flex-wrap gap-2">
+                    {activeModel.typicalRatings.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2.5 py-1 text-[11px] text-gold-champagne border border-gold-antique/30 bg-gold-antique/[0.08] rounded-[4px]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div className="space-y-3 pt-4 border-t border-border-subtle">
-              <div className="flex flex-col sm:flex-row gap-3">
-                <Link href="/register?role=operator" className="aestra-btn-primary sm:flex-1 justify-center">
-                  Request {activeModel.name} Crew
-                  <ArrowRight className="w-4 h-4 shrink-0" />
-                </Link>
-                <Link href="/register?role=professional" className="aestra-btn-secondary sm:flex-1 justify-center">
-                  Join as Type-Rated Crew
-                </Link>
+              <div className="space-y-3 pt-4 border-t border-ivory/[0.08]">
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <Link href="/register?role=operator" className="aestra-btn-primary sm:flex-1 justify-center">
+                    Request {activeModel.name} Crew
+                    <ArrowRight className="w-4 h-4 shrink-0" />
+                  </Link>
+                  <Link href="/register?role=professional" className="aestra-btn-secondary sm:flex-1 justify-center">
+                    Join as Crew
+                  </Link>
+                </div>
+                <p className="text-[11px] text-ivory-subtle leading-relaxed">{disclaimer}</p>
               </div>
-              <p className="text-[11px] text-ivory-subtle leading-relaxed">
-                {disclaimer}
-              </p>
             </div>
-          </div>
-        </motion.div>
+          </motion.div>
         </AnimatePresence>
       </SpotlightCard>
     </section>

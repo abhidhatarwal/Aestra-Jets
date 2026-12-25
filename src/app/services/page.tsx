@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, FileDown } from "lucide-react";
 import { PublicHeader } from "@/components/layout/public-header";
 import { PublicFooter } from "@/components/layout/public-footer";
 import { RevealBlock, SpotlightCard } from "@/components/motion/motion-primitives";
@@ -43,7 +43,7 @@ export default async function ServicesPage() {
             {c.services.heading}
           </h1>
           <p className="text-base text-ivory-muted font-light leading-relaxed">
-            Everything required to source, verify, schedule, and settle private aviation crew in one place.
+            Source, verify, schedule, and settle private aviation crew in one platform.
           </p>
         </div>
 
@@ -74,10 +74,22 @@ export default async function ServicesPage() {
           ))}
         </div>
 
-        <div className="border-t border-ivory/10 pt-10 flex flex-wrap gap-3">
+        <div className="border-t border-ivory/10 pt-10 flex flex-wrap items-center gap-3 sm:gap-4">
           <Link href="/register" className="aestra-btn-primary">
             {c.pages.servicesMeta.ctaLabel} <ArrowRight className="w-4 h-4" />
           </Link>
+          <Link href="/contact" className="aestra-btn-ghost">
+            Enquire <ArrowUpRight className="w-3.5 h-3.5" />
+          </Link>
+          <a
+            href="/api/brochure"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track-label="Services Get Brochure"
+            className="inline-flex items-center gap-1.5 text-sm text-ivory-muted hover:text-gold-champagne transition-colors px-2 py-2"
+          >
+            <FileDown className="w-3.5 h-3.5" /> Get Brochure
+          </a>
         </div>
       </main>
       <PublicFooter footerContent={c.footer} navConfig={c.pages.navigation} />

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, FileDown } from "lucide-react";
 import { PublicHeader } from "@/components/layout/public-header";
 import { PublicFooter } from "@/components/layout/public-footer";
 import { loadHomepageContent } from "@/lib/cms/load-homepage";
@@ -33,6 +33,15 @@ export default async function OperatorsInfoPage() {
             >
               Enquire <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
+            <a
+              href="/api/brochure"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track-label="Operators Get Brochure"
+              className="inline-flex items-center gap-1.5 text-sm text-ivory-muted hover:text-gold-champagne transition-colors px-2 py-2"
+            >
+              <FileDown className="w-3.5 h-3.5" /> Get Brochure
+            </a>
           </div>
         </div>
 

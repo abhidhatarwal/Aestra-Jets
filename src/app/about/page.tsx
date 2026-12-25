@@ -53,7 +53,7 @@ export default async function AboutPage() {
         </section>
 
         {/* Governance + Vision */}
-        <section className="max-w-5xl mx-auto px-5 sm:px-8 py-14 sm:py-20 space-y-14">
+        <section className="max-w-5xl mx-auto px-5 sm:px-8 py-14 sm:py-20 space-y-12">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-10 border-b border-ivory/[0.07]">
             <div className="space-y-2 max-w-lg">
               <h2 className="text-xl sm:text-2xl font-light">{a.governanceHeading}</h2>
@@ -68,10 +68,10 @@ export default async function AboutPage() {
           </div>
 
           <div className="space-y-6 max-w-3xl">
-            <blockquote className="font-serif text-2xl sm:text-4xl font-light text-ivory leading-snug">
+            <blockquote className="font-serif text-2xl sm:text-3xl lg:text-[34px] font-light text-ivory leading-snug">
               &ldquo;{c.vision.statement}&rdquo;
             </blockquote>
-            <div className="flex flex-wrap gap-3 pt-2">
+            <div className="flex flex-wrap gap-3 pt-1">
               <Link href="/contact" className="aestra-btn-primary">
                 {a.ctaPrimary} <ArrowRight className="w-4 h-4" />
               </Link>
@@ -79,6 +79,7 @@ export default async function AboutPage() {
                 href="/api/brochure"
                 target="_blank"
                 rel="noopener noreferrer"
+                data-track-label="About Get Brochure"
                 className="aestra-btn-secondary"
               >
                 <FileText className="w-4 h-4" /> {a.ctaSecondary}

@@ -444,21 +444,15 @@ export default function AdminWebsiteCmsPage() {
       {pageTab === "about" && (
         <div className="space-y-5">
           <div className="aestra-card p-6 space-y-4">
-            <h2 className="font-serif text-2xl text-ivory">About · Hero &amp; Story</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <Field label="Eyebrow" value={p.about.eyebrow} onChange={(v) => updatePages({ about: { ...p.about, eyebrow: v } })} />
-              <Field label="Hero Backdrop Image URL" value={p.about.heroImageUrl} onChange={(v) => updatePages({ about: { ...p.about, heroImageUrl: v } })} />
-            </div>
+            <h2 className="font-serif text-2xl text-ivory">About · Hero</h2>
+            <Field label="Hero Backdrop Image URL" value={p.about.heroImageUrl} onChange={(v) => updatePages({ about: { ...p.about, heroImageUrl: v } })} />
             <Field label="Main Heading" value={p.about.heading} onChange={(v) => updatePages({ about: { ...p.about, heading: v } })} />
             <Field label="Hero Intro" rows={2} value={p.about.intro} onChange={(v) => updatePages({ about: { ...p.about, intro: v } })} />
           </div>
 
           <div className="aestra-card p-6 space-y-4">
             <h2 className="font-serif text-2xl text-ivory">About · Core Principles (4 Cards)</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <Field label="Eyebrow" value={p.about.principlesEyebrow} onChange={(v) => updatePages({ about: { ...p.about, principlesEyebrow: v } })} />
-              <Field label="Heading" value={p.about.principlesHeading} onChange={(v) => updatePages({ about: { ...p.about, principlesHeading: v } })} />
-            </div>
+            <Field label="Heading" value={p.about.principlesHeading} onChange={(v) => updatePages({ about: { ...p.about, principlesHeading: v } })} />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {p.about.principles.map((pr, i) => (
                 <div key={i} className="border border-border-subtle bg-forest-deep p-4 space-y-2 rounded-[2px]">
@@ -471,25 +465,16 @@ export default function AdminWebsiteCmsPage() {
 
           <div className="aestra-card p-6 space-y-4">
             <h2 className="font-serif text-2xl text-ivory">About · Governance &amp; Vision</h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <Field label="Governance Eyebrow" value={p.about.governanceEyebrow} onChange={(v) => updatePages({ about: { ...p.about, governanceEyebrow: v } })} />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <Field label="Governance Heading" value={p.about.governanceHeading} onChange={(v) => updatePages({ about: { ...p.about, governanceHeading: v } })} />
               <Field label="Safety Link Label" value={p.about.governanceCtaLabel} onChange={(v) => updatePages({ about: { ...p.about, governanceCtaLabel: v } })} />
             </div>
             <Field label="Governance Summary" rows={2} value={p.about.governanceDesc} onChange={(v) => updatePages({ about: { ...p.about, governanceDesc: v } })} />
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
-              {p.about.governanceTiers.map((t, i) => (
-                <input key={i} className="aestra-input !text-xs" value={t} onChange={(e) => { const next = [...p.about.governanceTiers]; next[i] = e.target.value; updatePages({ about: { ...p.about, governanceTiers: next } }); }} />
-              ))}
-            </div>
             <div className="border-t border-border-subtle pt-4 space-y-3">
-              <Field label="Vision Eyebrow" value={content.vision.eyebrow} onChange={(v) => setContent({ ...content, vision: { ...content.vision, eyebrow: v } })} />
               <Field label="Vision Statement" rows={3} value={content.vision.statement} onChange={(v) => setContent({ ...content, vision: { ...content.vision, statement: v } })} />
-              <Field label="Vision Attribution" value={content.vision.attribution} onChange={(v) => setContent({ ...content, vision: { ...content.vision, attribution: v } })} />
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <Field label="Primary Button" value={p.about.ctaPrimary} onChange={(v) => updatePages({ about: { ...p.about, ctaPrimary: v } })} />
                 <Field label="Secondary Button" value={p.about.ctaSecondary} onChange={(v) => updatePages({ about: { ...p.about, ctaSecondary: v } })} />
-                <Field label="Tertiary Button" value={p.about.ctaTertiary} onChange={(v) => updatePages({ about: { ...p.about, ctaTertiary: v } })} />
               </div>
             </div>
           </div>

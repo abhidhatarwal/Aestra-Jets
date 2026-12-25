@@ -399,23 +399,23 @@ export const DEFAULT_SITE_PAGES: SitePagesContent = {
     eyebrow: "About Aestra Jets",
     heading: "The Infrastructure Behind Every Exceptional Flight",
     intro:
-      "Aestra Jets is a private aviation workforce platform connecting verified pilots, cabin crew, and qualified aviation specialists with private aircraft owners, charter operators, corporate flight departments, and aircraft management companies.",
+      "A private aviation workforce platform connecting verified pilots, cabin crew, and specialists with discerning operators.",
     heroImageUrl: "/images/jet-cabin.jpg",
     storyParagraph1: "",
     storyParagraph2: "",
     principlesEyebrow: "Core Principles",
     principlesHeading: "The Standard We Operate By",
     principles: [
-      { title: "Safety First", desc: "Human-reviewed credentials, never automated rubber stamps." },
-      { title: "Absolute Discretion", desc: "Built for private, VIP, and corporate flight departments." },
-      { title: "Operational Precision", desc: "Structured matching without informal phone chains." },
-      { title: "Global Standards", desc: "Designed around DGCA, EASA, FAA, and ICAO frameworks." },
+      { title: "Safety First", desc: "Human-reviewed credentials, never auto-approved." },
+      { title: "Discretion", desc: "Built for private, VIP, and corporate flight decks." },
+      { title: "Precision", desc: "Structured matching without phone chains." },
+      { title: "Global Standards", desc: "Aligned with DGCA, EASA, FAA, and ICAO." },
     ],
     governanceEyebrow: "Governance",
     governanceHeading: "Structured Executive Oversight",
-    governanceCtaLabel: "Read Safety & Verification Standard",
+    governanceCtaLabel: "Safety & Verification",
     governanceDesc:
-      "Accountability spans dedicated executive functions supported by an independent safety compliance line and advisory oversight.",
+      "Executive leadership backed by independent safety compliance and advisory oversight.",
     governanceTiers: [
       "Executive Leadership",
       "Operations",
@@ -461,7 +461,7 @@ export const DEFAULT_SITE_PAGES: SitePagesContent = {
     eyebrow: "For Aviation Operators",
     heading: "Your Crew Bench, Without the Overhead.",
     intro:
-      "Source qualified pilots, senior cabin crew, and aviation specialists through a structured, verified marketplace with transparent match scoring, booking conflict protection, and gateway-ready invoicing.",
+      "Source verified pilots and cabin crew with match scoring, conflict-free scheduling, and structured invoicing.",
     primaryCta: "Register Organisation",
     secondaryCta: "Explore Aircraft Hub",
     modelsEyebrow: "Engagement Models",
@@ -470,13 +470,12 @@ export const DEFAULT_SITE_PAGES: SitePagesContent = {
       {
         eyebrow: "Flexible · Trip-by-Trip",
         title: "On-Demand Crew",
-        summary:
-          "Source verified flight deck and cabin crew strictly when a mission calls for coverage — without expanding permanent headcount.",
+        summary: "Verified crew only when a mission requires cover — zero fixed payroll.",
         points: [
           "Single sectors, ferry flights & positioning legs",
-          "Aircraft deliveries & seasonal demand spikes",
-          "Short-notice illness or AOG crew recovery",
-          "Pay only per confirmed assignment",
+          "Deliveries & seasonal spikes",
+          "Short-notice illness or AOG recovery",
+          "Pay per confirmed assignment",
         ],
         ctaLabel: "Submit a Requirement",
         ctaHref: "/register?role=operator",
@@ -484,13 +483,12 @@ export const DEFAULT_SITE_PAGES: SitePagesContent = {
       {
         eyebrow: "Recurring · Multi-Tail",
         title: "Dedicated Crew Bench",
-        summary:
-          "Build a standing roster of pre-screened, type-rated professionals tailored to your managed tails, jurisdictions, and SOPs.",
+        summary: "A standing roster of type-rated crew tailored to your tails and SOPs.",
         points: [
-          "Saved shortlists across aircraft types & bases",
-          "Multi-user flight department & team permissions",
-          "Continuous credential expiry tracking",
-          "Custom commercial & enterprise agreements",
+          "Saved shortlists by type & base",
+          "Multi-user department permissions",
+          "Automated expiry tracking",
+          "Custom enterprise terms",
         ],
         ctaLabel: "Discuss Enterprise Setup",
         ctaHref: "/contact",
@@ -502,7 +500,7 @@ export const DEFAULT_SITE_PAGES: SitePagesContent = {
     eyebrow: "Aircraft Hub",
     heading: "Aircraft Categories We Staff For",
     intro:
-      "Explore private aviation aircraft classes from agile regional light jets to flagship ultra-long-range cabins — with indicative crew complements and standard verification checklists for both operators and flight crew.",
+      "Explore private jet classes with indicative crew complements and standard verification checklists.",
     primaryCta: "Open Crew Explorer",
     secondaryCta: "Join as Type-Rated Crew",
     showcase: [
@@ -538,9 +536,9 @@ export const DEFAULT_SITE_PAGES: SitePagesContent = {
     explorerEyebrow: "Interactive Guide",
     explorerHeading: "Aircraft & Crew Complement Explorer",
     explorerDesc:
-      "Select an aircraft class and representative airframe to preview typical crew composition, documentation checklists, and ratings required for dispatch.",
+      "Select a class and airframe to preview typical crew complement and dispatch checks.",
     explorerDisclaimer:
-      "Indicative guide only. Final flight-time limitations, augmentation, licence validation, and operational approvals remain the responsibility of the operating certificate holder.",
+      "Indicative guide only. Final flight-time limits, augmentation, and approvals remain with the operator.",
   },
   howItWorks: {
     eyebrow: "How It Works",
@@ -609,73 +607,73 @@ export const DEFAULT_SITE_PAGES: SitePagesContent = {
     safetyEyebrow: "Safety & Verification",
     safetyHeading: "Every Credential Reviewed. Every Action Audited.",
     safetyIntro:
-      "Human-in-the-loop document verification configured across DGCA, EASA, FAA, and ICAO fields. Aestra Jets is a workforce platform — not a regulator, licence issuer, or aircraft operator.",
+      "Human-reviewed document checks aligned with DGCA, EASA, FAA, and ICAO fields. We are a workforce platform — not a regulator or operator.",
     safetySteps: [
       {
         step: "Step 01",
         title: "Private Submission",
-        desc: "Licences, medicals, ratings, and records stay in encrypted private storage — never exposed in public listings.",
+        desc: "Licences and medicals stay in encrypted private storage.",
       },
       {
         step: "Step 02",
         title: "Human Review",
-        desc: "Nothing is auto-verified. Compliance staff review every file, record status, and log an immutable audit trail.",
+        desc: "Compliance staff verify every file with an audit trail.",
       },
       {
         step: "Step 03",
         title: "Expiry Monitoring",
-        desc: "Upcoming expiries surface inside the verification tracker so renewals finish ahead of dispatch.",
+        desc: "Upcoming renewals are flagged ahead of dispatch.",
       },
       {
         step: "Step 04",
         title: "Operator Sign-Off",
-        desc: "Safety gates block expired credentials and conflicts; final operational eligibility always rests with the operator.",
+        desc: "Final operational eligibility always rests with the operator.",
       },
     ],
   },
   careers: {
     eyebrow: "Careers",
-    heading: "Shape the Future of Aviation Workforce",
+    heading: "Join the Team Behind Aestra Jets",
     intro:
-      "We welcome enquiries from aviation compliance specialists, verification analysts, enterprise operations leads, and software engineers who share our commitment to precision and safety.",
+      "Open to expressions of interest across compliance, operations, partnerships, and engineering.",
     functions: [
       {
         title: "Compliance & Verification",
-        desc: "Document review analysts and aviation safety specialists supporting DGCA, EASA, FAA, and ICAO verification workflows.",
+        desc: "Aviation specialists supporting DGCA, EASA, FAA, and ICAO review workflows.",
       },
       {
         title: "Flight Operations",
-        desc: "Dispatch-minded operations leads coordinating operator requirements, urgent replacements, and scheduling standards.",
+        desc: "Operations leads coordinating crew requests, replacements, and scheduling.",
       },
       {
         title: "Enterprise Partnerships",
-        desc: "Relationship managers working directly with charter operators, corporate flight departments, and management companies.",
+        desc: "Account leads working with charter operators and corporate flight departments.",
       },
       {
         title: "Platform Engineering",
-        desc: "Full-stack and security engineers building reliable marketplace, privacy, and payment infrastructure.",
+        desc: "Engineers building marketplace, privacy, and payment infrastructure.",
       },
     ],
-    boxHeading: "Looking for Flight or Cabin Assignments?",
+    boxHeading: "Looking to fly?",
     boxDesc:
-      "Captains, First Officers, and Cabin Crew should register directly through the Aviation Professional Portal to submit qualifications and availability. Corporate candidates may send an expression of interest via our contact form.",
-    primaryCta: "Register as Aviation Professional",
-    secondaryCta: "Submit Expression of Interest",
+      "Pilots and cabin crew should register directly through the crew portal.",
+    primaryCta: "Register as Crew",
+    secondaryCta: "Get in Touch",
   },
   contact: {
-    eyebrow: "Begin the Conversation",
+    eyebrow: "Get in Touch",
     heading: "Connect With Aestra Jets",
     intro:
-      "Whether you are sourcing qualified crew for an upcoming rotation, evaluating enterprise workforce governance, or asking about professional verification, our team will respond via official channels.",
+      "Questions on crew sourcing, enterprise setup, or verification? Reach our team directly.",
     email: "fly@aestrajets.com",
     websiteText: "www.aestrajets.com",
-    responseTime: "Responses within 1 business day",
+    responseTime: "Replies within 1 business day",
     brochureCtaLabel: "Get Brochure",
     brochurePendingNote:
-      "Our updated company brochure PDF is currently being finalised. Submit the form to receive a copy directly at your email.",
+      "Our updated brochure PDF is being finalised. Send the form to receive it by email.",
     submitLabel: "Submit Enquiry",
     sentHeading: "Enquiry Received",
-    sentMessage: "Your message has been logged in our operations inbox. Our team will follow up shortly.",
+    sentMessage: "Logged in our operations inbox. We will reply shortly.",
   },
   faqPage: {
     eyebrow: "Frequently Asked Questions",
