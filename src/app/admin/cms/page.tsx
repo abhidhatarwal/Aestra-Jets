@@ -28,8 +28,7 @@ type HomeSection =
   | "workflow"
   | "trustSplit"
   | "whoWeServe"
-  | "crewSection"
-  | "finalCta";
+  | "crewSection";
 
 const PAGE_TABS: Array<{ key: PageTab; label: string; href: string }> = [
   { key: "home", label: "Home", href: "/" },
@@ -50,7 +49,6 @@ const HOME_SECTIONS: Array<{ key: HomeSection; label: string }> = [
   { key: "trustSplit", label: "Trust Split" },
   { key: "whoWeServe", label: "Who We Serve" },
   { key: "crewSection", label: "Pilots & Crew" },
-  { key: "finalCta", label: "Final CTA" },
 ];
 
 function Field({
@@ -386,20 +384,6 @@ export default function AdminWebsiteCmsPage() {
             </div>
           )}
 
-          {homeSec === "finalCta" && (
-            <div className="aestra-card p-6 space-y-4">
-              <h2 className="font-serif text-2xl text-ivory">Home · Final Call-to-Action Banner</h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <Field label="Eyebrow" value={content.finalCta.eyebrow} onChange={(v) => setContent({ ...content, finalCta: { ...content.finalCta, eyebrow: v } })} />
-                <Field label="Heading" value={content.finalCta.heading} onChange={(v) => setContent({ ...content, finalCta: { ...content.finalCta, heading: v } })} />
-              </div>
-              <Field label="Subtitle" rows={2} value={content.finalCta.subtitle} onChange={(v) => setContent({ ...content, finalCta: { ...content.finalCta, subtitle: v } })} />
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <Field label="Primary Button (links to /contact)" value={content.finalCta.primaryCta} onChange={(v) => setContent({ ...content, finalCta: { ...content.finalCta, primaryCta: v } })} />
-                <Field label="Secondary Button (opens Brochure PDF)" value={content.finalCta.secondaryCta} onChange={(v) => setContent({ ...content, finalCta: { ...content.finalCta, secondaryCta: v } })} />
-              </div>
-            </div>
-          )}
         </div>
       )}
 

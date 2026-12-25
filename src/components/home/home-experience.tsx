@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, ChevronDown, FileText } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, Check, Minus } from "lucide-react";
 import type { HomepageContent } from "@/lib/cms/homepage-schema";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -31,6 +31,33 @@ const QUICK_STEPS = [
     num: "03",
     title: "Book & settle",
     desc: "Conflict-free scheduling and secure invoicing.",
+  },
+];
+
+const PROBLEM_SOLUTION_PAIRS = [
+  {
+    problemTitle: "High fixed staffing costs",
+    problemDesc: "Full-time crew payroll continues during idle seasons.",
+    solutionTitle: "Crew strictly on demand",
+    solutionDesc: "Engage verified professionals only when a mission requires cover.",
+  },
+  {
+    problemTitle: "Slow, informal sourcing",
+    problemDesc: "Phone chains, referrals, and static PDF CVs delay readiness.",
+    solutionTitle: "Structured crew discovery",
+    solutionDesc: "Filter by type rating, hours, region, and live availability.",
+  },
+  {
+    problemTitle: "Last-minute crew shortages",
+    problemDesc: "Illness, AOG recovery, or peak spikes leave tails unstaffed.",
+    solutionTitle: "Faster qualified replacement",
+    solutionDesc: "Shortlist and invite available crew in minutes.",
+  },
+  {
+    problemTitle: "Unstructured compliance checks",
+    problemDesc: "Scattered emails lack expiry alerts and audit history.",
+    solutionTitle: "Human-reviewed verification",
+    solutionDesc: "Private documents, expiry tracking, and clear audit trails.",
   },
 ];
 
@@ -309,29 +336,87 @@ export function HomeExperience({ content: c }: { content: HomepageContent }) {
         </div>
       </section>
 
-      {/* 4. CENTERED CLOSING CTA */}
-      <section className="bg-[#0a1810] border-t border-ivory/[0.06]">
-        <div className="max-w-3xl mx-auto px-5 sm:px-8 py-20 sm:py-28 text-center space-y-6">
-          <h2 className="font-serif text-3xl sm:text-5xl font-light leading-[1.06] tracking-[-0.02em]">
-            {c.finalCta.heading}
-          </h2>
-          <p className="text-sm sm:text-base text-ivory-muted font-light leading-relaxed max-w-lg mx-auto">
-            {c.finalCta.subtitle}
-          </p>
-          <div className="pt-2 flex flex-wrap items-center justify-center gap-3.5">
-            <Link href="/contact" className="aestra-btn-primary">
-              {c.finalCta.primaryCta || "Get in Touch"}
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <a
-              href="/api/brochure"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="aestra-btn-secondary"
+      {/* 4. PROBLEM & SOLUTION */}
+      <section id="problem-solution" className="bg-[#0a1810] border-t border-ivory/[0.06] scroll-mt-16">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24 space-y-10 sm:space-y-12">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={reveal}
+            className="max-w-xl space-y-2.5"
+          >
+            <p className="text-xs font-medium text-gold-metallic tracking-[0.14em] uppercase">
+              Why Aestra Jets
+            </p>
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-light leading-[1.08] tracking-[-0.02em]">
+              The Problem. And Our Solution.
+            </h2>
+          </motion.div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
+            {/* Problem Card */}
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.25 }}
+              variants={reveal}
+              className="rounded-[6px] border border-ivory/[0.08] bg-forest-deep/75 p-6 sm:p-8 flex flex-col gap-5"
             >
-              <FileText className="w-4 h-4" />
-              {c.finalCta.secondaryCta || "Get Brochure"}
-            </a>
+              <div className="flex items-center justify-between border-b border-ivory/[0.08] pb-3.5">
+                <h3 className="font-serif text-2xl font-light text-ivory/90">The Problem</h3>
+                <span className="text-[10px] uppercase tracking-[0.16em] text-ivory-subtle">
+                  Legacy Staffing
+                </span>
+              </div>
+              <ul className="space-y-4">
+                {PROBLEM_SOLUTION_PAIRS.map((item) => (
+                  <li key={item.problemTitle} className="flex items-start gap-3">
+                    <span className="mt-1 h-5 w-5 rounded-full border border-ivory/15 bg-ivory/[0.04] flex items-center justify-center shrink-0">
+                      <Minus className="w-3 h-3 text-ivory-subtle" />
+                    </span>
+                    <div className="space-y-0.5">
+                      <p className="text-sm font-medium text-ivory/90">{item.problemTitle}</p>
+                      <p className="text-xs sm:text-[13px] text-ivory-muted leading-relaxed">
+                        {item.problemDesc}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+
+            {/* Solution Card */}
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.25 }}
+              custom={0.08}
+              variants={reveal}
+              className="rounded-[6px] border border-gold-antique/30 border-t-gold-antique/70 bg-[#0d1f15] p-6 sm:p-8 flex flex-col gap-5"
+            >
+              <div className="flex items-center justify-between border-b border-gold-antique/20 pb-3.5">
+                <h3 className="font-serif text-2xl font-light text-ivory">Our Solution</h3>
+                <span className="text-[10px] uppercase tracking-[0.16em] text-gold-champagne">
+                  Aestra Jets
+                </span>
+              </div>
+              <ul className="space-y-4">
+                {PROBLEM_SOLUTION_PAIRS.map((item) => (
+                  <li key={item.solutionTitle} className="flex items-start gap-3">
+                    <span className="mt-1 h-5 w-5 rounded-full border border-gold-antique/50 bg-gold-antique/12 flex items-center justify-center shrink-0">
+                      <Check className="w-3 h-3 text-gold-champagne stroke-[2.2]" />
+                    </span>
+                    <div className="space-y-0.5">
+                      <p className="text-sm font-medium text-ivory">{item.solutionTitle}</p>
+                      <p className="text-xs sm:text-[13px] text-ivory-muted leading-relaxed">
+                        {item.solutionDesc}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
           </div>
         </div>
       </section>
