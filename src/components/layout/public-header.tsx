@@ -9,7 +9,7 @@ import { AestraLogo } from "@/components/ui/brand-primitives";
 import { cn } from "@/lib/utils";
 
 const DEFAULT_NAV_LINKS = [
-  { href: "/about", label: "About", visible: true },
+  { href: "/about", label: "Our Standards", visible: true },
   { href: "/services", label: "Services", visible: true },
   { href: "/operators", label: "Operators", visible: true },
   { href: "/aircraft", label: "Aircraft", visible: true },
@@ -66,9 +66,13 @@ export function PublicHeader({
     damping: 30,
     restDelta: 0.001,
   });
-  const visibleLinks = (navLinks && navLinks.length > 0 ? navLinks : DEFAULT_NAV_LINKS).filter(
-    (item) => item.visible !== false && item.href !== "/how-it-works"
-  );
+  const visibleLinks = (navLinks && navLinks.length > 0 ? navLinks : DEFAULT_NAV_LINKS)
+    .filter((item) => item.visible !== false && item.href !== "/how-it-works")
+    .map((item) =>
+      item.href === "/about" && item.label === "About"
+        ? { ...item, label: "Our Standards" }
+        : item
+    );
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);

@@ -275,7 +275,7 @@ export interface HomepageContent {
 export const DEFAULT_SITE_PAGES: SitePagesContent = {
   navigation: {
     headerLinks: [
-      { id: "about", label: "About", href: "/about", visible: true },
+      { id: "about", label: "Our Standards", href: "/about", visible: true },
       { id: "services", label: "Services", href: "/services", visible: true },
       { id: "operators", label: "Operators", href: "/operators", visible: true },
       { id: "aircraft", label: "Aircraft", href: "/aircraft", visible: true },
