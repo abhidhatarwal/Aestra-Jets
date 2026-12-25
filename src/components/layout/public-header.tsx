@@ -10,10 +10,17 @@ import { cn } from "@/lib/utils";
 
 const DEFAULT_NAV_LINKS = [
   { href: "/about", label: "Our Standards", visible: true },
-  { href: "/services", label: "Services", visible: true },
-  { href: "/operators", label: "Operators", visible: true },
-  { href: "/aircraft", label: "Aircraft", visible: true },
+  { href: "/services", label: "Capabilities", visible: true },
+  { href: "/operators", label: "Flight Departments", visible: true },
+  { href: "/aircraft", label: "Airframes", visible: true },
 ];
+
+const LEGACY_LABEL_MAP: Record<string, string> = {
+  "/about:About": "Our Standards",
+  "/services:Services": "Capabilities",
+  "/operators:Operators": "Flight Departments",
+  "/aircraft:Aircraft": "Airframes",
+};
 
 interface CurrentUserInfo {
   fullName: string;
@@ -68,11 +75,10 @@ export function PublicHeader({
   });
   const visibleLinks = (navLinks && navLinks.length > 0 ? navLinks : DEFAULT_NAV_LINKS)
     .filter((item) => item.visible !== false && item.href !== "/how-it-works")
-    .map((item) =>
-      item.href === "/about" && item.label === "About"
-        ? { ...item, label: "Our Standards" }
-        : item
-    );
+    .map((item) => {
+      const mapped = LEGACY_LABEL_MAP[`${item.href}:${item.label}`];
+      return mapped ? { ...item, label: mapped } : item;
+    });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);

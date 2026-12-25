@@ -411,7 +411,7 @@ export function HomeExperience({ content: c }: { content: HomepageContent }) {
                   {c.pages.homeCrewSection.ctaLabel}
                 </Link>
                 <Link href="/aircraft" className="aestra-btn-ghost">
-                  Aircraft Hub <ArrowRight className="w-3.5 h-3.5" />
+                  Airframes <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
             </motion.div>

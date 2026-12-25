@@ -276,9 +276,9 @@ export const DEFAULT_SITE_PAGES: SitePagesContent = {
   navigation: {
     headerLinks: [
       { id: "about", label: "Our Standards", href: "/about", visible: true },
-      { id: "services", label: "Services", href: "/services", visible: true },
-      { id: "operators", label: "Operators", href: "/operators", visible: true },
-      { id: "aircraft", label: "Aircraft", href: "/aircraft", visible: true },
+      { id: "services", label: "Capabilities", href: "/services", visible: true },
+      { id: "operators", label: "Flight Departments", href: "/operators", visible: true },
+      { id: "aircraft", label: "Airframes", href: "/aircraft", visible: true },
     ],
     footerCompanyHeading: "Company",
     footerCompanyLinks: [
@@ -462,7 +462,7 @@ export const DEFAULT_SITE_PAGES: SitePagesContent = {
     intro:
       "Source verified pilots and cabin crew with match scoring, conflict-free scheduling, and structured invoicing.",
     primaryCta: "Register Organisation",
-    secondaryCta: "Explore Aircraft Hub",
+    secondaryCta: "Explore Airframes",
     modelsEyebrow: "Engagement Models",
     modelsHeading: "Two Ways to Deploy Verified Crew",
     models: [
