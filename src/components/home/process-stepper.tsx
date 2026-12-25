@@ -63,7 +63,18 @@ export function ProcessStepper({
               {copy.eyebrow}
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-light leading-[1.08] tracking-[-0.02em] text-ivory">
-              {copy.heading}
+              {(() => {
+                const parts = (copy.heading || "").trim().split(/\s+/);
+                if (parts.length <= 2) return copy.heading;
+                return (
+                  <>
+                    {parts.slice(0, -2).join(" ")}{" "}
+                    <span className="italic text-gold-champagne/95 font-light">
+                      {parts.slice(-2).join(" ")}
+                    </span>
+                  </>
+                );
+              })()}
             </h2>
           </div>
           <Link
