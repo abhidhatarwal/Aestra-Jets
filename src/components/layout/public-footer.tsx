@@ -70,9 +70,8 @@ export function PublicFooter({
           </nav>
         </div>
 
-        <div className="mt-5 pt-4 border-t border-ivory/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-ivory-subtle">
+        <div className="mt-5 pt-4 border-t border-ivory/[0.06] text-[11px] text-ivory-subtle">
           <p>{copyright}</p>
-          <p>Workforce platform · We do not operate aircraft or sell flights.</p>
         </div>
       </div>
     </footer>

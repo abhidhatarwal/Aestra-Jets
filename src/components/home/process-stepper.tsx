@@ -52,13 +52,13 @@ export function ProcessStepper({
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 w-[780px] h-[280px] bg-gold-antique/[0.05] rounded-full blur-[110px]"
+        className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 w-[780px] h-[280px] bg-gold-antique/[0.045] rounded-full blur-[110px]"
       />
 
-      <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24 space-y-10 sm:space-y-12">
+      <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24 space-y-8 sm:space-y-10">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div className="space-y-2.5 max-w-xl">
+          <div className="space-y-2 max-w-xl">
             <p className="text-xs font-medium text-gold-metallic tracking-[0.14em] uppercase">
               {copy.eyebrow}
             </p>
@@ -75,32 +75,32 @@ export function ProcessStepper({
           </Link>
         </div>
 
-        {/* Interactive Stepper Row */}
-        <div className="relative">
-          <div
-            aria-hidden="true"
-            className="hidden md:block absolute left-6 right-6 top-0 h-px bg-ivory/10"
-          />
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+        {/* Unified Merged Process Frame */}
+        <SpotlightCard className="rounded-[8px] border border-ivory/[0.08] bg-[#0a1810]">
+          {/* Mobile compact tab strip */}
+          <div className="grid grid-cols-3 border-b border-ivory/[0.08] lg:hidden">
             {steps.map((st, idx) => {
-              const Icon = STEP_ICONS[idx % STEP_ICONS.length];
               const isActive = idx === safeIdx;
               return (
                 <button
                   key={st.num || idx}
                   type="button"
                   onClick={() => setActive(idx)}
-                  onFocus={() => setActive(idx)}
-                  className={`relative text-left rounded-[6px] p-5 sm:p-6 border transition-colors focus:outline-none overflow-hidden ${
-                    isActive
-                      ? "bg-[#0e2116] border-gold-antique/45"
-                      : "bg-[#0a1810] border-ivory/[0.07] hover:border-ivory/20 hover:bg-[#0d1d14]"
+                  className={`relative py-3.5 px-2 text-center transition-colors ${
+                    isActive ? "text-ivory bg-[#0e2116]" : "text-ivory-muted"
                   }`}
                 >
+                  <span
+                    className={`block text-[11px] font-medium tabular-nums ${
+                      isActive ? "text-gold-champagne" : "text-ivory-subtle"
+                    }`}
+                  >
+                    {st.num || String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <span className="block text-[11px] mt-0.5 truncate">{st.title}</span>
                   {isActive && (
                     <motion.span
-                      key={`progress-${safeIdx}-${paused}`}
+                      key={`mob-prog-${safeIdx}-${paused}`}
                       aria-hidden="true"
                       initial={{ scaleX: reduceMotion ? 1 : 0 }}
                       animate={{ scaleX: 1 }}
@@ -108,13 +108,48 @@ export function ProcessStepper({
                         duration: reduceMotion || paused ? 0.25 : AUTO_INTERVAL_MS / 1000,
                         ease: "linear",
                       }}
-                      className="absolute inset-x-0 top-0 h-[2px] origin-left bg-gradient-to-r from-gold-antique via-gold-champagne to-gold-antique"
+                      className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-gold-antique"
                     />
                   )}
+                </button>
+              );
+            })}
+          </div>
 
-                  <div className="flex items-center justify-between mb-4">
+          <div className="grid grid-cols-1 lg:grid-cols-12">
+            {/* Desktop merged left step rail */}
+            <div className="hidden lg:flex lg:col-span-5 flex-col divide-y divide-ivory/[0.07] border-r border-ivory/[0.08]">
+              {steps.map((st, idx) => {
+                const Icon = STEP_ICONS[idx % STEP_ICONS.length];
+                const isActive = idx === safeIdx;
+                return (
+                  <button
+                    key={st.num || idx}
+                    type="button"
+                    onClick={() => setActive(idx)}
+                    onFocus={() => setActive(idx)}
+                    className={`relative flex-1 text-left px-7 py-6 flex items-start gap-4 transition-colors focus:outline-none ${
+                      isActive
+                        ? "bg-[#0e2116]/90"
+                        : "hover:bg-[#0d1d14]/70"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        key={`desk-prog-${safeIdx}-${paused}`}
+                        aria-hidden="true"
+                        initial={{ scaleY: reduceMotion ? 1 : 0 }}
+                        animate={{ scaleY: 1 }}
+                        transition={{
+                          duration: reduceMotion || paused ? 0.25 : AUTO_INTERVAL_MS / 1000,
+                          ease: "linear",
+                        }}
+                        className="absolute left-0 inset-y-0 w-[2px] origin-top bg-gradient-to-b from-gold-antique via-gold-champagne to-gold-antique"
+                      />
+                    )}
+
                     <div
-                      className={`h-9 w-9 rounded-[4px] border flex items-center justify-center transition-colors ${
+                      className={`mt-0.5 h-8 w-8 rounded-[4px] border flex items-center justify-center shrink-0 transition-colors ${
                         isActive
                           ? "border-gold-antique/50 bg-gold-antique/12 text-gold-champagne"
                           : "border-ivory/12 bg-ivory/[0.03] text-ivory-muted"
@@ -122,95 +157,95 @@ export function ProcessStepper({
                     >
                       <Icon className="w-4 h-4 stroke-[1.6]" />
                     </div>
-                    <span
-                      className={`text-xs font-medium tabular-nums transition-colors ${
-                        isActive ? "text-gold-champagne" : "text-ivory-subtle"
-                      }`}
-                    >
-                      {st.num || String(idx + 1).padStart(2, "0")}
-                    </span>
-                  </div>
 
-                  <h3
-                    className={`font-serif text-xl sm:text-2xl font-light transition-colors ${
-                      isActive ? "text-ivory" : "text-ivory/75"
-                    }`}
-                  >
-                    {st.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-ivory-muted leading-relaxed mt-1.5">
-                    {st.desc}
-                  </p>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <h3
+                          className={`font-serif text-xl font-light transition-colors ${
+                            isActive ? "text-ivory" : "text-ivory/75"
+                          }`}
+                        >
+                          {st.title}
+                        </h3>
+                        <span
+                          className={`text-[11px] font-medium tabular-nums shrink-0 ${
+                            isActive ? "text-gold-champagne" : "text-ivory-subtle"
+                          }`}
+                        >
+                          {st.num || String(idx + 1).padStart(2, "0")}
+                        </span>
+                      </div>
+                      <p className="text-xs text-ivory-muted leading-relaxed">
+                        {st.desc}
+                      </p>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
 
-        {/* Animated Stage Detail Preview */}
-        <SpotlightCard className="rounded-[6px] border border-ivory/[0.08] bg-[#0a1810] p-5 sm:p-7">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={current.num || safeIdx}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.35, ease: EASE }}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
-            >
-              <div className="lg:col-span-5 space-y-3">
-                <div className="inline-flex items-center gap-2 text-[11px] font-medium text-gold-champagne tracking-[0.12em] uppercase">
-                  <ActiveIcon className="w-3.5 h-3.5" />
-                  <span>
-                    Step {current.num || String(safeIdx + 1).padStart(2, "0")} · {current.statusLabel}
-                  </span>
-                </div>
-                <h3 className="font-serif text-2xl sm:text-3xl font-light text-ivory leading-snug">
-                  {current.title}
-                </h3>
-                <p className="text-sm text-ivory-muted leading-relaxed">{current.desc}</p>
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-[11px] text-ivory-subtle">
-                  <span className="inline-flex items-center gap-1.5">
-                    <Lock className="w-3 h-3 text-gold-metallic/80" /> Private records
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <FileCheck2 className="w-3 h-3 text-gold-metallic/80" /> Audit logged
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Clock className="w-3 h-3 text-gold-metallic/80" /> Real-time status
-                  </span>
-                </div>
-              </div>
-
-              <div className="lg:col-span-7 divide-y divide-ivory/[0.07] border border-ivory/[0.07] rounded-[6px] bg-[#0b1a12]">
-                {(current.details || []).map((row, rIdx) => (
-                  <motion.div
-                    key={`${safeIdx}-${rIdx}`}
-                    initial={{ opacity: 0, x: 10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{
-                      duration: 0.32,
-                      delay: 0.08 + rIdx * 0.07,
-                      ease: EASE,
-                    }}
-                    className="px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4"
-                  >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <span className="h-5 w-5 rounded-full border border-gold-antique/45 bg-gold-antique/12 flex items-center justify-center shrink-0">
-                        <Check className="w-3 h-3 text-gold-champagne stroke-[2.2]" />
-                      </span>
-                      <span className="text-xs sm:text-sm font-medium text-ivory">
-                        {row.label}
+            {/* Right integrated live preview panel */}
+            <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between bg-[#0b1a12]/60 min-h-[280px]">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={current.num || safeIdx}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.28, ease: EASE }}
+                  className="flex flex-col justify-between gap-7 h-full"
+                >
+                  <div className="space-y-2">
+                    <div className="inline-flex items-center gap-2 text-[11px] font-medium text-gold-champagne tracking-[0.12em] uppercase">
+                      <ActiveIcon className="w-3.5 h-3.5" />
+                      <span>
+                        Step {current.num || String(safeIdx + 1).padStart(2, "0")} · {current.statusLabel}
                       </span>
                     </div>
-                    <span className="text-xs text-ivory-muted pl-8 sm:pl-0 sm:text-right">
-                      {row.value}
+                    <h3 className="font-serif text-2xl sm:text-3xl font-light text-ivory leading-snug">
+                      {current.title}
+                    </h3>
+                    <p className="text-sm text-ivory-muted leading-relaxed max-w-lg lg:hidden">
+                      {current.desc}
+                    </p>
+                  </div>
+
+                  <div className="divide-y divide-ivory/[0.07] border-y border-ivory/[0.07]">
+                    {(current.details || []).map((row, rIdx) => (
+                      <div
+                        key={`${safeIdx}-${rIdx}`}
+                        className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4"
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <span className="h-5 w-5 rounded-full border border-gold-antique/45 bg-gold-antique/12 flex items-center justify-center shrink-0">
+                            <Check className="w-3 h-3 text-gold-champagne stroke-[2.2]" />
+                          </span>
+                          <span className="text-xs sm:text-sm font-medium text-ivory">
+                            {row.label}
+                          </span>
+                        </div>
+                        <span className="text-xs text-ivory-muted pl-8 sm:pl-0 sm:text-right">
+                          {row.value}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] text-ivory-subtle">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Lock className="w-3 h-3 text-gold-metallic/80" /> Private records
                     </span>
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
-          </AnimatePresence>
+                    <span className="inline-flex items-center gap-1.5">
+                      <FileCheck2 className="w-3 h-3 text-gold-metallic/80" /> Audit logged
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Clock className="w-3 h-3 text-gold-metallic/80" /> Real-time status
+                    </span>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
         </SpotlightCard>
       </div>
     </section>

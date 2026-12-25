@@ -131,11 +131,9 @@ export function HomeExperience({ content: c }: { content: HomepageContent }) {
             animate="visible"
             custom={0.04}
             variants={reveal}
-            className="text-xs font-medium text-gold-champagne/90 tracking-[0.18em] uppercase mb-6 inline-flex items-center justify-center gap-3"
+            className="text-xs font-medium text-gold-champagne/90 tracking-[0.18em] uppercase mb-6"
           >
-            <span className="h-px w-6 bg-gold-antique/70" />
             {c.hero.eyebrow}
-            <span className="h-px w-6 bg-gold-antique/70" />
           </motion.p>
 
           <motion.h1
