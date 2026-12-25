@@ -121,33 +121,6 @@ export function PublicHeader({
     ? `${sessionUser.executiveTitle || sessionUser.fullName} (Open Dashboard)`
     : "Sign In";
 
-  const mid = Math.ceil(visibleLinks.length / 2);
-  const leftLinks = visibleLinks.slice(0, mid);
-  const rightLinks = visibleLinks.slice(mid);
-
-  const renderNavLink = (item: { id?: string; label: string; href: string }) => {
-    const active = pathname === item.href;
-    return (
-      <Link
-        key={`${item.href}-${item.label}`}
-        href={item.href}
-        className={cn(
-          "relative py-2 text-[13px] font-medium whitespace-nowrap transition-colors",
-          active ? "text-ivory" : "text-ivory-muted hover:text-ivory"
-        )}
-      >
-        {item.label}
-        {active && (
-          <motion.span
-            layoutId="nav-underline"
-            transition={{ type: "spring", stiffness: 360, damping: 32 }}
-            className="absolute inset-x-0 bottom-0 h-[1.5px] bg-gradient-to-r from-gold-antique/60 via-gold-champagne to-gold-antique/60 rounded-full"
-          />
-        )}
-      </Link>
-    );
-  };
-
   return (
     <header
       className={cn(
@@ -157,50 +130,35 @@ export function PublicHeader({
           : "border-transparent bg-forest-deep/40 backdrop-blur-md"
       )}
     >
-      {/* Desktop: symmetrical centered-emblem header */}
-      <div className="hidden lg:grid max-w-6xl mx-auto px-8 h-[76px] grid-cols-[1fr_auto_1fr] items-center gap-6">
-        <nav aria-label="Primary navigation left" className="flex items-center justify-start gap-8">
-          {leftLinks.map(renderNavLink)}
-        </nav>
-
-        <Link
-          href="/"
-          aria-label="Aestra Jets Home"
-          className="hover:opacity-90 transition-opacity shrink-0 flex items-center justify-center"
-        >
-          <AestraLogo size="sm" showText={false} />
-        </Link>
-
-        <div className="flex items-center justify-end gap-8">
-          <nav aria-label="Primary navigation right" className="flex items-center gap-8">
-            {rightLinks.map(renderNavLink)}
-          </nav>
-
-          <Link
-            href={targetHref}
-            aria-label={targetLabel}
-            title={targetLabel}
-            className={cn(
-              "h-9 w-9 flex items-center justify-center rounded-full border transition-colors shrink-0",
-              sessionUser
-                ? "border-gold-antique bg-gold-antique text-forest-deep font-semibold text-xs hover:bg-gold-champagne"
-                : "border-ivory/20 bg-ivory/[0.04] text-ivory hover:bg-ivory/10 hover:border-ivory/40"
-            )}
-          >
-            {sessionUser ? (
-              <span>{getInitials(sessionUser.fullName)}</span>
-            ) : (
-              <User className="w-4 h-4 stroke-[1.75]" />
-            )}
-          </Link>
-        </div>
-      </div>
-
-      {/* Mobile & Tablet: clean left brand + right profile/menu */}
-      <div className="lg:hidden max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-        <Link href="/" className="hover:opacity-90 transition-opacity min-w-0 max-w-[calc(100%-6.5rem)]">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+        <Link href="/" className="hover:opacity-90 transition-opacity min-w-0 max-w-[calc(100%-6.5rem)] lg:max-w-none lg:shrink-0">
           <AestraLogo size="sm" showText />
         </Link>
+
+        <nav className="hidden lg:flex items-center gap-7">
+          {visibleLinks.map((item) => {
+            const active = pathname === item.href;
+            return (
+              <Link
+                key={`${item.href}-${item.label}`}
+                href={item.href}
+                className={cn(
+                  "relative py-2 text-[13px] font-medium whitespace-nowrap transition-colors",
+                  active ? "text-ivory" : "text-ivory-muted hover:text-ivory"
+                )}
+              >
+                {item.label}
+                {active && (
+                  <motion.span
+                    layoutId="nav-underline"
+                    transition={{ type: "spring", stiffness: 360, damping: 32 }}
+                    className="absolute inset-x-0 bottom-0 h-[1.5px] bg-gradient-to-r from-gold-antique/60 via-gold-champagne to-gold-antique/60 rounded-full"
+                  />
+                )}
+              </Link>
+            );
+          })}
+        </nav>
 
         <div className="flex items-center gap-2.5 shrink-0">
           <Link
@@ -224,7 +182,7 @@ export function PublicHeader({
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="h-9 w-9 flex items-center justify-center text-ivory-muted hover:text-ivory border border-ivory/15 rounded-[4px]"
+            className="lg:hidden h-9 w-9 flex items-center justify-center text-ivory-muted hover:text-ivory border border-ivory/15 rounded-[4px]"
             aria-label="Toggle navigation"
           >
             {open ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}

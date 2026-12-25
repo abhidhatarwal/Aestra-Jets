@@ -23,20 +23,6 @@ const reveal = {
 const GRAIN_DATA_URI =
   "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E\")";
 
-/** Gives the final 2 words of a serif headline a quiet champagne-gold italic accent. */
-function AccentHeadline({ text, words = 2 }: { text: string; words?: number }) {
-  const parts = (text || "").trim().split(/\s+/);
-  if (parts.length <= words) return <>{text}</>;
-  const lead = parts.slice(0, -words).join(" ");
-  const accent = parts.slice(-words).join(" ");
-  return (
-    <>
-      {lead}{" "}
-      <span className="italic text-gold-champagne/95 font-light">{accent}</span>
-    </>
-  );
-}
-
 export function HomeExperience({ content: c }: { content: HomepageContent }) {
   const ps = c.pages.homeProblemSolution;
   const [hoveredPair, setHoveredPair] = useState<number | null>(null);
@@ -157,7 +143,7 @@ export function HomeExperience({ content: c }: { content: HomepageContent }) {
             variants={reveal}
             className="font-serif text-[42px] sm:text-6xl lg:text-[78px] font-light leading-[1.03] tracking-[-0.025em] text-ivory"
           >
-            <AccentHeadline text={c.hero.headline} words={2} />
+            {c.hero.headline}
           </motion.h1>
 
           <motion.p
@@ -226,7 +212,7 @@ export function HomeExperience({ content: c }: { content: HomepageContent }) {
               {ps.eyebrow}
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-light leading-[1.08] tracking-[-0.02em]">
-              <AccentHeadline text={ps.heading} words={2} />
+              {ps.heading}
             </h2>
           </motion.div>
 

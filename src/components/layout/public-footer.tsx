@@ -70,14 +70,7 @@ export function PublicFooter({
           </nav>
         </div>
 
-        <div
-          aria-hidden="true"
-          className="mt-8 sm:mt-10 select-none pointer-events-none text-center font-serif font-light uppercase tracking-[0.2em] text-ivory/[0.045] text-[clamp(2rem,9.2vw,6.75rem)] leading-[0.88] whitespace-nowrap overflow-hidden"
-        >
-          Aestra Jets
-        </div>
-
-        <div className="mt-4 pt-4 border-t border-ivory/[0.06] text-[11px] text-ivory-subtle">
+        <div className="mt-5 pt-4 border-t border-ivory/[0.06] text-[11px] text-ivory-subtle">
           <p>{copyright}</p>
         </div>
       </div>
