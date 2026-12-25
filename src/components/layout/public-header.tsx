@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import { Menu, X, User } from "lucide-react";
 import { AestraLogo } from "@/components/ui/brand-primitives";
 import { cn } from "@/lib/utils";
@@ -55,13 +56,27 @@ export function PublicHeader({
   navLinks?: Array<{ id?: string; label: string; href: string; visible?: boolean }>;
 } = {}) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [sessionUser, setSessionUser] = useState<CurrentUserInfo | null>(
     () => (cachedHeaderUser && Date.now() < cachedHeaderUser.expiresAt ? cachedHeaderUser.user : null)
   );
   const pathname = usePathname();
+  const { scrollYProgress } = useScroll();
+  const progressScale = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001,
+  });
   const visibleLinks = (navLinks && navLinks.length > 0 ? navLinks : DEFAULT_NAV_LINKS).filter(
     (item) => item.visible !== false
   );
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 36);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const hint = readHintCookie();
@@ -98,27 +113,42 @@ export function PublicHeader({
     : "Sign In";
 
   return (
-    <header className="sticky top-0 z-50 border-b border-ivory/[0.06] bg-forest-deep/80 backdrop-blur-xl">
+    <header
+      className={cn(
+        "sticky top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-300",
+        scrolled || open
+          ? "border-ivory/[0.09] bg-[#07140d]/88 backdrop-blur-xl shadow-[0_8px_30px_rgba(0,0,0,0.28)]"
+          : "border-transparent bg-forest-deep/40 backdrop-blur-md"
+      )}
+    >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
         <Link href="/" className="hover:opacity-90 transition-opacity min-w-0 max-w-[calc(100%-6.5rem)] lg:max-w-none lg:shrink-0">
           <AestraLogo size="sm" showText />
         </Link>
 
         <nav className="hidden lg:flex items-center gap-7">
-          {visibleLinks.map((item) => (
-            <Link
-              key={`${item.href}-${item.label}`}
-              href={item.href}
-              className={cn(
-                "text-[13px] font-medium whitespace-nowrap transition-colors",
-                pathname === item.href
-                  ? "text-ivory"
-                  : "text-ivory-muted hover:text-ivory"
-              )}
-            >
-              {item.label}
-            </Link>
-          ))}
+          {visibleLinks.map((item) => {
+            const active = pathname === item.href;
+            return (
+              <Link
+                key={`${item.href}-${item.label}`}
+                href={item.href}
+                className={cn(
+                  "relative py-2 text-[13px] font-medium whitespace-nowrap transition-colors",
+                  active ? "text-ivory" : "text-ivory-muted hover:text-ivory"
+                )}
+              >
+                {item.label}
+                {active && (
+                  <motion.span
+                    layoutId="nav-underline"
+                    transition={{ type: "spring", stiffness: 360, damping: 32 }}
+                    className="absolute inset-x-0 bottom-0 h-[1.5px] bg-gradient-to-r from-gold-antique/60 via-gold-champagne to-gold-antique/60 rounded-full"
+                  />
+                )}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-2.5 shrink-0">
@@ -151,25 +181,40 @@ export function PublicHeader({
         </div>
       </div>
 
-      {open && (
-        <div className="lg:hidden border-t border-ivory/[0.06] bg-forest-deep/95 backdrop-blur-xl px-5 py-5">
-          <nav className="flex flex-col space-y-1">
-            {visibleLinks.map((item) => (
-              <Link
-                key={`${item.href}-${item.label}`}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className={cn(
-                  "text-sm font-medium py-2.5 border-b border-ivory/[0.05] last:border-b-0 transition-colors",
-                  pathname === item.href ? "text-gold-champagne" : "text-ivory-muted hover:text-ivory"
-                )}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-        </div>
-      )}
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:hidden overflow-hidden border-t border-ivory/[0.06] bg-forest-deep/95 backdrop-blur-xl"
+          >
+            <nav className="flex flex-col space-y-1 px-5 py-5">
+              {visibleLinks.map((item) => (
+                <Link
+                  key={`${item.href}-${item.label}`}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className={cn(
+                    "text-sm font-medium py-2.5 border-b border-ivory/[0.05] last:border-b-0 transition-colors",
+                    pathname === item.href ? "text-gold-champagne" : "text-ivory-muted hover:text-ivory"
+                  )}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Whisper-thin 1px gold scroll-progress hairline */}
+      <motion.span
+        aria-hidden="true"
+        style={{ scaleX: progressScale }}
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left bg-gradient-to-r from-gold-antique/30 via-gold-champagne/85 to-gold-antique/30"
+      />
     </header>
   );
 }

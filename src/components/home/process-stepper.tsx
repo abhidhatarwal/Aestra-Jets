@@ -14,6 +14,7 @@ import {
   FileCheck2,
 } from "lucide-react";
 import type { SitePagesContent } from "@/lib/cms/homepage-schema";
+import { SpotlightCard } from "@/components/motion/motion-primitives";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const AUTO_INTERVAL_MS = 4500;
@@ -147,7 +148,7 @@ export function ProcessStepper({
         </div>
 
         {/* Animated Stage Detail Preview */}
-        <div className="rounded-[6px] border border-ivory/[0.08] bg-[#0a1810] p-5 sm:p-7 overflow-hidden">
+        <SpotlightCard className="rounded-[6px] border border-ivory/[0.08] bg-[#0a1810] p-5 sm:p-7">
           <AnimatePresence mode="wait">
             <motion.div
               key={current.num || safeIdx}
@@ -210,7 +211,7 @@ export function ProcessStepper({
               </div>
             </motion.div>
           </AnimatePresence>
-        </div>
+        </SpotlightCard>
       </div>
     </section>
   );

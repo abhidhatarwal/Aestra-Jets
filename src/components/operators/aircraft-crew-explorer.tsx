@@ -3,8 +3,10 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Plane, Users, Clock, ShieldCheck, CheckCircle2 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { SpotlightCard } from "@/components/motion/motion-primitives";
 
 interface AircraftModelSpec {
   id: string;
@@ -316,23 +318,33 @@ export function AircraftCrewExplorer({
               type="button"
               onClick={() => selectCategory(cat.id)}
               className={cn(
-                "px-4 py-3 text-left rounded-[2px] border transition-all",
+                "relative px-4 py-3 text-left rounded-[4px] border transition-colors overflow-hidden",
                 active
-                  ? "border-gold-antique bg-gradient-to-b from-emerald-dark to-forest-rich text-gold-champagne"
+                  ? "border-gold-antique text-gold-champagne"
                   : "border-border-subtle bg-forest-deep text-ivory-muted hover:text-ivory hover:border-gold-antique/45"
               )}
             >
-              <p className="text-[10px] uppercase tracking-[0.18em] text-gold-metallic/80">
-                Class
-              </p>
-              <p className="font-serif text-lg sm:text-xl mt-0.5 leading-tight">{cat.shortLabel}</p>
+              {active && (
+                <motion.span
+                  layoutId="aircraft-class-indicator"
+                  transition={{ type: "spring", stiffness: 360, damping: 32 }}
+                  className="absolute inset-0 bg-gradient-to-b from-emerald-dark to-forest-rich"
+                  aria-hidden="true"
+                />
+              )}
+              <div className="relative z-10">
+                <p className="text-[10px] uppercase tracking-[0.18em] text-gold-metallic/80">
+                  Class
+                </p>
+                <p className="font-serif text-lg sm:text-xl mt-0.5 leading-tight">{cat.shortLabel}</p>
+              </div>
             </button>
           );
         })}
       </div>
 
       {/* Explorer Panel */}
-      <div className="luxury-frame bg-gradient-to-br from-emerald-dark via-forest-rich to-forest-deep p-5 sm:p-8 lg:p-10 space-y-6 sm:space-y-8">
+      <SpotlightCard className="luxury-frame bg-gradient-to-br from-emerald-dark via-forest-rich to-forest-deep p-5 sm:p-8 lg:p-10 space-y-6 sm:space-y-8">
         {/* Model Selector */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border-subtle pb-5">
           <div className="space-y-1">
@@ -342,26 +354,45 @@ export function AircraftCrewExplorer({
             <p className="text-xs sm:text-sm text-ivory-muted">{activeCategory.summary}</p>
           </div>
           <div className="flex flex-wrap gap-2 shrink-0">
-            {activeCategory.models.map((m) => (
-              <button
-                key={m.id}
-                type="button"
-                onClick={() => setModelId(m.id)}
-                className={cn(
-                  "px-3.5 py-2 text-xs rounded-[2px] border transition-colors whitespace-nowrap",
-                  m.id === activeModel.id
-                    ? "border-gold-antique bg-gold-antique text-forest-deep font-semibold"
-                    : "border-border-subtle bg-forest-deep/70 text-ivory-muted hover:text-ivory hover:border-gold-antique/45"
-                )}
-              >
-                {m.name}
-              </button>
-            ))}
+            {activeCategory.models.map((m) => {
+              const isSelected = m.id === activeModel.id;
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => setModelId(m.id)}
+                  className={cn(
+                    "relative px-3.5 py-2 text-xs rounded-[4px] border transition-colors whitespace-nowrap overflow-hidden",
+                    isSelected
+                      ? "border-gold-antique text-forest-deep font-semibold"
+                      : "border-border-subtle bg-forest-deep/70 text-ivory-muted hover:text-ivory hover:border-gold-antique/45"
+                  )}
+                >
+                  {isSelected && (
+                    <motion.span
+                      layoutId="aircraft-model-pill"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 bg-gold-antique"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className="relative z-10">{m.name}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
         {/* Selected Model Breakdown */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={`${activeCategory.id}-${activeModel.id}`}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8"
+          >
           <div className="lg:col-span-6 space-y-5">
             <div>
               <p className="text-[11px] uppercase tracking-[0.18em] text-ivory-subtle">
@@ -481,8 +512,9 @@ export function AircraftCrewExplorer({
               </p>
             </div>
           </div>
-        </div>
-      </div>
+        </motion.div>
+        </AnimatePresence>
+      </SpotlightCard>
     </section>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import { SiteAnalyticsTracker } from "@/components/analytics/site-analytics-tracker";
+import { MotionProvider } from "@/components/motion/motion-provider";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -73,8 +74,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${cormorant.variable} ${inter.variable}`}>
       <body className="min-h-screen bg-forest-deep text-ivory font-sans antialiased selection:bg-gold-antique/30 selection:text-gold-champagne">
-        <SiteAnalyticsTracker />
-        {children}
+        <MotionProvider>
+          <SiteAnalyticsTracker />
+          {children}
+        </MotionProvider>
       </body>
     </html>
   );

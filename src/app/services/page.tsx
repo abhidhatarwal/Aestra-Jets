@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PublicHeader } from "@/components/layout/public-header";
 import { PublicFooter } from "@/components/layout/public-footer";
+import { RevealBlock, SpotlightCard } from "@/components/motion/motion-primitives";
 import { loadHomepageContent } from "@/lib/cms/load-homepage";
 
 export const revalidate = 60;
@@ -52,17 +53,21 @@ export default async function ServicesPage() {
               <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-metallic border-b border-ivory/10 pb-3">
                 {group.title}
               </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6">
-                {group.entries.map(({ svc, idx }) => (
-                  <div key={svc.slug} id={svc.slug} className="space-y-1.5 scroll-mt-24">
-                    <div className="flex items-baseline gap-3">
-                      <span className="text-xs text-ivory-subtle tabular-nums">
-                        {String(idx + 1).padStart(2, "0")}
-                      </span>
-                      <h3 className="text-lg font-medium text-ivory">{svc.title}</h3>
-                    </div>
-                    <p className="text-sm text-ivory-muted leading-relaxed pl-7">{svc.desc}</p>
-                  </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                {group.entries.map(({ svc, idx }, eIdx) => (
+                  <RevealBlock key={svc.slug} delay={Math.min(eIdx * 0.05, 0.25)}>
+                    <SpotlightCard className="h-full rounded-[6px] border border-ivory/[0.07] bg-[#0a1810] p-5 sm:p-6 hover:border-gold-antique/35 transition-colors">
+                      <div id={svc.slug} className="space-y-1.5 scroll-mt-24">
+                        <div className="flex items-baseline gap-3">
+                          <span className="text-xs text-ivory-subtle tabular-nums">
+                            {String(idx + 1).padStart(2, "0")}
+                          </span>
+                          <h3 className="text-lg font-medium text-ivory">{svc.title}</h3>
+                        </div>
+                        <p className="text-sm text-ivory-muted leading-relaxed pl-7">{svc.desc}</p>
+                      </div>
+                    </SpotlightCard>
+                  </RevealBlock>
                 ))}
               </div>
             </section>

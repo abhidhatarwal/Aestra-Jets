@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -51,13 +52,21 @@ export function FaqAccordion({ faqs }: { faqs: FaqItem[] }) {
                 setOpenKey(null);
               }}
               className={cn(
-                "px-3.5 py-1.5 text-[11px] uppercase tracking-[0.14em] rounded-[2px] border transition-colors",
+                "relative px-3.5 py-1.5 text-[11px] uppercase tracking-[0.14em] rounded-[4px] border transition-colors overflow-hidden",
                 active
-                  ? "border-gold-antique bg-gold-antique/15 text-gold-champagne"
+                  ? "border-gold-antique text-gold-champagne"
                   : "border-border-subtle text-ivory-muted hover:text-ivory hover:border-gold-antique/45"
               )}
             >
-              {CATEGORY_LABELS[cat] || cat}
+              {active && (
+                <motion.span
+                  layoutId="faq-category-pill"
+                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  className="absolute inset-0 bg-gold-antique/15"
+                  aria-hidden="true"
+                />
+              )}
+              <span className="relative z-10">{CATEGORY_LABELS[cat] || cat}</span>
             </button>
           );
         })}
@@ -97,11 +106,21 @@ export function FaqAccordion({ faqs }: { faqs: FaqItem[] }) {
                   )}
                 />
               </button>
-              {isOpen && (
-                <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-0 border-t border-border-subtle/60">
-                  <p className="text-sm text-ivory-muted leading-relaxed pt-4">{faq.answer}</p>
-                </div>
-              )}
+              <AnimatePresence initial={false}>
+                {isOpen && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                    className="overflow-hidden border-t border-border-subtle/60"
+                  >
+                    <p className="px-5 sm:px-6 pb-5 sm:pb-6 pt-4 text-sm text-ivory-muted leading-relaxed">
+                      {faq.answer}
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           );
         })}

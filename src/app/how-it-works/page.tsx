@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PublicHeader } from "@/components/layout/public-header";
 import { PublicFooter } from "@/components/layout/public-footer";
+import { RevealBlock } from "@/components/motion/motion-primitives";
 import { loadHomepageContent } from "@/lib/cms/load-homepage";
 
 export const revalidate = 60;
@@ -27,13 +28,13 @@ export default async function HowItWorksPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-8 border-t border-ivory/10 pt-8">
             {c.workflow.steps.map((step, i) => (
-              <div key={step.num || i} className="space-y-2">
+              <RevealBlock key={step.num || i} delay={Math.min(i * 0.05, 0.25)} className="space-y-2">
                 <span className="text-xs font-medium text-gold-metallic tabular-nums">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h2 className="text-lg font-medium text-ivory">{step.title}</h2>
                 <p className="text-sm text-ivory-muted leading-relaxed">{step.desc}</p>
-              </div>
+              </RevealBlock>
             ))}
           </div>
 
@@ -58,11 +59,11 @@ export default async function HowItWorksPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {hw.safetySteps.map((p, idx) => (
-              <div key={idx} className="border-t border-gold-antique/40 pt-4 space-y-1.5">
+              <RevealBlock key={idx} delay={Math.min(idx * 0.06, 0.24)} className="border-t border-gold-antique/40 pt-4 space-y-1.5">
                 <span className="text-xs text-gold-metallic tabular-nums">{p.step}</span>
                 <h3 className="text-base font-medium text-ivory">{p.title}</h3>
                 <p className="text-xs sm:text-sm text-ivory-muted leading-relaxed">{p.desc}</p>
-              </div>
+              </RevealBlock>
             ))}
           </div>
         </section>
