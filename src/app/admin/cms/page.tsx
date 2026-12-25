@@ -326,10 +326,8 @@ export default function AdminWebsiteCmsPage() {
                 {p.homeProblemSolution.pairs.map((pair, i) => (
                   <div key={i} className="border border-border-subtle bg-forest-deep p-4 space-y-3 rounded-[2px]">
                     <p className="text-[10px] uppercase tracking-[0.16em] text-gold-metallic">Row {String(i + 1).padStart(2, "0")}</p>
-                    <Field label="Problem Title" value={pair.problemTitle} onChange={(v) => { const next = [...p.homeProblemSolution.pairs]; next[i] = { ...pair, problemTitle: v }; updatePages({ homeProblemSolution: { ...p.homeProblemSolution, pairs: next } }); }} />
-                    <Field label="Problem Detail" rows={2} value={pair.problemDesc} onChange={(v) => { const next = [...p.homeProblemSolution.pairs]; next[i] = { ...pair, problemDesc: v }; updatePages({ homeProblemSolution: { ...p.homeProblemSolution, pairs: next } }); }} />
-                    <Field label="Solution Title" value={pair.solutionTitle} onChange={(v) => { const next = [...p.homeProblemSolution.pairs]; next[i] = { ...pair, solutionTitle: v }; updatePages({ homeProblemSolution: { ...p.homeProblemSolution, pairs: next } }); }} />
-                    <Field label="Solution Detail" rows={2} value={pair.solutionDesc} onChange={(v) => { const next = [...p.homeProblemSolution.pairs]; next[i] = { ...pair, solutionDesc: v }; updatePages({ homeProblemSolution: { ...p.homeProblemSolution, pairs: next } }); }} />
+                    <Field label="Problem Point" value={pair.problemTitle} onChange={(v) => { const next = [...p.homeProblemSolution.pairs]; next[i] = { ...pair, problemTitle: v }; updatePages({ homeProblemSolution: { ...p.homeProblemSolution, pairs: next } }); }} />
+                    <Field label="Solution Point" value={pair.solutionTitle} onChange={(v) => { const next = [...p.homeProblemSolution.pairs]; next[i] = { ...pair, solutionTitle: v }; updatePages({ homeProblemSolution: { ...p.homeProblemSolution, pairs: next } }); }} />
                   </div>
                 ))}
               </div>

@@ -230,16 +230,13 @@ export function HomeExperience({ content: c }: { content: HomepageContent }) {
               </div>
               <ul className="space-y-4">
                 {ps.pairs.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-3">
-                    <span className="mt-1 h-5 w-5 rounded-full border border-ivory/15 bg-ivory/[0.04] flex items-center justify-center shrink-0">
+                  <li key={idx} className="flex items-center gap-3.5">
+                    <span className="h-5 w-5 rounded-full border border-ivory/15 bg-ivory/[0.04] flex items-center justify-center shrink-0">
                       <Minus className="w-3 h-3 text-ivory-subtle" />
                     </span>
-                    <div className="space-y-0.5">
-                      <p className="text-sm font-medium text-ivory/90">{item.problemTitle}</p>
-                      <p className="text-xs sm:text-[13px] text-ivory-muted leading-relaxed">
-                        {item.problemDesc}
-                      </p>
-                    </div>
+                    <p className="text-sm sm:text-[15px] font-medium text-ivory/90 leading-snug">
+                      {item.problemTitle}
+                    </p>
                   </li>
                 ))}
               </ul>
@@ -262,16 +259,13 @@ export function HomeExperience({ content: c }: { content: HomepageContent }) {
               </div>
               <ul className="space-y-4">
                 {ps.pairs.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-3">
-                    <span className="mt-1 h-5 w-5 rounded-full border border-gold-antique/50 bg-gold-antique/12 flex items-center justify-center shrink-0">
+                  <li key={idx} className="flex items-center gap-3.5">
+                    <span className="h-5 w-5 rounded-full border border-gold-antique/50 bg-gold-antique/12 flex items-center justify-center shrink-0">
                       <Check className="w-3 h-3 text-gold-champagne stroke-[2.2]" />
                     </span>
-                    <div className="space-y-0.5">
-                      <p className="text-sm font-medium text-ivory">{item.solutionTitle}</p>
-                      <p className="text-xs sm:text-[13px] text-ivory-muted leading-relaxed">
-                        {item.solutionDesc}
-                      </p>
-                    </div>
+                    <p className="text-sm sm:text-[15px] font-medium text-ivory leading-snug">
+                      {item.solutionTitle}
+                    </p>
                   </li>
                 ))}
               </ul>
