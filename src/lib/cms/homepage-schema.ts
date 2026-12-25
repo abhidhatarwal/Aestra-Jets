@@ -396,7 +396,7 @@ export const DEFAULT_SITE_PAGES: SitePagesContent = {
   },
   about: {
     eyebrow: "About Aestra Jets",
-    heading: "The Infrastructure Behind Every Exceptional Flight",
+    heading: "Built for Private Aviation Crews.",
     intro:
       "A private aviation workforce platform connecting verified pilots, cabin crew, and specialists with discerning operators.",
     heroImageUrl: "/images/jet-cabin.jpg",
@@ -497,7 +497,7 @@ export const DEFAULT_SITE_PAGES: SitePagesContent = {
   },
   aircraft: {
     eyebrow: "Aircraft Hub",
-    heading: "Aircraft Categories We Staff For",
+    heading: "Aircraft We Staff.",
     intro:
       "Explore private jet classes with indicative crew complements and standard verification checklists.",
     primaryCta: "Open Crew Explorer",
@@ -740,7 +740,7 @@ export const DEFAULT_HOMEPAGE_CONTENT: HomepageContent = {
   },
   services: {
     eyebrow: "Our Services",
-    heading: "A Complete Workforce Ecosystem.",
+    heading: "Crew Services & Verification.",
     ctaLabel: "View All Services",
     items: PLATFORM_SERVICES,
   },
