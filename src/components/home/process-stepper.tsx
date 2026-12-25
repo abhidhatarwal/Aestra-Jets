@@ -84,7 +84,7 @@ export function ProcessStepper() {
   return (
     <section
       id="how"
-      className="relative bg-[#0a1810] border-b border-ivory/[0.06] overflow-hidden scroll-mt-16"
+      className="relative bg-forest-deep border-b border-ivory/[0.06] overflow-hidden scroll-mt-16"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -134,7 +134,7 @@ export function ProcessStepper() {
                   className={`relative text-left rounded-[6px] p-5 sm:p-6 border transition-colors focus:outline-none overflow-hidden ${
                     isActive
                       ? "bg-[#0e2116] border-gold-antique/45"
-                      : "bg-forest-deep/55 border-ivory/[0.07] hover:border-ivory/20 hover:bg-[#0b1b12]"
+                      : "bg-[#0a1810] border-ivory/[0.07] hover:border-ivory/20 hover:bg-[#0d1d14]"
                   }`}
                 >
                   {/* Animated progress sweep on active step */}
@@ -188,7 +188,7 @@ export function ProcessStepper() {
         </div>
 
         {/* Animated Stage Detail Preview */}
-        <div className="rounded-[6px] border border-ivory/[0.08] bg-forest-deep/80 p-5 sm:p-7 overflow-hidden">
+        <div className="rounded-[6px] border border-ivory/[0.08] bg-[#0a1810] p-5 sm:p-7 overflow-hidden">
           <AnimatePresence mode="wait">
             <motion.div
               key={current.num}

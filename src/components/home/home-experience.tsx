@@ -209,7 +209,7 @@ export function HomeExperience({ content: c }: { content: HomepageContent }) {
           <div className="pt-4 border-t border-ivory/10 flex items-center justify-between gap-4 text-[11px] tracking-[0.1em] text-ivory/60">
             <span className="truncate">{c.hero.supportingTagline}</span>
             <a
-              href="#how"
+              href="#problem-solution"
               className="inline-flex items-center gap-1.5 text-ivory/75 hover:text-gold-champagne transition-colors shrink-0"
             >
               <span className="hidden sm:inline uppercase tracking-[0.18em] text-[10px]">
@@ -221,73 +221,8 @@ export function HomeExperience({ content: c }: { content: HomepageContent }) {
         </motion.div>
       </section>
 
-      {/* 2. ANIMATED 3-STEP MISSION PROCESS */}
-      <ProcessStepper />
-
-      {/* 3. BORDERLESS SPLIT — OPERATORS | PILOTS & CABIN CREW */}
-      <section id="crew" className="bg-forest-deep scroll-mt-20">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
-          <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-ivory/10">
-            {/* Operators */}
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.3 }}
-              variants={reveal}
-              className="pb-12 lg:pb-0 lg:pr-14 flex flex-col justify-between gap-7"
-            >
-              <div className="space-y-3">
-                <p className="text-xs font-medium text-gold-metallic">For Operators</p>
-                <h3 className="font-serif text-3xl sm:text-4xl font-light leading-tight">
-                  Crew when you need it.
-                </h3>
-                <p className="text-sm sm:text-base text-ivory-muted font-light leading-relaxed max-w-md">
-                  Verified pilots and cabin crew on demand, without fixed roster overhead.
-                </p>
-              </div>
-              <div className="flex flex-wrap items-center gap-3">
-                <Link href="/register?role=operator" className="aestra-btn-primary">
-                  Register Organisation
-                </Link>
-                <Link href="/operators" className="aestra-btn-ghost">
-                  Explore <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            </motion.div>
-
-            {/* Pilots & Cabin Crew */}
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.3 }}
-              custom={0.08}
-              variants={reveal}
-              className="pt-12 lg:pt-0 lg:pl-14 flex flex-col justify-between gap-7"
-            >
-              <div className="space-y-3">
-                <p className="text-xs font-medium text-gold-metallic">For Pilots &amp; Cabin Crew</p>
-                <h3 className="font-serif text-3xl sm:text-4xl font-light leading-tight">
-                  Fly on your own terms.
-                </h3>
-                <p className="text-sm sm:text-base text-ivory-muted font-light leading-relaxed max-w-md">
-                  One private profile for your licences, ratings, and availability.
-                </p>
-              </div>
-              <div className="flex flex-wrap items-center gap-3">
-                <Link href="/register?role=professional" className="aestra-btn-primary">
-                  {c.pages.homeCrewSection.ctaLabel}
-                </Link>
-                <Link href="/aircraft" className="aestra-btn-ghost">
-                  Aircraft Hub <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. PROBLEM & SOLUTION */}
-      <section id="problem-solution" className="bg-[#0a1810] border-t border-ivory/[0.06] scroll-mt-16">
+      {/* 2. PROBLEM & SOLUTION (WHY) */}
+      <section id="problem-solution" className="bg-[#0a1810] border-b border-ivory/[0.06] scroll-mt-16">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24 space-y-10 sm:space-y-12">
           <motion.div
             initial="hidden"
@@ -366,6 +301,71 @@ export function HomeExperience({ content: c }: { content: HomepageContent }) {
                   </li>
                 ))}
               </ul>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. ANIMATED 3-STEP MISSION PROCESS (HOW) */}
+      <ProcessStepper />
+
+      {/* 4. BORDERLESS SPLIT — OPERATORS | PILOTS & CABIN CREW (GET STARTED) */}
+      <section id="crew" className="bg-[#0a1810] scroll-mt-20">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+          <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-ivory/10">
+            {/* Operators */}
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.3 }}
+              variants={reveal}
+              className="pb-12 lg:pb-0 lg:pr-14 flex flex-col justify-between gap-7"
+            >
+              <div className="space-y-3">
+                <p className="text-xs font-medium text-gold-metallic">For Operators</p>
+                <h3 className="font-serif text-3xl sm:text-4xl font-light leading-tight">
+                  Crew when you need it.
+                </h3>
+                <p className="text-sm sm:text-base text-ivory-muted font-light leading-relaxed max-w-md">
+                  Verified pilots and cabin crew on demand, without fixed roster overhead.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <Link href="/register?role=operator" className="aestra-btn-primary">
+                  Register Organisation
+                </Link>
+                <Link href="/operators" className="aestra-btn-ghost">
+                  Explore <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </motion.div>
+
+            {/* Pilots & Cabin Crew */}
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.3 }}
+              custom={0.08}
+              variants={reveal}
+              className="pt-12 lg:pt-0 lg:pl-14 flex flex-col justify-between gap-7"
+            >
+              <div className="space-y-3">
+                <p className="text-xs font-medium text-gold-metallic">For Pilots &amp; Cabin Crew</p>
+                <h3 className="font-serif text-3xl sm:text-4xl font-light leading-tight">
+                  Fly on your own terms.
+                </h3>
+                <p className="text-sm sm:text-base text-ivory-muted font-light leading-relaxed max-w-md">
+                  One private profile for your licences, ratings, and availability.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <Link href="/register?role=professional" className="aestra-btn-primary">
+                  {c.pages.homeCrewSection.ctaLabel}
+                </Link>
+                <Link href="/aircraft" className="aestra-btn-ghost">
+                  Aircraft Hub <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
             </motion.div>
           </div>
         </div>
