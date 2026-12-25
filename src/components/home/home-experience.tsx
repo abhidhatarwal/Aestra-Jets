@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, ChevronDown, Check, Minus } from "lucide-react";
+import { ArrowRight, ChevronDown, Check, Minus, FileDown } from "lucide-react";
 import type { HomepageContent } from "@/lib/cms/homepage-schema";
 import { ProcessStepper } from "@/components/home/process-stepper";
 
@@ -298,13 +298,22 @@ export function HomeExperience({ content: c }: { content: HomepageContent }) {
                   Verified pilots and cabin crew on demand, without fixed roster overhead.
                 </p>
               </div>
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3 sm:gap-4">
                 <Link href="/register?role=operator" className="aestra-btn-primary">
                   Register Organisation
                 </Link>
                 <Link href="/operators" className="aestra-btn-ghost">
                   Explore <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
+                <a
+                  href="/api/brochure"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track-label="Home Operator Get Brochure"
+                  className="inline-flex items-center gap-1.5 text-xs text-ivory-muted hover:text-gold-champagne transition-colors py-2"
+                >
+                  <FileDown className="w-3.5 h-3.5" /> Get Brochure
+                </a>
               </div>
             </motion.div>
 
