@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { AestraLogo, Eyebrow, GoldDivider } from "@/components/ui/brand-primitives";
+import { AestraLogo } from "@/components/ui/brand-primitives";
 import { X } from "lucide-react";
 
 export default function LoginPage() {
@@ -57,27 +57,31 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen bg-forest-deep flex items-center justify-center p-5">
-      <div className="w-full max-w-md luxury-frame bg-emerald-dark p-8 sm:p-10 relative">
+      <div className="w-full max-w-md bg-[#0c1a12] border border-ivory/[0.09] rounded-[6px] p-7 sm:p-9 relative">
         <Link
           href="/"
           aria-label="Close and return to homepage"
           title="Back to Homepage"
-          className="absolute top-4 right-4 z-10 h-9 w-9 flex items-center justify-center rounded-full border border-border-subtle bg-forest-deep/70 text-ivory-muted hover:text-gold-champagne hover:border-gold-antique/60 transition-colors"
+          className="absolute top-4 right-4 z-10 h-8 w-8 flex items-center justify-center rounded-full border border-ivory/15 text-ivory-muted hover:text-ivory hover:border-ivory/35 transition-colors"
         >
           <X className="w-4 h-4" />
         </Link>
-        <div className="flex flex-col items-center text-center mb-8">
-          <Link href="/">
-            <AestraLogo size="lg" />
+
+        <div className="flex flex-col items-center text-center mb-7">
+          <Link href="/" className="hover:opacity-90 transition-opacity">
+            <AestraLogo size="md" />
           </Link>
-          <Eyebrow className="mt-5">Secure Portal Access</Eyebrow>
-          <h1 className="font-serif text-3xl text-ivory mt-2">Sign In to Aestra Jets</h1>
-          <GoldDivider align="center" className="mt-4" />
+          <h1 className="font-serif text-3xl font-light text-ivory mt-5 tracking-[-0.02em]">
+            Sign in
+          </h1>
+          <p className="text-xs text-ivory-muted mt-1.5">
+            Access your Aestra Jets portal
+          </p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="aestra-label">Email Address</label>
+            <label className="aestra-label">Email address</label>
             <input
               type="email"
               className="aestra-input"
@@ -89,7 +93,17 @@ export default function LoginPage() {
             />
           </div>
           <div>
-            <label className="aestra-label">Password</label>
+            <div className="flex items-center justify-between mb-1.5">
+              <label className="text-[11px] font-medium text-ivory-muted tracking-[0.04em]">
+                Password
+              </label>
+              <Link
+                href="/forgot-password"
+                className="text-[11px] text-ivory-subtle hover:text-gold-champagne transition-colors"
+              >
+                Forgot password?
+              </Link>
+            </div>
             <input
               type="password"
               className="aestra-input"
@@ -102,22 +116,17 @@ export default function LoginPage() {
           </div>
 
           {error && (
-            <p className="text-xs text-red-200 border border-red-800/60 bg-red-950/50 px-3 py-2 rounded-[2px]">
+            <p className="text-xs text-red-200 border border-red-800/60 bg-red-950/40 px-3 py-2 rounded-[4px]">
               {error}
             </p>
           )}
 
           <button type="submit" disabled={loading} className="aestra-btn-primary w-full mt-2">
-            {loading ? "Authenticating..." : "Sign In"}
+            {loading ? "Signing in..." : "Sign in"}
           </button>
-          <div className="text-right">
-            <Link href="/forgot-password" className="text-[11px] text-ivory-muted hover:text-gold-champagne">
-              Forgot password?
-            </Link>
-          </div>
         </form>
 
-        <div className="mt-6 pt-6 border-t border-border-subtle text-center text-xs text-ivory-muted">
+        <div className="mt-6 pt-5 border-t border-ivory/[0.08] text-center text-xs text-ivory-muted">
           New to Aestra Jets?{" "}
           <Link href="/register" className="text-gold-champagne hover:underline">
             Create an account

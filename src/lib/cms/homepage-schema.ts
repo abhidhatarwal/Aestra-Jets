@@ -41,6 +41,32 @@ export interface SitePagesContent {
     heading: string;
     ctaLabel: string;
   };
+  homeProblemSolution: {
+    eyebrow: string;
+    heading: string;
+    problemHeading: string;
+    problemTag: string;
+    solutionHeading: string;
+    solutionTag: string;
+    pairs: Array<{
+      problemTitle: string;
+      problemDesc: string;
+      solutionTitle: string;
+      solutionDesc: string;
+    }>;
+  };
+  homeProcess: {
+    eyebrow: string;
+    heading: string;
+    ctaLabel: string;
+    steps: Array<{
+      num: string;
+      title: string;
+      desc: string;
+      statusLabel: string;
+      details: Array<{ label: string; value: string }>;
+    }>;
+  };
   about: {
     eyebrow: string;
     heading: string;
@@ -294,6 +320,80 @@ export const DEFAULT_SITE_PAGES: SitePagesContent = {
     eyebrow: "Quick Answers",
     heading: "Frequently Asked Questions",
     ctaLabel: "View All FAQs",
+  },
+  homeProblemSolution: {
+    eyebrow: "Why Aestra Jets",
+    heading: "The Problem. And Our Solution.",
+    problemHeading: "The Problem",
+    problemTag: "Legacy Staffing",
+    solutionHeading: "Our Solution",
+    solutionTag: "Aestra Jets",
+    pairs: [
+      {
+        problemTitle: "High fixed staffing costs",
+        problemDesc: "Full-time crew payroll continues during idle seasons.",
+        solutionTitle: "Crew strictly on demand",
+        solutionDesc: "Engage verified professionals only when a mission requires cover.",
+      },
+      {
+        problemTitle: "Slow, informal sourcing",
+        problemDesc: "Phone chains, referrals, and static PDF CVs delay readiness.",
+        solutionTitle: "Structured crew discovery",
+        solutionDesc: "Filter by type rating, hours, region, and live availability.",
+      },
+      {
+        problemTitle: "Last-minute crew shortages",
+        problemDesc: "Illness, AOG recovery, or peak spikes leave tails unstaffed.",
+        solutionTitle: "Faster qualified replacement",
+        solutionDesc: "Shortlist and invite available crew in minutes.",
+      },
+      {
+        problemTitle: "Unstructured compliance checks",
+        problemDesc: "Scattered emails lack expiry alerts and audit history.",
+        solutionTitle: "Human-reviewed verification",
+        solutionDesc: "Private documents, expiry tracking, and clear audit trails.",
+      },
+    ],
+  },
+  homeProcess: {
+    eyebrow: "How It Works",
+    heading: "Three steps to flight readiness.",
+    ctaLabel: "Full process & verification",
+    steps: [
+      {
+        num: "01",
+        title: "Post a mission",
+        desc: "Share aircraft type, dates, and required ratings in minutes.",
+        statusLabel: "Requirement Brief",
+        details: [
+          { label: "Aircraft class", value: "Light · Midsize · Heavy · Ultra-Long" },
+          { label: "Crew position", value: "Captain · First Officer · Cabin Crew" },
+          { label: "Mission window", value: "Dates, base & reporting time locked" },
+        ],
+      },
+      {
+        num: "02",
+        title: "Match verified crew",
+        desc: "Discover professionals whose credentials passed human review.",
+        statusLabel: "Verification Gates",
+        details: [
+          { label: "Licence & rating", value: "Reviewed by compliance staff" },
+          { label: "Medical & recurrent", value: "Validity checked & expiry-tracked" },
+          { label: "Schedule check", value: "Zero overlap with confirmed flights" },
+        ],
+      },
+      {
+        num: "03",
+        title: "Book & settle",
+        desc: "Agree terms, protect schedules, and track invoicing end to end.",
+        statusLabel: "Mission Lifecycle",
+        details: [
+          { label: "Commercial terms", value: "Confirmed inside one booking record" },
+          { label: "Calendar lock", value: "Assigned crew blocked automatically" },
+          { label: "Invoice & audit", value: "Clean trail from dispatch to payout" },
+        ],
+      },
+    ],
   },
   about: {
     eyebrow: "About Aestra Jets",
@@ -736,6 +836,22 @@ function mergePages(raw?: Partial<SitePagesContent>): SitePagesContent {
     homeFaqPreview: {
       ...DEFAULT_SITE_PAGES.homeFaqPreview,
       ...(s.homeFaqPreview || {}),
+    },
+    homeProblemSolution: {
+      ...DEFAULT_SITE_PAGES.homeProblemSolution,
+      ...(s.homeProblemSolution || {}),
+      pairs:
+        Array.isArray(s.homeProblemSolution?.pairs) && s.homeProblemSolution.pairs.length > 0
+          ? s.homeProblemSolution.pairs
+          : DEFAULT_SITE_PAGES.homeProblemSolution.pairs,
+    },
+    homeProcess: {
+      ...DEFAULT_SITE_PAGES.homeProcess,
+      ...(s.homeProcess || {}),
+      steps:
+        Array.isArray(s.homeProcess?.steps) && s.homeProcess.steps.length > 0
+          ? s.homeProcess.steps
+          : DEFAULT_SITE_PAGES.homeProcess.steps,
     },
     about: {
       ...DEFAULT_SITE_PAGES.about,

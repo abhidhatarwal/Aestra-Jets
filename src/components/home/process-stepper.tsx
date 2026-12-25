@@ -13,73 +13,34 @@ import {
   Clock,
   FileCheck2,
 } from "lucide-react";
+import type { SitePagesContent } from "@/lib/cms/homepage-schema";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const AUTO_INTERVAL_MS = 4500;
+const STEP_ICONS = [ClipboardList, ShieldCheck, CalendarCheck2];
 
-interface ProcessStep {
-  num: string;
-  title: string;
-  desc: string;
-  icon: typeof ClipboardList;
-  statusLabel: string;
-  details: Array<{ label: string; value: string; done?: boolean }>;
-}
-
-const STEPS: ProcessStep[] = [
-  {
-    num: "01",
-    title: "Post a mission",
-    desc: "Share aircraft type, dates, and required ratings in minutes.",
-    icon: ClipboardList,
-    statusLabel: "Requirement Brief",
-    details: [
-      { label: "Aircraft class", value: "Light · Midsize · Heavy · Ultra-Long", done: true },
-      { label: "Crew position", value: "Captain · First Officer · Cabin Crew", done: true },
-      { label: "Mission window", value: "Dates, base & reporting time locked", done: true },
-    ],
-  },
-  {
-    num: "02",
-    title: "Match verified crew",
-    desc: "Discover professionals whose credentials passed human review.",
-    icon: ShieldCheck,
-    statusLabel: "Verification Gates",
-    details: [
-      { label: "Licence & rating", value: "Reviewed by compliance staff", done: true },
-      { label: "Medical & recurrent", value: "Validity checked & expiry-tracked", done: true },
-      { label: "Schedule check", value: "Zero overlap with confirmed flights", done: true },
-    ],
-  },
-  {
-    num: "03",
-    title: "Book & settle",
-    desc: "Agree terms, protect schedules, and track invoicing end to end.",
-    icon: CalendarCheck2,
-    statusLabel: "Mission Lifecycle",
-    details: [
-      { label: "Commercial terms", value: "Confirmed inside one booking record", done: true },
-      { label: "Calendar lock", value: "Assigned crew blocked automatically", done: true },
-      { label: "Invoice & audit", value: "Clean trail from dispatch to payout", done: true },
-    ],
-  },
-];
-
-export function ProcessStepper() {
+export function ProcessStepper({
+  copy,
+}: {
+  copy: SitePagesContent["homeProcess"];
+}) {
+  const steps = copy.steps || [];
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    if (paused || reduceMotion) return;
+    if (paused || reduceMotion || steps.length <= 1) return;
     const timer = setInterval(() => {
-      setActive((prev) => (prev + 1) % STEPS.length);
+      setActive((prev) => (prev + 1) % steps.length);
     }, AUTO_INTERVAL_MS);
     return () => clearInterval(timer);
-  }, [paused, reduceMotion]);
+  }, [paused, reduceMotion, steps.length]);
 
-  const current = STEPS[active];
-  const ActiveIcon = current.icon;
+  const safeIdx = active < steps.length ? active : 0;
+  const current = steps[safeIdx];
+  if (!current) return null;
+  const ActiveIcon = STEP_ICONS[safeIdx % STEP_ICONS.length];
 
   return (
     <section
@@ -88,7 +49,6 @@ export function ProcessStepper() {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      {/* Ambient emerald glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 w-[780px] h-[280px] bg-gold-antique/[0.05] rounded-full blur-[110px]"
@@ -99,35 +59,35 @@ export function ProcessStepper() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-2.5 max-w-xl">
             <p className="text-xs font-medium text-gold-metallic tracking-[0.14em] uppercase">
-              How It Works
+              {copy.eyebrow}
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-light leading-[1.08] tracking-[-0.02em] text-ivory">
-              Three steps to flight readiness.
+              {copy.heading}
             </h2>
           </div>
           <Link
             href="/how-it-works"
+            data-track-label="Full process & verification"
             className="inline-flex items-center gap-1.5 text-sm text-gold-champagne hover:text-ivory transition-colors shrink-0"
           >
-            Full process &amp; verification <ArrowUpRight className="w-4 h-4" />
+            {copy.ctaLabel} <ArrowUpRight className="w-4 h-4" />
           </Link>
         </div>
 
         {/* Interactive Stepper Row */}
         <div className="relative">
-          {/* Desktop connecting track */}
           <div
             aria-hidden="true"
             className="hidden md:block absolute left-6 right-6 top-0 h-px bg-ivory/10"
           />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-            {STEPS.map((st, idx) => {
-              const Icon = st.icon;
-              const isActive = idx === active;
+            {steps.map((st, idx) => {
+              const Icon = STEP_ICONS[idx % STEP_ICONS.length];
+              const isActive = idx === safeIdx;
               return (
                 <button
-                  key={st.num}
+                  key={st.num || idx}
                   type="button"
                   onClick={() => setActive(idx)}
                   onFocus={() => setActive(idx)}
@@ -137,10 +97,9 @@ export function ProcessStepper() {
                       : "bg-[#0a1810] border-ivory/[0.07] hover:border-ivory/20 hover:bg-[#0d1d14]"
                   }`}
                 >
-                  {/* Animated progress sweep on active step */}
                   {isActive && (
                     <motion.span
-                      key={`progress-${active}-${paused}`}
+                      key={`progress-${safeIdx}-${paused}`}
                       aria-hidden="true"
                       initial={{ scaleX: reduceMotion ? 1 : 0 }}
                       animate={{ scaleX: 1 }}
@@ -167,7 +126,7 @@ export function ProcessStepper() {
                         isActive ? "text-gold-champagne" : "text-ivory-subtle"
                       }`}
                     >
-                      {st.num}
+                      {st.num || String(idx + 1).padStart(2, "0")}
                     </span>
                   </div>
 
@@ -191,26 +150,25 @@ export function ProcessStepper() {
         <div className="rounded-[6px] border border-ivory/[0.08] bg-[#0a1810] p-5 sm:p-7 overflow-hidden">
           <AnimatePresence mode="wait">
             <motion.div
-              key={current.num}
+              key={current.num || safeIdx}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.35, ease: EASE }}
               className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
             >
-              {/* Left summary */}
               <div className="lg:col-span-5 space-y-3">
                 <div className="inline-flex items-center gap-2 text-[11px] font-medium text-gold-champagne tracking-[0.12em] uppercase">
                   <ActiveIcon className="w-3.5 h-3.5" />
                   <span>
-                    Step {current.num} · {current.statusLabel}
+                    Step {current.num || String(safeIdx + 1).padStart(2, "0")} · {current.statusLabel}
                   </span>
                 </div>
                 <h3 className="font-serif text-2xl sm:text-3xl font-light text-ivory leading-snug">
                   {current.title}
                 </h3>
                 <p className="text-sm text-ivory-muted leading-relaxed">{current.desc}</p>
-                <div className="flex items-center gap-4 pt-1 text-[11px] text-ivory-subtle">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-[11px] text-ivory-subtle">
                   <span className="inline-flex items-center gap-1.5">
                     <Lock className="w-3 h-3 text-gold-metallic/80" /> Private records
                   </span>
@@ -223,11 +181,10 @@ export function ProcessStepper() {
                 </div>
               </div>
 
-              {/* Right animated checklist rows */}
               <div className="lg:col-span-7 divide-y divide-ivory/[0.07] border border-ivory/[0.07] rounded-[6px] bg-[#0b1a12]">
-                {current.details.map((row, rIdx) => (
+                {(current.details || []).map((row, rIdx) => (
                   <motion.div
-                    key={`${current.num}-${row.label}`}
+                    key={`${safeIdx}-${rIdx}`}
                     initial={{ opacity: 0, x: 10 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{
@@ -235,17 +192,17 @@ export function ProcessStepper() {
                       delay: 0.08 + rIdx * 0.07,
                       ease: EASE,
                     }}
-                    className="px-4 sm:px-5 py-3.5 flex items-center justify-between gap-4"
+                    className="px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <span className="h-5 w-5 rounded-full border border-gold-antique/45 bg-gold-antique/12 flex items-center justify-center shrink-0">
                         <Check className="w-3 h-3 text-gold-champagne stroke-[2.2]" />
                       </span>
-                      <span className="text-xs sm:text-sm font-medium text-ivory truncate">
+                      <span className="text-xs sm:text-sm font-medium text-ivory">
                         {row.label}
                       </span>
                     </div>
-                    <span className="text-xs text-ivory-muted text-right shrink-0">
+                    <span className="text-xs text-ivory-muted pl-8 sm:pl-0 sm:text-right">
                       {row.value}
                     </span>
                   </motion.div>

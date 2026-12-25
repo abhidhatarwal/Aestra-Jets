@@ -8,7 +8,7 @@ import {
   mergeHomepageContent,
   type HomepageContent,
 } from "@/lib/cms/homepage-schema";
-import { ExternalLink, Save, Pencil, Trash2, Check, X } from "lucide-react";
+import { ExternalLink, Save, Pencil, Trash2, Check, X, BarChart3 } from "lucide-react";
 import { CmsMenuEditor } from "@/components/admin/cms-menu-editor";
 
 type PageTab =
@@ -25,9 +25,8 @@ type PageTab =
 
 type HomeSection =
   | "hero"
-  | "workflow"
-  | "trustSplit"
-  | "whoWeServe"
+  | "problemSolution"
+  | "process"
   | "crewSection";
 
 const PAGE_TABS: Array<{ key: PageTab; label: string; href: string }> = [
@@ -45,10 +44,9 @@ const PAGE_TABS: Array<{ key: PageTab; label: string; href: string }> = [
 
 const HOME_SECTIONS: Array<{ key: HomeSection; label: string }> = [
   { key: "hero", label: "Hero" },
-  { key: "workflow", label: "Workflow (6)" },
-  { key: "trustSplit", label: "Trust Split" },
-  { key: "whoWeServe", label: "Who We Serve" },
-  { key: "crewSection", label: "Pilots & Crew" },
+  { key: "problemSolution", label: "Problem & Solution" },
+  { key: "process", label: "3-Step Process" },
+  { key: "crewSection", label: "Operators & Crew" },
 ];
 
 function Field({
@@ -237,6 +235,9 @@ export default function AdminWebsiteCmsPage() {
           </div>
         </div>
         <div className="flex flex-wrap gap-2">
+          <Link href="/admin/cms/analytics" className="aestra-btn-secondary !py-2.5">
+            <BarChart3 className="w-4 h-4" /> Website Analytics
+          </Link>
           <button type="button" disabled={saving} onClick={() => saveAll("draft")} className="aestra-btn-secondary !py-2.5">
             Save Draft
           </button>
@@ -298,57 +299,71 @@ export default function AdminWebsiteCmsPage() {
               </div>
               <Field label="Main Headline" value={content.hero.headline} onChange={(v) => setContent({ ...content, hero: { ...content.hero, headline: v } })} />
               <Field label="Subtitle" rows={2} value={content.hero.subtitle} onChange={(v) => setContent({ ...content, hero: { ...content.hero, subtitle: v } })} />
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <Field label="Primary Button" value={content.hero.primaryCta} onChange={(v) => setContent({ ...content, hero: { ...content.hero, primaryCta: v } })} />
                 <Field label="Secondary Button" value={content.hero.secondaryCta} onChange={(v) => setContent({ ...content, hero: { ...content.hero, secondaryCta: v } })} />
-                <Field label="Background Image URL" value={content.hero.imageUrl} onChange={(v) => setContent({ ...content, hero: { ...content.hero, imageUrl: v } })} />
               </div>
+              <p className="text-[11px] text-ivory-subtle">
+                Hero uses the signature emerald-and-gold textured gradient backdrop (no background photo).
+              </p>
             </div>
           )}
 
-          {homeSec === "workflow" && (
+          {homeSec === "problemSolution" && (
             <div className="aestra-card p-6 space-y-5">
-              <h2 className="font-serif text-2xl text-ivory">Home &amp; How It Works · 6-Stage Workflow</h2>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <Field label="Eyebrow" value={content.workflow.eyebrow} onChange={(v) => setContent({ ...content, workflow: { ...content.workflow, eyebrow: v } })} />
-                <Field label="Heading" value={content.workflow.heading} onChange={(v) => setContent({ ...content, workflow: { ...content.workflow, heading: v } })} />
-                <Field label="Button Label" value={content.workflow.ctaLabel} onChange={(v) => setContent({ ...content, workflow: { ...content.workflow, ctaLabel: v } })} />
+              <h2 className="font-serif text-2xl text-ivory">Home · Problem &amp; Solution</h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <Field label="Eyebrow" value={p.homeProblemSolution.eyebrow} onChange={(v) => updatePages({ homeProblemSolution: { ...p.homeProblemSolution, eyebrow: v } })} />
+                <Field label="Section Heading" value={p.homeProblemSolution.heading} onChange={(v) => updatePages({ homeProblemSolution: { ...p.homeProblemSolution, heading: v } })} />
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {content.workflow.steps.map((s, i) => (
-                  <div key={i} className="border border-border-subtle bg-forest-deep p-4 space-y-2 rounded-[2px]">
-                    <Field label={`Stage ${String(i + 1).padStart(2, "0")} Title`} value={s.title} onChange={(v) => { const next = [...content.workflow.steps]; next[i] = { ...s, title: v }; setContent({ ...content, workflow: { ...content.workflow, steps: next } }); }} />
-                    <Field label="Description (How It Works page)" rows={2} value={s.desc} onChange={(v) => { const next = [...content.workflow.steps]; next[i] = { ...s, desc: v }; setContent({ ...content, workflow: { ...content.workflow, steps: next } }); }} />
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <Field label="Problem Column Title" value={p.homeProblemSolution.problemHeading} onChange={(v) => updatePages({ homeProblemSolution: { ...p.homeProblemSolution, problemHeading: v } })} />
+                <Field label="Problem Column Tag" value={p.homeProblemSolution.problemTag} onChange={(v) => updatePages({ homeProblemSolution: { ...p.homeProblemSolution, problemTag: v } })} />
+                <Field label="Solution Column Title" value={p.homeProblemSolution.solutionHeading} onChange={(v) => updatePages({ homeProblemSolution: { ...p.homeProblemSolution, solutionHeading: v } })} />
+                <Field label="Solution Column Tag" value={p.homeProblemSolution.solutionTag} onChange={(v) => updatePages({ homeProblemSolution: { ...p.homeProblemSolution, solutionTag: v } })} />
+              </div>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                {p.homeProblemSolution.pairs.map((pair, i) => (
+                  <div key={i} className="border border-border-subtle bg-forest-deep p-4 space-y-3 rounded-[2px]">
+                    <p className="text-[10px] uppercase tracking-[0.16em] text-gold-metallic">Row {String(i + 1).padStart(2, "0")}</p>
+                    <Field label="Problem Title" value={pair.problemTitle} onChange={(v) => { const next = [...p.homeProblemSolution.pairs]; next[i] = { ...pair, problemTitle: v }; updatePages({ homeProblemSolution: { ...p.homeProblemSolution, pairs: next } }); }} />
+                    <Field label="Problem Detail" rows={2} value={pair.problemDesc} onChange={(v) => { const next = [...p.homeProblemSolution.pairs]; next[i] = { ...pair, problemDesc: v }; updatePages({ homeProblemSolution: { ...p.homeProblemSolution, pairs: next } }); }} />
+                    <Field label="Solution Title" value={pair.solutionTitle} onChange={(v) => { const next = [...p.homeProblemSolution.pairs]; next[i] = { ...pair, solutionTitle: v }; updatePages({ homeProblemSolution: { ...p.homeProblemSolution, pairs: next } }); }} />
+                    <Field label="Solution Detail" rows={2} value={pair.solutionDesc} onChange={(v) => { const next = [...p.homeProblemSolution.pairs]; next[i] = { ...pair, solutionDesc: v }; updatePages({ homeProblemSolution: { ...p.homeProblemSolution, pairs: next } }); }} />
                   </div>
                 ))}
               </div>
             </div>
           )}
 
-          {homeSec === "trustSplit" && (
-            <div className="aestra-card p-6 space-y-4">
-              <h2 className="font-serif text-2xl text-ivory">Home · Trust Split</h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <Field label="Eyebrow" value={content.trustSplit.eyebrow} onChange={(v) => setContent({ ...content, trustSplit: { ...content.trustSplit, eyebrow: v } })} />
-                <Field label="Button Label" value={content.trustSplit.ctaLabel} onChange={(v) => setContent({ ...content, trustSplit: { ...content.trustSplit, ctaLabel: v } })} />
-              </div>
-              <Field label="Heading" value={content.trustSplit.heading} onChange={(v) => setContent({ ...content, trustSplit: { ...content.trustSplit, heading: v } })} />
-              <Field label="Short Body Text" rows={3} value={content.trustSplit.body} onChange={(v) => setContent({ ...content, trustSplit: { ...content.trustSplit, body: v } })} />
-              <Field label="Image URL" value={content.trustSplit.imageUrl} onChange={(v) => setContent({ ...content, trustSplit: { ...content.trustSplit, imageUrl: v } })} />
-            </div>
-          )}
-
-          {homeSec === "whoWeServe" && (
+          {homeSec === "process" && (
             <div className="aestra-card p-6 space-y-5">
-              <h2 className="font-serif text-2xl text-ivory">Home · Who We Serve (6 Categories)</h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <Field label="Eyebrow" value={content.whoWeServe.eyebrow} onChange={(v) => setContent({ ...content, whoWeServe: { ...content.whoWeServe, eyebrow: v } })} />
-                <Field label="Heading" value={content.whoWeServe.heading} onChange={(v) => setContent({ ...content, whoWeServe: { ...content.whoWeServe, heading: v } })} />
+              <h2 className="font-serif text-2xl text-ivory">Home · 3-Step Animated Process</h2>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <Field label="Eyebrow" value={p.homeProcess.eyebrow} onChange={(v) => updatePages({ homeProcess: { ...p.homeProcess, eyebrow: v } })} />
+                <Field label="Heading" value={p.homeProcess.heading} onChange={(v) => updatePages({ homeProcess: { ...p.homeProcess, heading: v } })} />
+                <Field label="CTA Link Label" value={p.homeProcess.ctaLabel} onChange={(v) => updatePages({ homeProcess: { ...p.homeProcess, ctaLabel: v } })} />
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {content.whoWeServe.items.map((item, i) => (
-                  <div key={i} className="border border-border-subtle bg-forest-deep p-4 space-y-2 rounded-[2px]">
-                    <Field label={`Category ${i + 1}`} value={item.title} onChange={(v) => { const next = [...content.whoWeServe.items]; next[i] = { ...item, title: v }; setContent({ ...content, whoWeServe: { ...content.whoWeServe, items: next } }); }} />
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                {p.homeProcess.steps.map((st, i) => (
+                  <div key={i} className="border border-border-subtle bg-forest-deep p-4 space-y-3 rounded-[2px]">
+                    <div className="grid grid-cols-3 gap-2">
+                      <Field label="Num" value={st.num} onChange={(v) => { const next = [...p.homeProcess.steps]; next[i] = { ...st, num: v }; updatePages({ homeProcess: { ...p.homeProcess, steps: next } }); }} />
+                      <div className="col-span-2">
+                        <Field label="Status Pill" value={st.statusLabel} onChange={(v) => { const next = [...p.homeProcess.steps]; next[i] = { ...st, statusLabel: v }; updatePages({ homeProcess: { ...p.homeProcess, steps: next } }); }} />
+                      </div>
+                    </div>
+                    <Field label="Title" value={st.title} onChange={(v) => { const next = [...p.homeProcess.steps]; next[i] = { ...st, title: v }; updatePages({ homeProcess: { ...p.homeProcess, steps: next } }); }} />
+                    <Field label="Description" rows={2} value={st.desc} onChange={(v) => { const next = [...p.homeProcess.steps]; next[i] = { ...st, desc: v }; updatePages({ homeProcess: { ...p.homeProcess, steps: next } }); }} />
+                    <div className="border-t border-border-subtle pt-3 space-y-2">
+                      <p className="text-[10px] uppercase tracking-[0.14em] text-ivory-subtle">Preview Rows</p>
+                      {st.details.map((d, di) => (
+                        <div key={di} className="grid grid-cols-1 gap-1.5 pb-2 border-b border-border-subtle/50 last:border-b-0 last:pb-0">
+                          <input className="aestra-input !text-xs" placeholder="Label" value={d.label} onChange={(e) => { const next = [...p.homeProcess.steps]; const dets = [...st.details]; dets[di] = { ...d, label: e.target.value }; next[i] = { ...st, details: dets }; updatePages({ homeProcess: { ...p.homeProcess, steps: next } }); }} />
+                          <input className="aestra-input !text-xs" placeholder="Value" value={d.value} onChange={(e) => { const next = [...p.homeProcess.steps]; const dets = [...st.details]; dets[di] = { ...d, value: e.target.value }; next[i] = { ...st, details: dets }; updatePages({ homeProcess: { ...p.homeProcess, steps: next } }); }} />
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 ))}
               </div>
@@ -619,6 +634,23 @@ export default function AdminWebsiteCmsPage() {
               <Field label="Eyebrow" value={p.howItWorks.eyebrow} onChange={(v) => updatePages({ howItWorks: { ...p.howItWorks, eyebrow: v } })} />
               <Field label="Primary Button" value={p.howItWorks.primaryCta} onChange={(v) => updatePages({ howItWorks: { ...p.howItWorks, primaryCta: v } })} />
               <Field label="Secondary Button" value={p.howItWorks.secondaryCta} onChange={(v) => updatePages({ howItWorks: { ...p.howItWorks, secondaryCta: v } })} />
+            </div>
+          </div>
+
+          <div className="aestra-card p-6 space-y-5">
+            <h2 className="font-serif text-2xl text-ivory">How It Works · 6-Stage Workflow</h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <Field label="Eyebrow" value={content.workflow.eyebrow} onChange={(v) => setContent({ ...content, workflow: { ...content.workflow, eyebrow: v } })} />
+              <Field label="Heading" value={content.workflow.heading} onChange={(v) => setContent({ ...content, workflow: { ...content.workflow, heading: v } })} />
+              <Field label="Button Label" value={content.workflow.ctaLabel} onChange={(v) => setContent({ ...content, workflow: { ...content.workflow, ctaLabel: v } })} />
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {content.workflow.steps.map((s, i) => (
+                <div key={i} className="border border-border-subtle bg-forest-deep p-4 space-y-2 rounded-[2px]">
+                  <Field label={`Stage ${String(i + 1).padStart(2, "0")} Title`} value={s.title} onChange={(v) => { const next = [...content.workflow.steps]; next[i] = { ...s, title: v }; setContent({ ...content, workflow: { ...content.workflow, steps: next } }); }} />
+                  <Field label="Description" rows={2} value={s.desc} onChange={(v) => { const next = [...content.workflow.steps]; next[i] = { ...s, desc: v }; setContent({ ...content, workflow: { ...content.workflow, steps: next } }); }} />
+                </div>
+              ))}
             </div>
           </div>
 

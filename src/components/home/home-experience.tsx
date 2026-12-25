@@ -17,38 +17,12 @@ const reveal = {
   }),
 };
 
-const PROBLEM_SOLUTION_PAIRS = [
-  {
-    problemTitle: "High fixed staffing costs",
-    problemDesc: "Full-time crew payroll continues during idle seasons.",
-    solutionTitle: "Crew strictly on demand",
-    solutionDesc: "Engage verified professionals only when a mission requires cover.",
-  },
-  {
-    problemTitle: "Slow, informal sourcing",
-    problemDesc: "Phone chains, referrals, and static PDF CVs delay readiness.",
-    solutionTitle: "Structured crew discovery",
-    solutionDesc: "Filter by type rating, hours, region, and live availability.",
-  },
-  {
-    problemTitle: "Last-minute crew shortages",
-    problemDesc: "Illness, AOG recovery, or peak spikes leave tails unstaffed.",
-    solutionTitle: "Faster qualified replacement",
-    solutionDesc: "Shortlist and invite available crew in minutes.",
-  },
-  {
-    problemTitle: "Unstructured compliance checks",
-    problemDesc: "Scattered emails lack expiry alerts and audit history.",
-    solutionTitle: "Human-reviewed verification",
-    solutionDesc: "Private documents, expiry tracking, and clear audit trails.",
-  },
-];
-
 // Ultra-fine monochrome film grain encoded inline (zero network request, crisp on Retina)
 const GRAIN_DATA_URI =
   "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E\")";
 
 export function HomeExperience({ content: c }: { content: HomepageContent }) {
+  const ps = c.pages.homeProblemSolution;
   return (
     <main className="flex-1 bg-forest-deep text-ivory">
       {/* 1. TEXTURED EMERALD & GOLD GRADIENT HERO */}
@@ -232,10 +206,10 @@ export function HomeExperience({ content: c }: { content: HomepageContent }) {
             className="max-w-xl space-y-2.5"
           >
             <p className="text-xs font-medium text-gold-metallic tracking-[0.14em] uppercase">
-              Why Aestra Jets
+              {ps.eyebrow}
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-light leading-[1.08] tracking-[-0.02em]">
-              The Problem. And Our Solution.
+              {ps.heading}
             </h2>
           </motion.div>
 
@@ -249,14 +223,14 @@ export function HomeExperience({ content: c }: { content: HomepageContent }) {
               className="rounded-[6px] border border-ivory/[0.08] bg-forest-deep/75 p-6 sm:p-8 flex flex-col gap-5"
             >
               <div className="flex items-center justify-between border-b border-ivory/[0.08] pb-3.5">
-                <h3 className="font-serif text-2xl font-light text-ivory/90">The Problem</h3>
+                <h3 className="font-serif text-2xl font-light text-ivory/90">{ps.problemHeading}</h3>
                 <span className="text-[10px] uppercase tracking-[0.16em] text-ivory-subtle">
-                  Legacy Staffing
+                  {ps.problemTag}
                 </span>
               </div>
               <ul className="space-y-4">
-                {PROBLEM_SOLUTION_PAIRS.map((item) => (
-                  <li key={item.problemTitle} className="flex items-start gap-3">
+                {ps.pairs.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-3">
                     <span className="mt-1 h-5 w-5 rounded-full border border-ivory/15 bg-ivory/[0.04] flex items-center justify-center shrink-0">
                       <Minus className="w-3 h-3 text-ivory-subtle" />
                     </span>
@@ -281,14 +255,14 @@ export function HomeExperience({ content: c }: { content: HomepageContent }) {
               className="rounded-[6px] border border-gold-antique/30 border-t-gold-antique/70 bg-[#0d1f15] p-6 sm:p-8 flex flex-col gap-5"
             >
               <div className="flex items-center justify-between border-b border-gold-antique/20 pb-3.5">
-                <h3 className="font-serif text-2xl font-light text-ivory">Our Solution</h3>
+                <h3 className="font-serif text-2xl font-light text-ivory">{ps.solutionHeading}</h3>
                 <span className="text-[10px] uppercase tracking-[0.16em] text-gold-champagne">
-                  Aestra Jets
+                  {ps.solutionTag}
                 </span>
               </div>
               <ul className="space-y-4">
-                {PROBLEM_SOLUTION_PAIRS.map((item) => (
-                  <li key={item.solutionTitle} className="flex items-start gap-3">
+                {ps.pairs.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-3">
                     <span className="mt-1 h-5 w-5 rounded-full border border-gold-antique/50 bg-gold-antique/12 flex items-center justify-center shrink-0">
                       <Check className="w-3 h-3 text-gold-champagne stroke-[2.2]" />
                     </span>
@@ -307,7 +281,7 @@ export function HomeExperience({ content: c }: { content: HomepageContent }) {
       </section>
 
       {/* 3. ANIMATED 3-STEP MISSION PROCESS (HOW) */}
-      <ProcessStepper />
+      <ProcessStepper copy={c.pages.homeProcess} />
 
       {/* 4. BORDERLESS SPLIT — OPERATORS | PILOTS & CABIN CREW (GET STARTED) */}
       <section id="crew" className="bg-[#0a1810] scroll-mt-20">

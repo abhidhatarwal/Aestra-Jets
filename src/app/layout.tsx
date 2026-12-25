@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
+import { SiteAnalyticsTracker } from "@/components/analytics/site-analytics-tracker";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -54,7 +55,13 @@ export const metadata: Metadata = {
     description:
       "Private aviation workforce marketplace connecting verified pilots, cabin crew, and aviation specialists with discerning operators.",
     siteName: "Aestra Jets",
-    images: [{ url: "/images/aestra-logo.jpg", width: 1024, height: 1024, alt: "Aestra Jets Logo" }],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Aestra Jets — Connecting Aviation's Finest",
+    description:
+      "On-demand verified pilots, cabin crew, and aviation specialists for private aviation.",
   },
 };
 
@@ -66,6 +73,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${cormorant.variable} ${inter.variable}`}>
       <body className="min-h-screen bg-forest-deep text-ivory font-sans antialiased selection:bg-gold-antique/30 selection:text-gold-champagne">
+        <SiteAnalyticsTracker />
         {children}
       </body>
     </html>
