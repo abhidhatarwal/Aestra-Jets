@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, ChevronDown, Check, Minus } from "lucide-react";
+import { ArrowRight, ChevronDown, Check, Minus } from "lucide-react";
 import type { HomepageContent } from "@/lib/cms/homepage-schema";
+import { ProcessStepper } from "@/components/home/process-stepper";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -15,24 +16,6 @@ const reveal = {
     transition: { duration: 0.7, delay, ease: EASE },
   }),
 };
-
-const QUICK_STEPS = [
-  {
-    num: "01",
-    title: "Post a mission",
-    desc: "Aircraft type, dates, and required ratings.",
-  },
-  {
-    num: "02",
-    title: "Match verified crew",
-    desc: "Human-reviewed licences and medicals only.",
-  },
-  {
-    num: "03",
-    title: "Book & settle",
-    desc: "Conflict-free scheduling and secure invoicing.",
-  },
-];
 
 const PROBLEM_SOLUTION_PAIRS = [
   {
@@ -238,41 +221,8 @@ export function HomeExperience({ content: c }: { content: HomepageContent }) {
         </motion.div>
       </section>
 
-      {/* 2. HOW IT WORKS — 3 CALM LINES */}
-      <section id="how" className="bg-[#0a1810] border-b border-ivory/[0.06] scroll-mt-16">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12">
-            {QUICK_STEPS.map((st, idx) => (
-              <motion.div
-                key={st.num}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.3 }}
-                custom={idx * 0.06}
-                variants={reveal}
-                className="space-y-2.5"
-              >
-                <span className="text-xs font-medium text-gold-metallic tabular-nums">
-                  {st.num}
-                </span>
-                <h2 className="font-serif text-2xl sm:text-[26px] font-light text-ivory">
-                  {st.title}
-                </h2>
-                <p className="text-sm text-ivory-muted leading-relaxed">{st.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-
-          <div className="mt-10 sm:mt-12 pt-6 border-t border-ivory/[0.07] flex justify-start">
-            <Link
-              href="/how-it-works"
-              className="inline-flex items-center gap-1.5 text-sm text-gold-champagne hover:text-ivory transition-colors"
-            >
-              How verification &amp; booking work <ArrowUpRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* 2. ANIMATED 3-STEP MISSION PROCESS */}
+      <ProcessStepper />
 
       {/* 3. BORDERLESS SPLIT — OPERATORS | PILOTS & CABIN CREW */}
       <section id="crew" className="bg-forest-deep scroll-mt-20">
