@@ -22,7 +22,7 @@ export default function ProfessionalPaymentsPage() {
       <div>
         <h1 className="font-serif text-3xl text-ivory">Payments & Earnings</h1>
         <p className="text-xs text-ivory-muted mt-1">
-          Gateway Mode: <span className="text-gold-champagne uppercase tracking-[0.14em]">{mode}</span> — Payouts remain in pending state until live marketplace settlement is configured.
+          Gateway Mode: <span className="text-gold-champagne uppercase tracking-[0.14em]">{mode}</span>. Payouts remain in pending state until live marketplace settlement is configured.
         </p>
       </div>
       <div className="aestra-card overflow-x-auto">

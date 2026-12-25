@@ -110,7 +110,7 @@ export default function ProfessionalAssignmentsPage() {
                 <div>
                   <p className="text-sm text-ivory font-medium">{String(b.booking_reference)} · {String(b.company_name)}</p>
                   <p className="text-xs text-ivory-muted mt-1 tabular-nums">
-                    {formatDate(String(b.start_date))} — {formatDate(String(b.end_date))} · {String(b.reporting_location)} · Payout: {formatCurrency(Number(b.professional_payout_amount || 0), String(b.currency || "USD"))}
+                    {formatDate(String(b.start_date))} to {formatDate(String(b.end_date))} · {String(b.reporting_location)} · Payout: {formatCurrency(Number(b.professional_payout_amount || 0), String(b.currency || "USD"))}
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
@@ -142,7 +142,7 @@ export default function ProfessionalAssignmentsPage() {
                 </div>
                 <h3 className="font-serif text-2xl text-ivory mt-2">{String(r.title)}</h3>
                 <p className="text-xs text-ivory-muted mt-2 tabular-nums">
-                  {String(r.aircraft_manufacturer || "")} {String(r.aircraft_model || "")} · {String(r.assignment_location)} · {formatDate(String(r.start_date))} — {formatDate(String(r.end_date))}
+                  {String(r.aircraft_manufacturer || "")} {String(r.aircraft_model || "")} · {String(r.assignment_location)} · {formatDate(String(r.start_date))} to {formatDate(String(r.end_date))}
                 </p>
                 <p className="text-xs text-ivory-subtle mt-2">
                   Min Hours: {Number(r.min_total_hours || 0)} total / {Number(r.min_pic_hours || 0)} PIC · {String(r.jurisdiction || "Standard ICAO")}

@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Aestra Jets — Connecting Aviation's Finest",
+    name: "Aestra Jets | Connecting Aviation's Finest",
     short_name: "Aestra Jets",
     description:
       "Connecting Aviation's Finest. Private aviation workforce marketplace for verified pilots, cabin crew, and discerning operators worldwide.",

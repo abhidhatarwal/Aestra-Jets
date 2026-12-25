@@ -58,7 +58,7 @@ export const DEFAULT_CMS_SECTIONS: CmsSectionDefault[] = [
     pageSlug: "home",
     title: "Our Vision",
     subtitle:
-      "To become the world's most trusted aviation workforce platform — connecting exceptional aviation professionals with operators across the globe, while redefining how business aviation manages its workforce.",
+      "To become the world's most trusted aviation workforce platform, connecting exceptional aviation professionals with operators across the globe while redefining how business aviation manages its workforce.",
     body: {
       attribution: "Every professional, verified. Every flight, assured.",
     },
@@ -84,7 +84,7 @@ export const DEFAULT_CMS_SECTIONS: CmsSectionDefault[] = [
     body: {
       paragraphs: [
         "Unlike traditional charter brokers or aircraft management companies, Aestra Jets does not operate aircraft or sell flights. We solve one of the industry's most persistent challenges: fast, reliable, compliant access to exceptional crew, precisely when they are needed.",
-        "From single flights and seasonal operations to ferry flights, positioning flights, aircraft deliveries, and emergency crew replacements — operators gain the flexibility of a full crew bench, without the fixed burden of maintaining one.",
+        "From single flights and seasonal operations to ferry flights, positioning flights, aircraft deliveries, and emergency crew replacements, operators gain the flexibility of a full crew bench without the fixed burden of maintaining one.",
         "Every professional undergoes structured document verification and human reviewer sign-off prior to marketplace visibility. Final operational eligibility remains the responsibility of authorised operator personnel.",
       ],
     },
@@ -102,7 +102,7 @@ export const DEFAULT_FAQS = [
     category: "verification",
     question: "How does credential verification work?",
     answer:
-      "Uploaded documents — including licences, medical certificates, aircraft type ratings, recurrent training records, and identity documents — are never automatically marked verified. Each file is reviewed by authorised internal verification staff, recorded with reviewer audit history and expiry tracking, and flagged for renewal before expiration.",
+      "Uploaded documents, including licences, medical certificates, aircraft type ratings, recurrent training records, and identity documents, are never automatically marked verified. Each file is reviewed by authorised internal verification staff, recorded with reviewer audit history and expiry tracking, and flagged for renewal before expiration.",
   },
   {
     category: "verification",
@@ -126,7 +126,7 @@ export const DEFAULT_FAQS = [
     category: "payments",
     question: "How are payments and platform fees handled?",
     answer:
-      "The platform supports modular commercial models (percentage commission, fixed service fee, or enterprise agreements) and dual-gateway payment architecture (Stripe for international and Razorpay for India). Transactions are confirmed exclusively via verified payment provider webhooks — raw card details are never stored on Aestra Jets servers.",
+      "The platform supports modular commercial models (percentage commission, fixed service fee, or enterprise agreements) and dual-gateway payment architecture (Stripe for international and Razorpay for India). Transactions are confirmed exclusively via verified payment provider webhooks; raw card details are never stored on Aestra Jets servers.",
   },
 ];
 

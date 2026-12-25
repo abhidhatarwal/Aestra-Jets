@@ -46,7 +46,7 @@ export default function ProfessionalDocumentsPage() {
     setUploading(false);
     if (!res.ok) setError(out.error || "Upload failed.");
     else {
-      setMessage("Document uploaded securely. Status set to Submitted — awaiting authorised staff review.");
+      setMessage("Document uploaded securely. Status set to Submitted (awaiting authorised staff review).");
       setFile(null);
       setTitle("");
       setExpiryDate("");

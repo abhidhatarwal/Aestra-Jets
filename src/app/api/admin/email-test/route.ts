@@ -27,7 +27,7 @@ export async function POST(req: Request) {
 
     const result = await sendEmail({
       to,
-      subject: "Aestra Jets — Email Delivery Test",
+      subject: "Aestra Jets Email Delivery Test",
       html: renderBrandEmail({
         eyebrow: "System Verification",
         heading: "Domain Email Connected",

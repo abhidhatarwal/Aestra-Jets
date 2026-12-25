@@ -93,7 +93,7 @@ export default function OperatorRequirementsPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="md:col-span-2">
             <label className="aestra-label">Requirement Title *</label>
-            <input required className="aestra-input" placeholder="e.g. Global 7500 Captain — London to Dubai Rotation" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
+            <input required className="aestra-input" placeholder="e.g. Global 7500 Captain, London to Dubai Rotation" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
           </div>
           <div>
             <label className="aestra-label">Category</label>
@@ -167,7 +167,7 @@ export default function OperatorRequirementsPage() {
                   </p>
                 </td>
                 <td className="p-4 text-xs text-ivory-muted">{String(r.aircraft_manufacturer || "")} {String(r.aircraft_model || "")} · {String(r.assignment_location)}</td>
-                <td className="p-4 text-xs text-ivory-muted tabular-nums">{formatDate(String(r.start_date))} — {formatDate(String(r.end_date))}</td>
+                <td className="p-4 text-xs text-ivory-muted tabular-nums">{formatDate(String(r.start_date))} to {formatDate(String(r.end_date))}</td>
                 <td className="p-4 text-ivory tabular-nums">{Number(r.application_count || 0)}</td>
                 <td className="p-4"><StatusBadge status={String(r.status)} /></td>
                 <td className="p-4 text-right">

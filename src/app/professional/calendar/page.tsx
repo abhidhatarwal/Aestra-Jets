@@ -78,7 +78,7 @@ export default function ProfessionalCalendarPage() {
           {blocks.length === 0 ? <p className="text-xs text-ivory-muted">No custom date blocks added.</p> : blocks.map((b) => (
             <div key={String(b.id)} className="border border-border-subtle bg-forest-deep p-4 flex items-center justify-between gap-3 rounded-[2px]">
               <div>
-                <p className="text-sm text-ivory tabular-nums">{formatDate(String(b.start_date))} — {formatDate(String(b.end_date))}</p>
+                <p className="text-sm text-ivory tabular-nums">{formatDate(String(b.start_date))} to {formatDate(String(b.end_date))}</p>
                 <p className="text-xs text-ivory-muted mt-1">{String(b.note || "No note")}</p>
               </div>
               <div className="flex items-center gap-3">
@@ -104,7 +104,7 @@ export default function ProfessionalCalendarPage() {
             <div key={String(b.id)} className="border border-gold-antique/30 bg-forest-deep p-4 flex items-center justify-between gap-3 rounded-[2px]">
               <div>
                 <p className="text-sm text-ivory">{String(b.booking_reference)} · {String(b.reporting_location)}</p>
-                <p className="text-xs text-ivory-muted tabular-nums mt-1">{formatDate(String(b.start_date))} — {formatDate(String(b.end_date))}</p>
+                <p className="text-xs text-ivory-muted tabular-nums mt-1">{formatDate(String(b.start_date))} to {formatDate(String(b.end_date))}</p>
               </div>
               <StatusBadge status={String(b.status)} />
             </div>

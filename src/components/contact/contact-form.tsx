@@ -206,7 +206,7 @@ export function ContactForm({ copy }: { copy: SitePagesContent["contact"] }) {
                 </button>
                 <p className="flex items-center gap-1.5 text-[11px] text-ivory-subtle">
                   <Lock className="w-3 h-3 shrink-0" />
-                  Strictly confidential — no ad trackers, never shared or sold.
+                  Strictly confidential. No ad trackers, never shared or sold.
                 </p>
               </div>
             </form>

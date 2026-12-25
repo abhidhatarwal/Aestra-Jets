@@ -303,7 +303,7 @@ export default function OperatorMarketplacePage() {
       {bookingModal && (
         <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
           <form onSubmit={createBooking} className="w-full max-w-lg luxury-frame bg-emerald-dark p-7 space-y-4">
-            <h3 className="font-serif text-2xl text-ivory">Propose Booking — {bookingModal.fullName}</h3>
+            <h3 className="font-serif text-2xl text-ivory">Propose Booking: {bookingModal.fullName}</h3>
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="aestra-label">Start Date</label>

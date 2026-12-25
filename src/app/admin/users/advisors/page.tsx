@@ -243,7 +243,7 @@ export default function AdvisoryBoardPage() {
 
   async function copyCredentials() {
     if (!issued) return;
-    const text = `Aestra Jets — Advisory Board (${issued.title})\nEmail: ${issued.email}\nTemporary Password: ${issued.tempPassword}\nLogin: https://www.aestrajets.com/login\n(On first login you will create your own password and complete your profile.)`;
+    const text = `Aestra Jets Advisory Board (${issued.title})\nEmail: ${issued.email}\nTemporary Password: ${issued.tempPassword}\nLogin: https://www.aestrajets.com/login\n(On first login you will create your own password and complete your profile.)`;
     await navigator.clipboard.writeText(text);
     setCopied(true);
     setTimeout(() => setCopied(false), 2500);

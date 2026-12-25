@@ -83,7 +83,7 @@ export async function GET(
     }
     if (!fs.existsSync(absPath)) {
       return NextResponse.json(
-        { error: "Development seed metadata record — no binary file stored locally." },
+        { error: "Development seed metadata record. No binary file stored locally." },
         { status: 404 }
       );
     }

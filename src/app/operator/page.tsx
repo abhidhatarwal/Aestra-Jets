@@ -139,7 +139,7 @@ export default async function OperatorOverviewPage() {
                     {String(b.booking_reference)} · {((b.professional_profiles as { users?: { full_name?: string } } | null)?.users?.full_name) || "Crew"}
                   </p>
                   <p className="text-xs text-ivory-muted mt-1 tabular-nums">
-                    {formatDate(String(b.start_date))} — {formatDate(String(b.end_date))} · {String(b.reporting_location)}
+                    {formatDate(String(b.start_date))} to {formatDate(String(b.end_date))} · {String(b.reporting_location)}
                   </p>
                 </div>
                 <StatusBadge status={String(b.status)} />

@@ -28,7 +28,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.aestrajets.com"),
   title: {
-    default: "Aestra Jets — Connecting Aviation's Finest",
+    default: "Aestra Jets | Connecting Aviation's Finest",
     template: "%s | Aestra Jets",
   },
   description:
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     statusBarStyle: "black-translucent",
   },
   openGraph: {
-    title: "Aestra Jets — Connecting Aviation's Finest",
+    title: "Aestra Jets | Connecting Aviation's Finest",
     description:
       "Private aviation workforce marketplace connecting verified pilots, cabin crew, and aviation specialists with discerning operators.",
     siteName: "Aestra Jets",
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aestra Jets — Connecting Aviation's Finest",
+    title: "Aestra Jets | Connecting Aviation's Finest",
     description:
       "On-demand verified pilots, cabin crew, and aviation specialists for private aviation.",
   },

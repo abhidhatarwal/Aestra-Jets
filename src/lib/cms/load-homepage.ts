@@ -14,6 +14,23 @@ export function invalidateHomepageCache(): void {
   publishedCache = null;
 }
 
+function stripEmDashes<T>(val: T): T {
+  if (typeof val === "string") {
+    return val.replace(/\s+—\s+/g, ", ").replace(/—/g, "-") as T;
+  }
+  if (Array.isArray(val)) {
+    return val.map((item) => stripEmDashes(item)) as T;
+  }
+  if (val && typeof val === "object") {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(val as Record<string, unknown>)) {
+      out[k] = stripEmDashes(v);
+    }
+    return out as T;
+  }
+  return val;
+}
+
 export async function loadHomepageContent(includeDraft = false): Promise<HomepageContent> {
   if (!includeDraft && publishedCache && Date.now() < publishedCache.expiresAt) {
     return publishedCache.content;
@@ -27,9 +44,10 @@ export async function loadHomepageContent(includeDraft = false): Promise<Homepag
         .eq("section_key", "homepage_full");
       if (!includeDraft) query = query.eq("status", "published");
       const { data } = await query.maybeSingle();
-      const content = data?.body_json
+      const raw = data?.body_json
         ? mergeHomepageContent(data.body_json)
         : DEFAULT_HOMEPAGE_CONTENT;
+      const content = includeDraft ? raw : stripEmDashes(raw);
       if (!includeDraft) {
         publishedCache = { content, expiresAt: Date.now() + HOMEPAGE_CACHE_TTL_MS };
       }
@@ -41,9 +59,10 @@ export async function loadHomepageContent(includeDraft = false): Promise<Homepag
       ? (db.prepare("SELECT body_json FROM website_content WHERE section_key = 'homepage_full' LIMIT 1").get() as { body_json: string } | undefined)
       : (db.prepare("SELECT body_json FROM website_content WHERE section_key = 'homepage_full' AND status = 'published' LIMIT 1").get() as { body_json: string } | undefined);
 
-    const content = row?.body_json
+    const raw = row?.body_json
       ? mergeHomepageContent(safeJsonParse(row.body_json, {}))
       : DEFAULT_HOMEPAGE_CONTENT;
+    const content = includeDraft ? raw : stripEmDashes(raw);
     if (!includeDraft) {
       publishedCache = { content, expiresAt: Date.now() + HOMEPAGE_CACHE_TTL_MS };
     }

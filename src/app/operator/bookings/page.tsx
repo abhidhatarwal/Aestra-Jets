@@ -75,7 +75,7 @@ export default function OperatorBookingsPage() {
                   </p>
                   <h2 className="font-serif text-2xl text-ivory mt-1">{String(b.professional_name)}</h2>
                   <p className="text-xs text-ivory-muted mt-1 tabular-nums">
-                    {formatDate(String(b.start_date))} — {formatDate(String(b.end_date))} · {String(b.reporting_location)}
+                    {formatDate(String(b.start_date))} to {formatDate(String(b.end_date))} · {String(b.reporting_location)}
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">

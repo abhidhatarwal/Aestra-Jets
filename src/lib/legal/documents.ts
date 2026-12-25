@@ -234,8 +234,8 @@ export const LEGAL_DOCUMENTS: Record<string, LegalDocument> = {
           "Aestra Jets uses strictly necessary, first-party HTTP-only cookies to operate core security and authentication features:",
         ],
         bullets: [
-          "aestra_session — Encrypted, HTTP-only, SameSite=Lax signed session token (HTTPS Secure in production) used solely to verify your signed-in identity and enforce role-based access control across portals.",
-          "Routing & Security Headers — Technical request headers protecting portal endpoints against unauthorised cross-site access.",
+          "aestra_session: Encrypted, HTTP-only, SameSite=Lax signed session token (HTTPS Secure in production) used solely to verify your signed-in identity and enforce role-based access control across portals.",
+          "Routing & Security Headers: Technical request headers protecting portal endpoints against unauthorised cross-site access.",
         ],
       },
       {
@@ -364,7 +364,7 @@ export const LEGAL_DOCUMENTS: Record<string, LegalDocument> = {
       {
         heading: "5. Professional Conduct & Confidentiality",
         paragraphs: [
-          "Business aviation demands strict discretion. Professionals agree to protect aircraft owners', passengers', and Operators' privacy — including flight schedules, passenger identities, itineraries, tail numbers, and operational briefings — and refrain from posting confidential mission details on social media or public channels.",
+          "Business aviation demands strict discretion. Professionals agree to protect aircraft owners', passengers', and Operators' privacy (including flight schedules, passenger identities, itineraries, tail numbers, and operational briefings) and refrain from posting confidential mission details on social media or public channels.",
         ],
       },
       {
@@ -401,7 +401,7 @@ export const LEGAL_DOCUMENTS: Record<string, LegalDocument> = {
         heading: "1. Transparent Pricing & Transaction Confirmation",
         paragraphs: [
           "All crew assignment rates, platform service fees, applicable taxes, and currency amounts (such as INR, USD, EUR, AED, or GBP) are displayed clearly before any booking is confirmed.",
-          "Payments are processed through authorised third-party payment providers (such as Razorpay or Stripe where enabled). Aestra Jets marks a payment successful exclusively upon verified server-side webhook confirmation — never on frontend redirects alone.",
+          "Payments are processed through authorised third-party payment providers (such as Razorpay or Stripe where enabled). Aestra Jets marks a payment successful exclusively upon verified server-side webhook confirmation, never on frontend redirects alone.",
         ],
       },
       {
@@ -431,7 +431,7 @@ export const LEGAL_DOCUMENTS: Record<string, LegalDocument> = {
       {
         heading: "5. Force Majeure & Aviation Disruptions",
         paragraphs: [
-          "Where a flight is cancelled or grounded due to extraordinary circumstances beyond either party's reasonable control — including severe weather, ATC/airspace closures, sudden government restrictions, or unexpected aircraft AOG mechanical grounding — un-flown days and non-incurred positioning expenses are reconciled fairly according to documented commercial terms between the parties.",
+          "Where a flight is cancelled or grounded due to extraordinary circumstances beyond either party's reasonable control (including severe weather, ATC/airspace closures, sudden government restrictions, or unexpected aircraft AOG mechanical grounding), un-flown days and non-incurred positioning expenses are reconciled fairly according to documented commercial terms between the parties.",
         ],
       },
       {

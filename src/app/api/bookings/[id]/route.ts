@@ -102,7 +102,7 @@ export async function PATCH(req: Request, context: { params: Promise<{ id: strin
         is_test_mode: true,
       });
       if (profUserId) {
-        await createNotification({ userId: profUserId, category: "payment", title: "Assignment Completed — Payout Pending", message: `${booking.booking_reference} completed. Payout queued pending gateway setup.`, linkUrl: "/professional/payments" });
+        await createNotification({ userId: profUserId, category: "payment", title: "Assignment Completed (Payout Pending)", message: `${booking.booking_reference} completed. Payout queued pending gateway setup.`, linkUrl: "/professional/payments" });
       }
       await logAudit({ actorUserId: user.id, action: "booking.completed", entityType: "booking", entityId: id });
       return NextResponse.json({ ok: true, status: "completed" });

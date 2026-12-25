@@ -469,7 +469,7 @@ export const DEFAULT_SITE_PAGES: SitePagesContent = {
       {
         eyebrow: "Flexible · Trip-by-Trip",
         title: "On-Demand Crew",
-        summary: "Verified crew only when a mission requires cover — zero fixed payroll.",
+        summary: "Verified crew only when a mission requires cover. Zero fixed payroll.",
         points: [
           "Single sectors, ferry flights & positioning legs",
           "Deliveries & seasonal spikes",
@@ -578,12 +578,12 @@ export const DEFAULT_SITE_PAGES: SitePagesContent = {
     crewTrack: {
       eyebrow: "Professional Portal",
       title: "One Discreet Dossier. Complete Control.",
-      desc: "Maintain verified aviation credentials, manage document expiry dates, and respond to flexible missions on your schedule — without exposing sensitive personal data publicly.",
+      desc: "Maintain verified aviation credentials, manage document expiry dates, and respond to flexible missions on your schedule without exposing sensitive personal data publicly.",
       cards: [
         {
           label: "Privacy First",
           title: "Masked Public Listings",
-          detail: "Licence numbers, passports, and medical certificates live inside private encrypted storage — never exposed in public search.",
+          detail: "Licence numbers, passports, and medical certificates stay in private encrypted storage and are never exposed in public search.",
         },
         {
           label: "Expiry Tracking",
@@ -606,7 +606,7 @@ export const DEFAULT_SITE_PAGES: SitePagesContent = {
     safetyEyebrow: "Safety & Verification",
     safetyHeading: "Every Credential Reviewed. Every Action Audited.",
     safetyIntro:
-      "Human-reviewed document checks aligned with DGCA, EASA, FAA, and ICAO fields. We are a workforce platform — not a regulator or operator.",
+      "Human-reviewed document checks aligned with DGCA, EASA, FAA, and ICAO fields. We are a workforce platform, not a regulator or operator.",
     safetySteps: [
       {
         step: "Step 01",
@@ -686,7 +686,7 @@ export const DEFAULT_HOMEPAGE_CONTENT: HomepageContent = {
     supportingTagline: "Verified pilots. Verified crew. Global standards.",
     headline: "On-demand crew for private aviation.",
     subtitle:
-      "Hire verified captains, first officers, and cabin crew — or find flexible contract rotations.",
+      "Hire verified captains, first officers, and cabin crew, or find flexible contract rotations.",
     quote: "",
     primaryCta: "Hire Crew",
     secondaryCta: "Join as Crew",
@@ -770,7 +770,7 @@ export const DEFAULT_HOMEPAGE_CONTENT: HomepageContent = {
   vision: {
     eyebrow: "Our Vision",
     statement:
-      "To become the world's most trusted aviation workforce platform — connecting exceptional aviation professionals with operators across the globe, while redefining how business aviation manages its workforce.",
+      "To become the world's most trusted aviation workforce platform, connecting exceptional aviation professionals with operators across the globe while redefining how business aviation manages its workforce.",
     attribution: "Every professional, verified. Every flight, assured.",
   },
   finalCta: {

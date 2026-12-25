@@ -188,7 +188,7 @@ export default function AdminCmsAnalyticsPage() {
             Website Analytics
           </h1>
           <p className="text-xs text-ivory-muted mt-2 max-w-2xl">
-            Anonymous, cookie-free insights across public pages — traffic sources, reading depth,
+            Anonymous, cookie-free insights across public pages covering traffic sources, reading depth,
             time spent, visitor interests, CTA clicks, and navigation journeys. No IP addresses or
             personal identifiers are stored.
           </p>

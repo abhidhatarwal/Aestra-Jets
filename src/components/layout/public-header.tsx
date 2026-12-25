@@ -108,7 +108,7 @@ export function PublicHeader({
       : dashboardFor(sessionUser.primaryRole)
     : "/login";
   const targetLabel = sessionUser
-    ? `${sessionUser.executiveTitle || sessionUser.fullName} — Open Dashboard`
+    ? `${sessionUser.executiveTitle || sessionUser.fullName} (Open Dashboard)`
     : "Sign In";
 
   return (

@@ -390,7 +390,7 @@ export default function AdminTeamPage() {
             {/* Level 5: External Marketplace Sign-Ups */}
             <div className="mt-10 pt-8 border-t border-border-subtle">
               <p className="text-[10px] uppercase tracking-[0.22em] text-gold-metallic text-center mb-5">
-                Level 5 — External Marketplace Accounts
+                Level 5: External Marketplace Accounts
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div className="aestra-card p-6 flex items-center justify-between gap-4">
