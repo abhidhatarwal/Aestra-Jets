@@ -684,9 +684,9 @@ export const DEFAULT_HOMEPAGE_CONTENT: HomepageContent = {
   hero: {
     eyebrow: "Private Aviation Workforce",
     supportingTagline: "Verified pilots. Verified crew. Global standards.",
-    headline: "On-demand crew for private aviation.",
+    headline: "Redefining Aviation Workforce.",
     subtitle:
-      "Hire verified captains, first officers, and cabin crew, or find flexible contract rotations.",
+      "Verified pilots, cabin crew, and specialists for discerning flight departments worldwide.",
     quote: "",
     primaryCta: "Hire Crew",
     secondaryCta: "Join as Crew",
