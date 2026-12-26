@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, FileText } from "lucide-react";
@@ -6,6 +7,12 @@ import { PublicFooter } from "@/components/layout/public-footer";
 import { loadHomepageContent } from "@/lib/cms/load-homepage";
 
 export const revalidate = 60;
+
+export const metadata: Metadata = {
+  title: "Our Standards",
+  description:
+    "Safety first, absolute discretion, and human-reviewed credential standards built for private aviation crews and flight departments.",
+};
 
 export default async function AboutPage() {
   const c = await loadHomepageContent(false);

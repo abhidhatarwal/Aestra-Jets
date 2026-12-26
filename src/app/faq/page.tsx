@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { PublicHeader } from "@/components/layout/public-header";
 import { PublicFooter } from "@/components/layout/public-footer";
 import { FaqAccordion, type FaqItem } from "@/components/faq/faq-accordion";
@@ -6,6 +7,12 @@ import { DEFAULT_FAQS } from "@/lib/cms/defaults";
 import { loadHomepageContent } from "@/lib/cms/load-homepage";
 
 export const revalidate = 60;
+
+export const metadata: Metadata = {
+  title: "FAQ",
+  description:
+    "Answers on crew verification, operator onboarding, pilot and cabin crew profiles, scheduling, and payments.",
+};
 
 export default async function FaqPage() {
   const c = await loadHomepageContent(false);

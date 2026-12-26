@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PublicHeader } from "@/components/layout/public-header";
@@ -5,6 +6,12 @@ import { PublicFooter } from "@/components/layout/public-footer";
 import { loadHomepageContent } from "@/lib/cms/load-homepage";
 
 export const revalidate = 60;
+
+export const metadata: Metadata = {
+  title: "Careers",
+  description:
+    "Corporate expressions of interest across compliance, operations, enterprise partnerships, and engineering at Aestra Jets.",
+};
 
 export default async function CareersPage() {
   const c = await loadHomepageContent(false);

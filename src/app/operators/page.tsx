@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check, FileDown } from "lucide-react";
 import { PublicHeader } from "@/components/layout/public-header";
@@ -5,6 +6,12 @@ import { PublicFooter } from "@/components/layout/public-footer";
 import { loadHomepageContent } from "@/lib/cms/load-homepage";
 
 export const revalidate = 60;
+
+export const metadata: Metadata = {
+  title: "Flight Departments",
+  description:
+    "On-demand verified pilots and cabin crew or dedicated multi-tail crew benches for private aircraft owners, charter operators, and flight departments.",
+};
 
 export default async function OperatorsInfoPage() {
   const c = await loadHomepageContent(false);

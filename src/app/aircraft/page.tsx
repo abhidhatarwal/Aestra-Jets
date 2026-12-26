@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -7,6 +8,12 @@ import { AircraftCrewExplorer } from "@/components/operators/aircraft-crew-explo
 import { loadHomepageContent } from "@/lib/cms/load-homepage";
 
 export const revalidate = 60;
+
+export const metadata: Metadata = {
+  title: "Airframes",
+  description:
+    "Explore light, midsize, heavy, and ultra-long-range private jet classes with typical crew complements, ratings, and verification checks.",
+};
 
 export default async function AircraftPage() {
   const c = await loadHomepageContent(false);

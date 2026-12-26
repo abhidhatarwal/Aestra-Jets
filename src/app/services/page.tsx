@@ -1,9 +1,16 @@
+import type { Metadata } from "next";
 import { PublicHeader } from "@/components/layout/public-header";
 import { PublicFooter } from "@/components/layout/public-footer";
 import { RevealBlock } from "@/components/motion/motion-primitives";
 import { loadHomepageContent } from "@/lib/cms/load-homepage";
 
 export const revalidate = 60;
+
+export const metadata: Metadata = {
+  title: "Capabilities",
+  description:
+    "Verified pilot networks, cabin crew solutions, on-demand replacements, and human-reviewed compliance workflows for private aviation.",
+};
 
 // Items already covered by Process and Safety below.
 const PROCESS_OVERLAP_SLUGS = new Set([

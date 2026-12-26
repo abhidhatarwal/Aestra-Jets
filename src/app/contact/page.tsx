@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PublicHeader } from "@/components/layout/public-header";
 import { PublicFooter } from "@/components/layout/public-footer";
@@ -5,6 +6,12 @@ import { ContactForm } from "@/components/contact/contact-form";
 import { loadHomepageContent } from "@/lib/cms/load-homepage";
 
 export const revalidate = 60;
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description:
+    "Connect with Aestra Jets for crew sourcing, enterprise setup, verification enquiries, or our company brochure.",
+};
 
 export default async function ContactPage() {
   const c = await loadHomepageContent(false);

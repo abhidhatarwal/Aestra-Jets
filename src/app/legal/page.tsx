@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PublicHeader } from "@/components/layout/public-header";
@@ -6,6 +7,12 @@ import { LEGAL_DOCUMENTS, LEGAL_NAV_LIST } from "@/lib/legal/documents";
 import { loadHomepageContent } from "@/lib/cms/load-homepage";
 
 export const revalidate = 60;
+
+export const metadata: Metadata = {
+  title: "Legal & Policies",
+  description:
+    "Privacy Policy, Terms and Conditions, Cookie Policy, Operator Agreement, Professional Agreement, and Payment Policy for Aestra Jets.",
+};
 
 export default async function LegalIndexPage() {
   const c = await loadHomepageContent(false);
