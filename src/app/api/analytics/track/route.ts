@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getSupabaseAdmin, isSupabaseMode } from "@/lib/supabase/admin";
+import { checkRateLimit, getRequestIp } from "@/lib/security/rate-limit";
 import type { DailyAnalyticsBucket } from "@/lib/analytics/types";
 
 const trackEventSchema = z.object({
@@ -52,6 +53,12 @@ const devBuckets = new Map<string, DailyAnalyticsBucket>();
 
 export async function POST(req: Request) {
   try {
+    const ip = getRequestIp(req);
+    const rl = checkRateLimit({ key: `analytics:ip:${ip}`, limit: 90, windowMs: 60_000 });
+    if (!rl.allowed) {
+      return NextResponse.json({ ok: false }, { status: 429 });
+    }
+
     const ua = req.headers.get("user-agent") || "";
     if (isBot(ua)) {
       return NextResponse.json({ ok: true, skipped: "bot" });

@@ -16,7 +16,12 @@ const MAX_ATTEMPTS = 5;
 const devOtpStore = new Map<string, OtpRecord>();
 
 function getOtpSecret(): string {
-  return process.env.SESSION_SECRET || process.env.SUPABASE_SECRET_KEY || "aestra-otp-fallback";
+  const secret = process.env.SESSION_SECRET || process.env.SUPABASE_SECRET_KEY;
+  if (secret && secret.length >= 16) return secret;
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("SESSION_SECRET must be configured in production.");
+  }
+  return "aestra-otp-dev-only-secret-change-in-production";
 }
 
 function normalizeEmail(email: string): string {

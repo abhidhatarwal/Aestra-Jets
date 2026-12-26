@@ -13,12 +13,34 @@ import {
 import { authenticateEphemeralDevUser } from "@/lib/auth/ephemeral-dev";
 import { logAudit } from "@/lib/audit";
 import { handleApiError, clientIp } from "@/lib/api/errors";
+import { checkRateLimit, getRequestIp } from "@/lib/security/rate-limit";
 
 export async function POST(req: Request) {
   try {
+    const ip = getRequestIp(req);
+    const ipLimit = checkRateLimit({ key: `login:ip:${ip}`, limit: 15, windowMs: 60_000 });
+    if (!ipLimit.allowed) {
+      return NextResponse.json(
+        { error: "Too many sign-in attempts. Please try again shortly." },
+        { status: 429, headers: { "Retry-After": String(ipLimit.retryAfterSec) } }
+      );
+    }
+
     const body = await req.json();
     const parsed = loginSchema.parse(body);
     const email = parsed.email.toLowerCase();
+
+    const emailLimit = checkRateLimit({
+      key: `login:email:${email}`,
+      limit: 12,
+      windowMs: 15 * 60_000,
+    });
+    if (!emailLimit.allowed) {
+      return NextResponse.json(
+        { error: "Too many attempts for this account. Please wait and try again." },
+        { status: 429, headers: { "Retry-After": String(emailLimit.retryAfterSec) } }
+      );
+    }
 
     // Handle one-time ephemeral .dev preview accounts (zero DB storage, zero audit writes)
     if (email.endsWith(".dev")) {

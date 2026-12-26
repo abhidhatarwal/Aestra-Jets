@@ -78,7 +78,7 @@ export async function GET(
     const root = process.env.UPLOAD_DIR || "./data/uploads";
     const resolvedRoot = path.isAbsolute(root) ? root : path.join(process.cwd(), root);
     const absPath = path.resolve(resolvedRoot, doc.storage_path);
-    if (!absPath.startsWith(resolvedRoot)) {
+    if (!absPath.startsWith(resolvedRoot + path.sep)) {
       return NextResponse.json({ error: "Invalid storage path." }, { status: 400 });
     }
     if (!fs.existsSync(absPath)) {
@@ -89,11 +89,18 @@ export async function GET(
     }
 
     const content = fs.readFileSync(absPath);
+    const safeFileName = (doc.file_name || "document").replace(/[\r\n"\\]/g, "_");
+    const isSafeInline =
+      doc.mime_type === "application/pdf" ||
+      doc.mime_type === "image/jpeg" ||
+      doc.mime_type === "image/png" ||
+      doc.mime_type === "image/webp";
     return new NextResponse(content, {
       status: 200,
       headers: {
-        "Content-Type": doc.mime_type || "application/octet-stream",
-        "Content-Disposition": `inline; filename="${doc.file_name}"`,
+        "Content-Type": isSafeInline ? doc.mime_type : "application/octet-stream",
+        "Content-Disposition": `${isSafeInline ? "inline" : "attachment"}; filename="${safeFileName}"`,
+        "X-Content-Type-Options": "nosniff",
         "Cache-Control": "private, no-store",
       },
     });

@@ -15,10 +15,16 @@ export function handleApiError(err: unknown) {
       { status: 400 }
     );
   }
-  if (err instanceof Error) {
-    return NextResponse.json({ error: err.message }, { status: 400 });
+  // Never leak raw internal stack traces, schema names, or provider messages in production
+  if (process.env.NODE_ENV !== "production" && err instanceof Error) {
+    console.error("[API Error]", err);
+    return NextResponse.json({ error: err.message }, { status: 500 });
   }
-  return NextResponse.json({ error: "An unexpected server error occurred." }, { status: 500 });
+  console.error("[API Error]", err instanceof Error ? err.name : "UnknownError");
+  return NextResponse.json(
+    { error: "An unexpected server error occurred. Please try again." },
+    { status: 500 }
+  );
 }
 
 export function clientIp(req: Request): string | null {

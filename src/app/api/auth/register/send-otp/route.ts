@@ -5,12 +5,29 @@ import { getDb } from "@/lib/db/sqlite";
 import { isEmailConfigured, sendRegistrationOtpEmail } from "@/lib/email/resend";
 import { issueEmailOtp } from "@/lib/auth/email-otp";
 import { handleApiError } from "@/lib/api/errors";
+import { checkRateLimit, getRequestIp } from "@/lib/security/rate-limit";
 
 export async function POST(req: Request) {
   try {
+    const ip = getRequestIp(req);
+    const rl = checkRateLimit({ key: `otp:ip:${ip}`, limit: 5, windowMs: 10 * 60_000 });
+    if (!rl.allowed) {
+      return NextResponse.json(
+        { error: "Too many verification code requests. Please try again later." },
+        { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+      );
+    }
+
     const body = await req.json();
     const parsed = registerSchema.parse({ ...body, otp: undefined });
     const email = parsed.email.toLowerCase();
+
+    if (email.endsWith(".dev")) {
+      return NextResponse.json(
+        { error: "This email domain is reserved and cannot be registered." },
+        { status: 400 }
+      );
+    }
 
     if (
       (parsed.role === "professional" &&

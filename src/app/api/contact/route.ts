@@ -4,9 +4,19 @@ import { getDb, newId, nowIso } from "@/lib/db/sqlite";
 import { getSupabaseAdmin, isSupabaseMode, formatSupabaseError } from "@/lib/supabase/admin";
 import { notifyAdmins } from "@/lib/audit";
 import { handleApiError } from "@/lib/api/errors";
+import { checkRateLimit, getRequestIp } from "@/lib/security/rate-limit";
 
 export async function POST(req: Request) {
   try {
+    const ip = getRequestIp(req);
+    const rl = checkRateLimit({ key: `contact:ip:${ip}`, limit: 5, windowMs: 15 * 60_000 });
+    if (!rl.allowed) {
+      return NextResponse.json(
+        { error: "Too many enquiries sent. Please wait a few minutes and try again." },
+        { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+      );
+    }
+
     const body = await req.json();
     const parsed = contactInquirySchema.parse(body);
 

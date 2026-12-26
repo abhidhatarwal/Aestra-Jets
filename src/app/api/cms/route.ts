@@ -13,6 +13,15 @@ export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
   const includeDrafts = searchParams.get("includeDrafts") === "true";
 
+  // Draft CMS sections & unpublished FAQs are strictly CEO/COO only
+  if (includeDrafts) {
+    try {
+      await requirePermission("cms.manage");
+    } catch (err) {
+      return handleApiError(err);
+    }
+  }
+
   if (isSupabaseMode()) {
     const sb = getSupabaseAdmin();
     let sq = sb.from("website_content").select("*").order("page_slug").order("section_key");

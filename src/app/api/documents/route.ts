@@ -18,6 +18,31 @@ const ALLOWED_MIME_TYPES = new Set([
 const MAX_FILE_BYTES = 25 * 1024 * 1024;
 const PRIVATE_BUCKET = "aestra-private-documents";
 
+function matchesMagicBytes(buf: Buffer, mime: string): boolean {
+  if (buf.length < 12) return false;
+  if (mime === "application/pdf") {
+    return buf[0] === 0x25 && buf[1] === 0x50 && buf[2] === 0x44 && buf[3] === 0x46; // %PDF
+  }
+  if (mime === "image/jpeg") {
+    return buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff;
+  }
+  if (mime === "image/png") {
+    return (
+      buf[0] === 0x89 &&
+      buf[1] === 0x50 &&
+      buf[2] === 0x4e &&
+      buf[3] === 0x47
+    );
+  }
+  if (mime === "image/webp") {
+    return (
+      buf.subarray(0, 4).toString("ascii") === "RIFF" &&
+      buf.subarray(8, 12).toString("ascii") === "WEBP"
+    );
+  }
+  return false;
+}
+
 function getUploadRoot(): string {
   const dir = process.env.UPLOAD_DIR || "./data/uploads";
   return path.isAbsolute(dir) ? dir : path.join(process.cwd(), dir);
@@ -107,6 +132,12 @@ export async function POST(req: Request) {
     }
 
     const buffer = Buffer.from(await file.arrayBuffer());
+    if (!matchesMagicBytes(buffer, file.type)) {
+      return NextResponse.json(
+        { error: "File content does not match the declared file format." },
+        { status: 400 }
+      );
+    }
     const checksum = crypto.createHash("sha256").update(buffer).digest("hex");
     const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 120);
     const docId = newId();
