@@ -502,24 +502,8 @@ export default function AdminWebsiteCmsPage() {
             </div>
           </div>
 
-          <div className="aestra-card p-6 space-y-5">
-            <h2 className="font-serif text-2xl text-ivory">Services · 6-Stage Process</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <Field label="Heading" value={content.workflow.heading} onChange={(v) => setContent({ ...content, workflow: { ...content.workflow, heading: v } })} />
-              <Field label="Eyebrow" value={content.workflow.eyebrow} onChange={(v) => setContent({ ...content, workflow: { ...content.workflow, eyebrow: v } })} />
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {content.workflow.steps.map((s, i) => (
-                <div key={i} className="border border-border-subtle bg-forest-deep p-4 space-y-2 rounded-[2px]">
-                  <Field label={`Stage ${String(i + 1).padStart(2, "0")} Title`} value={s.title} onChange={(v) => { const next = [...content.workflow.steps]; next[i] = { ...s, title: v }; setContent({ ...content, workflow: { ...content.workflow, steps: next } }); }} />
-                  <Field label="Description" rows={2} value={s.desc} onChange={(v) => { const next = [...content.workflow.steps]; next[i] = { ...s, desc: v }; setContent({ ...content, workflow: { ...content.workflow, steps: next } }); }} />
-                </div>
-              ))}
-            </div>
-          </div>
-
           <div className="aestra-card p-6 space-y-4">
-            <h2 className="font-serif text-2xl text-ivory">Services · Safety &amp; Verification (4 Cards)</h2>
+            <h2 className="font-serif text-2xl text-ivory">Capabilities · Safety &amp; Verification (4 Cards)</h2>
             <Field label="Heading" value={p.howItWorks.safetyHeading} onChange={(v) => updatePages({ howItWorks: { ...p.howItWorks, safetyHeading: v } })} />
             <Field label="Intro Paragraph" rows={2} value={p.howItWorks.safetyIntro} onChange={(v) => updatePages({ howItWorks: { ...p.howItWorks, safetyIntro: v } })} />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

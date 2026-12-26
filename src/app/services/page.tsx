@@ -48,31 +48,7 @@ export default async function ServicesPage() {
           </div>
         </section>
 
-        {/* 2. Delivery Process (titles only, ultra clean) */}
-        <section id="process" className="border-t border-ivory/10 pt-12 space-y-8 scroll-mt-20">
-          <h2 className="text-2xl sm:text-3xl font-light tracking-[-0.02em]">
-            {c.workflow.heading}
-          </h2>
-
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-5">
-            {c.workflow.steps.map((step, i) => (
-              <RevealBlock
-                key={step.num || i}
-                delay={Math.min(i * 0.04, 0.2)}
-                className="flex items-baseline gap-3 border-b border-ivory/[0.07] pb-3.5"
-              >
-                <span className="text-xs text-gold-metallic tabular-nums shrink-0">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="text-sm sm:text-base font-medium text-ivory leading-snug">
-                  {step.title}
-                </h3>
-              </RevealBlock>
-            ))}
-          </div>
-        </section>
-
-        {/* 3. Safety & Verification (compact 4-step strip) */}
+        {/* 2. Safety & Verification (compact 4-step strip) */}
         <section id="safety" className="border-t border-ivory/10 pt-12 space-y-6 scroll-mt-20">
           <div className="space-y-2 max-w-2xl">
             <h2 className="text-2xl sm:text-3xl font-light tracking-[-0.02em]">
