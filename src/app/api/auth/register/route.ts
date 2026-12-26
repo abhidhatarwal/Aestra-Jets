@@ -10,6 +10,8 @@ import {
 } from "@/lib/auth/session";
 import { logAudit, createNotification, notifyAdmins } from "@/lib/audit";
 import { handleApiError, clientIp } from "@/lib/api/errors";
+import { isEmailConfigured } from "@/lib/email/resend";
+import { verifyAndConsumeEmailOtp } from "@/lib/auth/email-otp";
 
 export async function POST(req: Request) {
   try {
@@ -17,6 +19,20 @@ export async function POST(req: Request) {
     const parsed = registerSchema.parse(body);
     const email = parsed.email.toLowerCase();
     const ts = nowIso();
+
+    // Enforce email OTP verification whenever Resend email service is configured
+    if (isEmailConfigured()) {
+      if (!parsed.otp) {
+        return NextResponse.json(
+          { error: "Please verify your email with the 6-digit code first." },
+          { status: 400 }
+        );
+      }
+      const verified = await verifyAndConsumeEmailOtp(email, parsed.otp);
+      if (!verified.ok) {
+        return NextResponse.json({ error: verified.error }, { status: verified.status });
+      }
+    }
 
     if (isSupabaseMode()) {
       const sb = getSupabaseAdmin();

@@ -38,6 +38,7 @@ export const registerSchema = z.object({
     ])
     .optional(),
   customRole: z.string().trim().max(120).optional(),
+  otp: z.string().trim().regex(/^\d{6}$/, "Enter the 6-digit verification code.").optional(),
 });
 
 export const loginSchema = z.object({

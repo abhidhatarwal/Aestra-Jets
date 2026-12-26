@@ -263,3 +263,38 @@ export async function sendVerificationStatusEmail(params: {
     text: `Hello ${params.name},\n\nYour ${label} status is now: ${cleanStatus}.${params.reason ? `\nNote: ${params.reason}` : ""}\n\nOpen portal: ${APP_URL}/login`,
   });
 }
+
+export async function sendRegistrationOtpEmail(params: {
+  to: string;
+  fullName: string;
+  code: string;
+}): Promise<SendEmailResult> {
+  const firstName = (params.fullName || "there").trim().split(/\s+/)[0];
+  const bodyHtml = `
+    <p style="margin:0 0 14px;">Hello ${escapeHtml(firstName)},</p>
+    <p style="margin:0 0 20px;color:#BDB9AA;">
+      Enter the 6-digit verification code below to confirm your email address and activate your Aestra Jets account:
+    </p>
+    <div style="background-color:#07140D;border:1px solid rgba(196,154,69,0.5);padding:20px;border-radius:4px;margin:0 0 20px;text-align:center;">
+      <div style="font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:32px;font-weight:600;letter-spacing:0.32em;color:#E6C985;padding-left:0.32em;">
+        ${escapeHtml(params.code)}
+      </div>
+    </div>
+    <p style="margin:0;color:#BDB9AA;font-size:13px;">
+      This code expires in <strong style="color:#F2EEE3;">10 minutes</strong>. If you did not request this signup, you can safely ignore this email.
+    </p>
+  `;
+
+  return sendEmail({
+    to: params.to,
+    subject: `${params.code} is your Aestra Jets verification code`,
+    html: renderBrandEmail({
+      eyebrow: "Email Verification",
+      heading: "Verify your email",
+      bodyHtml,
+      footerNote:
+        "Never share this verification code with anyone. Aestra Jets staff will never ask for your code.",
+    }),
+    text: `Hello ${firstName},\n\nYour Aestra Jets verification code is: ${params.code}\n\nThis code expires in 10 minutes. If you did not request this signup, ignore this email.`,
+  });
+}
