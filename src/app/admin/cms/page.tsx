@@ -529,10 +529,7 @@ export default function AdminWebsiteCmsPage() {
               <Field label="Heading" value={p.operators.heading} onChange={(v) => updatePages({ operators: { ...p.operators, heading: v } })} />
             </div>
             <Field label="Intro Text" rows={2} value={p.operators.intro} onChange={(v) => updatePages({ operators: { ...p.operators, intro: v } })} />
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <Field label="Primary Button" value={p.operators.primaryCta} onChange={(v) => updatePages({ operators: { ...p.operators, primaryCta: v } })} />
-              <Field label="Secondary Button" value={p.operators.secondaryCta} onChange={(v) => updatePages({ operators: { ...p.operators, secondaryCta: v } })} />
-            </div>
+            <Field label="Primary Button" value={p.operators.primaryCta} onChange={(v) => updatePages({ operators: { ...p.operators, primaryCta: v } })} />
           </div>
 
           <div className="aestra-card p-6 space-y-4">
