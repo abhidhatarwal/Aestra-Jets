@@ -19,25 +19,20 @@ export function AestraLogo({
     size === "sm"
       ? "h-10 w-10"
       : size === "lg"
-        ? "h-16 w-16"
+        ? "h-14 w-14"
         : size === "hero"
           ? "h-24 w-24 sm:h-28 sm:w-28"
           : "h-12 w-12";
 
   return (
-    <span className={cn("inline-flex items-center gap-3 min-w-0 max-w-full", className)}>
-      <span
-        className={cn(
-          "relative overflow-hidden rounded-[2px] border border-gold-antique/35 bg-[#091810] flex items-center justify-center shrink-0",
-          dims
-        )}
-      >
+    <span className={cn("inline-flex items-center gap-2.5 min-w-0 max-w-full", className)}>
+      <span className={cn("relative flex items-center justify-center shrink-0", dims)}>
         <Image
-          src="/images/aestra-logo.jpg"
-          alt="Aestra Jets Logo"
+          src="/images/aestra-emblem.png"
+          alt="Aestra Jets"
           fill
-          className="object-cover scale-[1.05]"
-          priority={size === "hero" || size === "md"}
+          className="object-contain"
+          priority={size === "hero" || size === "md" || size === "sm"}
         />
       </span>
       {showText && (

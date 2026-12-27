@@ -18,21 +18,24 @@ export function PublicFooter({
     footerContent?.copyright || `© ${new Date().getFullYear()} Aestra Jets. All rights reserved.`;
 
   const nav = navConfig || DEFAULT_SITE_PAGES.navigation;
-  // Keep footer compact: essential links only (excluding individual /legal/* & /register duplicates)
+  // Keep footer compact: About Us first, followed by essential links (excluding /legal/* & /register duplicates)
   const rawLinks = (nav.footerCompanyLinks || []).filter(
     (l) =>
       l.visible !== false &&
+      l.href !== "/about" &&
       !l.href.startsWith("/legal") &&
       !l.href.startsWith("/register")
   );
-  const essentialLinks =
-    rawLinks.length > 0
+  const essentialLinks = [
+    { id: "about-us", label: "About Us", href: "/about", visible: true },
+    ...(rawLinks.length > 0
       ? rawLinks
       : [
           { id: "careers", label: "Careers", href: "/careers", visible: true },
           { id: "faq", label: "FAQ", href: "/faq", visible: true },
           { id: "contact", label: "Contact", href: "/contact", visible: true },
-        ];
+        ]),
+  ];
 
   return (
     <footer className="border-t border-ivory/[0.07] bg-forest-deep text-ivory-muted">

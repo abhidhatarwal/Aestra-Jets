@@ -282,6 +282,7 @@ export const DEFAULT_SITE_PAGES: SitePagesContent = {
     ],
     footerCompanyHeading: "Company",
     footerCompanyLinks: [
+      { id: "about", label: "About Us", href: "/about", visible: true },
       { id: "careers", label: "Careers", href: "/careers", visible: true },
       { id: "faq", label: "FAQ", href: "/faq", visible: true },
       { id: "contact", label: "Contact", href: "/contact", visible: true },
