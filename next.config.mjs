@@ -31,6 +31,24 @@ const nextConfig = {
   async headers() {
     return [
       {
+        source: "/admin/:path*",
+        headers: [
+          { key: "Cache-Control", value: "private, no-store, must-revalidate" },
+        ],
+      },
+      {
+        source: "/operator/:path*",
+        headers: [
+          { key: "Cache-Control", value: "private, no-store, must-revalidate" },
+        ],
+      },
+      {
+        source: "/professional/:path*",
+        headers: [
+          { key: "Cache-Control", value: "private, no-store, must-revalidate" },
+        ],
+      },
+      {
         source: "/(.*)",
         headers: [
           { key: "Content-Security-Policy", value: cspDirectives },

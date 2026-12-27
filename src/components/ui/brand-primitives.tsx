@@ -15,26 +15,26 @@ export function AestraLogo({
   showText?: boolean;
   className?: string;
 }) {
-  const dims =
+  const px =
     size === "sm"
-      ? "h-10 w-10"
+      ? 40
       : size === "lg"
-        ? "h-14 w-14"
+        ? 56
         : size === "hero"
-          ? "h-24 w-24 sm:h-28 sm:w-28"
-          : "h-12 w-12";
+          ? 104
+          : 48;
 
   return (
     <span className={cn("inline-flex items-center gap-2.5 min-w-0 max-w-full", className)}>
-      <span className={cn("relative flex items-center justify-center shrink-0", dims)}>
-        <Image
-          src="/images/aestra-emblem.png"
-          alt="Aestra Jets"
-          fill
-          className="object-contain"
-          priority={size === "hero" || size === "md" || size === "sm"}
-        />
-      </span>
+      <Image
+        src="/images/aestra-emblem.png"
+        alt="Aestra Jets"
+        width={px}
+        height={px}
+        style={{ width: `${px}px`, height: `${px}px`, objectFit: "contain", flexShrink: 0 }}
+        className="shrink-0 object-contain"
+        priority={size === "hero" || size === "md" || size === "sm"}
+      />
       {showText && (
         <span className="flex flex-col leading-none min-w-0 flex-1">
           <span className="font-serif text-lg sm:text-xl tracking-[0.05em] text-ivory font-medium leading-tight">
