@@ -4,15 +4,54 @@ import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { StatusBadge } from "@/components/ui/brand-primitives";
 import { formatDate } from "@/lib/utils";
-import { Award, Mail } from "lucide-react";
+import {
+  Award,
+  Mail,
+  KeyRound,
+  User,
+  Copy,
+  Check,
+  X,
+} from "lucide-react";
 import {
   EmailComposerModal,
   type EmailComposerTarget,
 } from "@/components/admin/email-composer-modal";
 import { MemberProfileModal } from "@/components/admin/member-profile-modal";
 
+interface TeamMember {
+  userId?: string | null;
+  email: string | null;
+  fullName: string;
+  roleKey: string;
+  title: string;
+  level: number;
+  department: string;
+  reportsTo: string | null;
+  permissions: string[];
+  mustChangePassword?: boolean;
+  onboardingCompleted?: boolean;
+}
+
+interface AdvisorEntry {
+  userId: string;
+  email: string;
+  fullName: string;
+  title: string;
+  specialty: string;
+}
+
+interface IssuedCredentials {
+  title: string;
+  email: string;
+  tempPassword: string;
+}
+
 export default function AdminUsersPage() {
   const [users, setUsers] = useState<Array<Record<string, unknown>>>([]);
+  const [teamMembers, setTeamMembers] = useState<TeamMember[]>([]);
+  const [advisors, setAdvisors] = useState<AdvisorEntry[]>([]);
+  const [canManageTeam, setCanManageTeam] = useState(false);
   const [isCeo, setIsCeo] = useState(false);
   const [canManageUsers, setCanManageUsers] = useState(false);
   const [canSendEmail, setCanSendEmail] = useState(false);
@@ -25,15 +64,30 @@ export default function AdminUsersPage() {
   const [emailOpen, setEmailOpen] = useState(false);
   const [profileUserId, setProfileUserId] = useState<string | null>(null);
 
+  // Onboarding / temporary credentials modal (moved from Org Chart)
+  const [activeSeat, setActiveSeat] = useState<TeamMember | null>(null);
+  const [formEmail, setFormEmail] = useState("");
+  const [formName, setFormName] = useState("");
+  const [formTempPwd, setFormTempPwd] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [modalErr, setModalErr] = useState("");
+  const [issued, setIssued] = useState<IssuedCredentials | null>(null);
+  const [copied, setCopied] = useState(false);
+
   const load = useCallback(async () => {
-    const [res, meRes] = await Promise.all([
+    const [res, meRes, teamRes] = await Promise.all([
       fetch("/api/admin/users"),
       fetch("/api/auth/me", { cache: "no-store" }),
+      fetch("/api/admin/team", { cache: "no-store" }),
     ]);
     const d = await res.json();
     const meData = await meRes.json();
+    const teamData = await teamRes.json().catch(() => ({}));
     const u = meData?.user;
     setUsers(d.users || []);
+    setTeamMembers(teamData.members || []);
+    setAdvisors(teamData.advisors || []);
+    setCanManageTeam(Boolean(teamData.canManageTeam));
     const ceo = Boolean(u?.roles?.includes("super_admin") || u?.hierarchyLevel === 1);
     const manage = ceo || Boolean(u?.permissions?.includes("users.manage"));
     const sendMail =
@@ -73,6 +127,51 @@ export default function AdminUsersPage() {
     setEmailOpen(true);
   }
 
+  function openProvisionModal(m: TeamMember) {
+    setActiveSeat(m);
+    setFormEmail(m.email || "");
+    setFormName(m.fullName && m.fullName !== m.title ? m.fullName : "");
+    setFormTempPwd("");
+    setModalErr("");
+    setIssued(null);
+    setCopied(false);
+  }
+
+  async function handleProvision(e: React.FormEvent) {
+    e.preventDefault();
+    if (!activeSeat) return;
+    setSubmitting(true);
+    setModalErr("");
+    try {
+      const res = await fetch("/api/admin/team", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          roleKey: activeSeat.roleKey,
+          email: formEmail,
+          fullName: formName || undefined,
+          tempPassword: formTempPwd.trim() || undefined,
+        }),
+      });
+      const out = await res.json();
+      if (!res.ok) throw new Error(out.error || "Unable to issue temporary credentials.");
+      setIssued(out.credentials);
+      await load();
+    } catch (error) {
+      setModalErr(error instanceof Error ? error.message : "Operation failed.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  async function copyCredentials() {
+    if (!issued) return;
+    const text = `Aestra Jets (${issued.title})\nEmail: ${issued.email}\nTemporary Password: ${issued.tempPassword}\nLogin: https://www.aestrajets.com/login\n(You will be asked to create your own password and complete your profile on first login.)`;
+    await navigator.clipboard.writeText(text);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
+  }
+
   const filtered = users.filter((u) => {
     const slugs = String(u.role_slugs || "").toLowerCase();
     const status = String(u.status || "").toLowerCase();
@@ -82,6 +181,17 @@ export default function AdminUsersPage() {
     if (filter === "suspended" && status === "active") return false;
     return `${u.full_name} ${u.email} ${u.role_slugs}`.toLowerCase().includes(query.toLowerCase());
   });
+
+  const filteredExecs = teamMembers.filter((m) =>
+    `${m.title} ${m.department} ${m.email || ""} ${m.fullName}`
+      .toLowerCase()
+      .includes(query.toLowerCase())
+  );
+  const filteredAdvisors = advisors.filter((a) =>
+    `${a.title} ${a.fullName} ${a.email} ${a.specialty}`
+      .toLowerCase()
+      .includes(query.toLowerCase())
+  );
 
   const FILTER_PILLS: Array<{ key: typeof filter; label: string }> = [
     { key: "all", label: "All Users" },
@@ -152,6 +262,121 @@ export default function AdminUsersPage() {
         </p>
       )}
 
+      {/* Executive & Advisory Accounts Directory (emails, onboarding credentials, account status) */}
+      {(filter === "all" || filter === "executive") && (filteredExecs.length > 0 || filteredAdvisors.length > 0) && (
+        <div className="aestra-card overflow-x-auto">
+          <div className="p-5 border-b border-border-subtle flex items-center gap-2 font-serif text-xl text-ivory">
+            <User className="w-4 h-4 text-gold-metallic" /> Executive Accounts Directory
+          </div>
+          <table className="w-full text-left text-xs min-w-[780px]">
+            <thead className="border-b border-border-subtle uppercase tracking-[0.16em] text-ivory-muted">
+              <tr>
+                <th className="p-4">Level</th>
+                <th className="p-4">Title</th>
+                <th className="p-4">Department</th>
+                <th className="p-4">Email</th>
+                <th className="p-4">Status</th>
+                <th className="p-4">Reports To</th>
+                {(canManageTeam || canSendEmail) && <th className="p-4 text-right">Actions</th>}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border-subtle">
+              {filteredExecs.map((m) => (
+                <tr key={m.roleKey}>
+                  <td className="p-4 text-gold-champagne tabular-nums">L{m.level}</td>
+                  <td className="p-4 text-ivory font-medium">
+                    {m.userId ? (
+                      <button
+                        type="button"
+                        onClick={() => setProfileUserId(m.userId || null)}
+                        className="hover:text-gold-champagne hover:underline text-left transition-colors"
+                      >
+                        {m.title}
+                      </button>
+                    ) : (
+                      m.title
+                    )}
+                  </td>
+                  <td className="p-4 text-ivory-muted">{m.department}</td>
+                  <td className="p-4 text-ivory break-all">{m.email || "Vacant"}</td>
+                  <td className="p-4 whitespace-nowrap">
+                    {!m.email ? (
+                      <span className="text-ivory-subtle">Vacant</span>
+                    ) : m.mustChangePassword ? (
+                      <span className="text-amber-300">Setup Pending</span>
+                    ) : (
+                      <span className="text-gold-champagne">Onboarded</span>
+                    )}
+                  </td>
+                  <td className="p-4 text-ivory-subtle">{m.reportsTo || "Executive Owner"}</td>
+                  {(canManageTeam || canSendEmail) && (
+                    <td className="p-4">
+                      <div className="flex items-center justify-end gap-2">
+                        {canManageTeam && (
+                          <button
+                            type="button"
+                            onClick={() => openProvisionModal(m)}
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[10px] uppercase tracking-[0.12em] border border-gold-antique/40 text-gold-champagne hover:bg-gold-antique/15 rounded-[2px] whitespace-nowrap transition-colors"
+                          >
+                            <KeyRound className="w-3 h-3 shrink-0" />
+                            {!m.email ? "Assign & Onboard" : "Reset Onboarding"}
+                          </button>
+                        )}
+                        {canSendEmail && m.email && (
+                          <button
+                            type="button"
+                            onClick={() => openEmail({ to: m.email || "", recipientLabel: m.title })}
+                            title={`Email ${m.title}`}
+                            className="p-1.5 border border-border-subtle rounded-[2px] text-ivory-muted hover:text-gold-champagne hover:border-gold-antique/50 transition-colors"
+                          >
+                            <Mail className="w-3.5 h-3.5" />
+                          </button>
+                        )}
+                      </div>
+                    </td>
+                  )}
+                </tr>
+              ))}
+              {filteredAdvisors.map((a) => (
+                <tr key={a.userId}>
+                  <td className="p-4 text-gold-metallic">ADV</td>
+                  <td className="p-4 text-ivory font-medium">
+                    <button
+                      type="button"
+                      onClick={() => setProfileUserId(a.userId)}
+                      className="hover:text-gold-champagne hover:underline text-left transition-colors"
+                    >
+                      {a.title} ({a.fullName})
+                    </button>
+                  </td>
+                  <td className="p-4 text-ivory-muted">Advisory Board · {a.specialty}</td>
+                  <td className="p-4 text-ivory break-all">{a.email}</td>
+                  <td className="p-4 whitespace-nowrap"><span className="text-gold-champagne">Advisory</span></td>
+                  <td className="p-4 text-ivory-subtle">CEO (dotted)</td>
+                  {(canManageTeam || canSendEmail) && (
+                    <td className="p-4">
+                      <div className="flex items-center justify-end gap-2">
+                        {canSendEmail && (
+                          <button
+                            type="button"
+                            onClick={() => openEmail({ to: a.email, recipientLabel: a.fullName })}
+                            title={`Email ${a.fullName}`}
+                            className="p-1.5 border border-border-subtle rounded-[2px] text-ivory-muted hover:text-gold-champagne hover:border-gold-antique/50 transition-colors"
+                          >
+                            <Mail className="w-3.5 h-3.5" />
+                          </button>
+                        )}
+                      </div>
+                    </td>
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {/* Registered Platform Accounts Table */}
       <div className="aestra-card overflow-x-auto">
         <table className="w-full text-left text-sm min-w-[720px]">
           <thead className="border-b border-border-subtle text-[10px] uppercase tracking-[0.18em] text-ivory-muted">
@@ -179,7 +404,7 @@ export default function AdminUsersPage() {
                   </button>
                 </td>
                 <td className="p-4 text-xs text-gold-metallic uppercase tracking-[0.1em]">
-                  {String(u.role_slugs || "—")
+                  {String(u.role_slugs || "-")
                     .replace(/super_admin/g, "CEO")
                     .replace(/admin_staff/g, "Executive Staff")}
                 </td>
@@ -231,6 +456,114 @@ export default function AdminUsersPage() {
           </tbody>
         </table>
       </div>
+
+      {/* Onboarding / Reset Credentials Modal */}
+      {activeSeat && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75">
+          <div className="w-full max-w-md luxury-frame bg-emerald-dark p-6 sm:p-8 relative space-y-5">
+            <button
+              type="button"
+              onClick={() => setActiveSeat(null)}
+              aria-label="Close"
+              className="absolute top-4 right-4 h-8 w-8 flex items-center justify-center rounded-full border border-border-subtle text-ivory-muted hover:text-gold-champagne"
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.2em] text-gold-metallic">
+                Level {activeSeat.level} · {activeSeat.department}
+              </p>
+              <h2 className="font-serif text-2xl text-ivory mt-1">{activeSeat.title}</h2>
+            </div>
+
+            {issued ? (
+              <div className="space-y-4">
+                <div className="border border-gold-antique/50 bg-forest-deep p-4 rounded-[2px] space-y-2 text-xs">
+                  <p className="text-[10px] uppercase tracking-[0.16em] text-gold-metallic">
+                    One-Time Onboarding Credentials
+                  </p>
+                  <p className="text-ivory">
+                    <span className="text-ivory-subtle">Email:</span>{" "}
+                    <span className="text-gold-champagne">{issued.email}</span>
+                  </p>
+                  <p className="text-ivory">
+                    <span className="text-ivory-subtle">Temporary Password:</span>{" "}
+                    <code className="text-gold-champagne font-mono bg-forest-rich px-1.5 py-0.5 rounded-[2px]">
+                      {issued.tempPassword}
+                    </code>
+                  </p>
+                  <p className="text-[11px] text-ivory-muted pt-1 leading-relaxed">
+                    Share these securely. On first login, they will be forced to create their own password and complete their profile.
+                  </p>
+                </div>
+                <div className="flex gap-3">
+                  <button
+                    type="button"
+                    onClick={copyCredentials}
+                    className="aestra-btn-primary flex-1 inline-flex items-center justify-center gap-2"
+                  >
+                    {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                    {copied ? "Copied" : "Copy Credentials"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveSeat(null)}
+                    className="aestra-btn-secondary"
+                  >
+                    Done
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleProvision} className="space-y-4">
+                <div>
+                  <label className="aestra-label">Executive Email *</label>
+                  <input
+                    type="email"
+                    required
+                    className="aestra-input"
+                    value={formEmail}
+                    onChange={(e) => setFormEmail(e.target.value)}
+                    placeholder="name@aestrajets.com"
+                  />
+                </div>
+                <div>
+                  <label className="aestra-label">Display Name (optional)</label>
+                  <input
+                    type="text"
+                    className="aestra-input"
+                    value={formName}
+                    onChange={(e) => setFormName(e.target.value)}
+                    placeholder="Updated by member on first login"
+                  />
+                </div>
+                <div>
+                  <label className="aestra-label">Preset Temporary Password (optional)</label>
+                  <input
+                    type="text"
+                    minLength={10}
+                    className="aestra-input font-mono text-xs"
+                    value={formTempPwd}
+                    onChange={(e) => setFormTempPwd(e.target.value)}
+                    placeholder="Leave blank to auto-generate securely"
+                  />
+                </div>
+
+                {modalErr && (
+                  <p className="text-xs text-red-200 border border-red-800/60 bg-red-950/50 px-3 py-2 rounded-[2px]">
+                    {modalErr}
+                  </p>
+                )}
+
+                <button type="submit" disabled={submitting} className="aestra-btn-primary w-full">
+                  {submitting ? "Issuing Credentials..." : "Issue Temporary Password"}
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+      )}
 
       <EmailComposerModal
         open={emailOpen}
