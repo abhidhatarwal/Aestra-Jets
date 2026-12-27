@@ -193,12 +193,20 @@ export default function AdminUsersPage() {
       .includes(query.toLowerCase())
   );
 
-  const FILTER_PILLS: Array<{ key: typeof filter; label: string }> = [
-    { key: "all", label: "All Users" },
-    { key: "executive", label: "Executive Team" },
-    { key: "operator", label: "Operators" },
-    { key: "professional", label: "Crew" },
-    { key: "suspended", label: "Suspended / Inactive" },
+  const execCount = users.filter((u) => {
+    const s = String(u.role_slugs || "").toLowerCase();
+    return s.includes("super_admin") || s.includes("admin_staff");
+  }).length;
+  const opCount = users.filter((u) => String(u.role_slugs || "").toLowerCase().includes("operator")).length;
+  const crewCount = users.filter((u) => String(u.role_slugs || "").toLowerCase().includes("professional")).length;
+  const suspendedCount = users.filter((u) => String(u.status || "").toLowerCase() !== "active").length;
+
+  const FILTER_PILLS: Array<{ key: typeof filter; label: string; count: number }> = [
+    { key: "all", label: "All Users", count: users.length },
+    { key: "executive", label: "Executive Team", count: execCount },
+    { key: "operator", label: "Operators", count: opCount },
+    { key: "professional", label: "Crew", count: crewCount },
+    { key: "suspended", label: "Suspended / Inactive", count: suspendedCount },
   ];
 
   return (
@@ -240,13 +248,14 @@ export default function AdminUsersPage() {
             key={p.key}
             type="button"
             onClick={() => setFilter(p.key)}
-            className={`px-3 py-1.5 text-[11px] uppercase tracking-[0.12em] rounded-[2px] border transition-colors ${
+            className={`px-3 py-1.5 text-xs font-medium rounded-[4px] border transition-colors inline-flex items-center gap-1.5 ${
               filter === p.key
-                ? "border-gold-antique bg-gold-antique/15 text-gold-champagne"
-                : "border-border-subtle text-ivory-muted hover:text-ivory"
+                ? "border-gold-antique/60 bg-gold-antique/12 text-gold-champagne"
+                : "border-ivory/[0.09] text-ivory-muted hover:text-ivory"
             }`}
           >
-            {p.label}
+            <span>{p.label}</span>
+            <span className="text-[11px] tabular-nums opacity-70">{p.count}</span>
           </button>
         ))}
       </div>

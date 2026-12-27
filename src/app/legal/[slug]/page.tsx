@@ -36,7 +36,7 @@ export default async function LegalPage({
   return (
     <div className="min-h-screen flex flex-col bg-forest-deep text-ivory">
       <PublicHeader navLinks={c.pages.navigation.headerLinks} />
-      <main className="flex-1 py-12 sm:py-16 lg:py-20">
+      <main id="top" className="flex-1 py-12 sm:py-16 lg:py-20 scroll-mt-20">
         <div className="max-w-4xl mx-auto px-5 sm:px-8 space-y-8">
           <Link
             href="/legal"
@@ -80,8 +80,21 @@ export default async function LegalPage({
           </nav>
 
           <article className="bg-[#0c1a12] border border-ivory/[0.08] rounded-[6px] p-6 sm:p-10 space-y-8">
-            {doc.sections.map((section) => (
-              <section key={section.heading} className="space-y-3">
+            {doc.sections.length > 3 && (
+              <div className="flex flex-wrap gap-x-4 gap-y-1.5 pb-5 border-b border-ivory/[0.07] text-xs">
+                {doc.sections.map((s, idx) => (
+                  <a
+                    key={s.heading}
+                    href={`#section-${idx + 1}`}
+                    className="text-ivory-subtle hover:text-gold-champagne transition-colors"
+                  >
+                    {idx + 1}. {s.heading}
+                  </a>
+                ))}
+              </div>
+            )}
+            {doc.sections.map((section, idx) => (
+              <section key={section.heading} id={`section-${idx + 1}`} className="space-y-3 scroll-mt-24">
                 <h2 className="font-serif text-xl sm:text-2xl font-light text-ivory">
                   {section.heading}
                 </h2>
@@ -104,12 +117,17 @@ export default async function LegalPage({
             ))}
           </article>
 
-          <p className="text-xs text-ivory-subtle">
-            Questions about this document? Contact{" "}
-            <a href="mailto:fly@aestrajets.com" className="text-gold-champagne hover:underline">
-              fly@aestrajets.com
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-ivory-subtle">
+            <p>
+              Questions about this document? Contact{" "}
+              <a href="mailto:fly@aestrajets.com" className="text-gold-champagne hover:underline">
+                fly@aestrajets.com
+              </a>
+            </p>
+            <a href="#top" className="text-gold-champagne hover:underline shrink-0">
+              Back to top &uarr;
             </a>
-          </p>
+          </div>
         </div>
       </main>
       <PublicFooter footerContent={c.footer} navConfig={c.pages.navigation} />

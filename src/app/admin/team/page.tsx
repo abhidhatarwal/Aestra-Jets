@@ -77,10 +77,10 @@ export default function AdminTeamPage() {
     const isOpen = Boolean(expanded[m.roleKey]);
     return (
       <div
-        className={`w-full min-w-0 rounded-[2px] border p-5 flex flex-col transition-all ${
+        className={`w-full min-w-0 rounded-[6px] border p-5 flex flex-col transition-all ${
           accent
-            ? "luxury-frame bg-emerald-dark border-gold-antique/60"
-            : "aestra-card border-gold-antique/35"
+            ? "luxury-frame bg-emerald-dark border-gold-antique/55"
+            : "aestra-card border-gold-antique/30"
         }`}
       >
         <div className="min-w-0">
@@ -163,7 +163,7 @@ export default function AdminTeamPage() {
       ) : loading ? (
         <div className="aestra-card p-10 text-sm text-ivory-muted">Loading organisation chart...</div>
       ) : (
-        <div className="bg-forest-surface/40 border border-border-subtle rounded-[2px] p-5 sm:p-8">
+        <div className="bg-forest-surface/40 border border-border-subtle rounded-[6px] p-5 sm:p-8">
           {/* LEVEL 1: CEO + Dashed Advisory Board line */}
           <div className="flex flex-col items-center">
             <div className="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
