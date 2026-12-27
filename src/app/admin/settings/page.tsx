@@ -212,7 +212,7 @@ export default function AdminSettingsPage() {
               <div>
                 <h2 className="font-serif text-2xl text-ivory">Company Brochure</h2>
                 <p className="text-xs text-ivory-muted">
-                  PDF opened by visitors clicking &ldquo;Get Brochure&rdquo; on the homepage (max 25 MB).
+                  PDF opened by visitors clicking &ldquo;Get Brochure&rdquo; on the Contact page (max 25 MB).
                 </p>
               </div>
             </div>
@@ -274,7 +274,7 @@ export default function AdminSettingsPage() {
             </div>
           ) : (
             <p className="text-xs text-ivory-subtle bg-forest-deep/60 border border-dashed border-border-subtle p-5 rounded-[2px]">
-              No brochure uploaded yet. Upload a PDF above to activate the &ldquo;Get Brochure&rdquo; button on the homepage.
+              No brochure uploaded yet. Upload a PDF above to activate the &ldquo;Get Brochure&rdquo; button on the Contact page.
             </p>
           )}
         </div>

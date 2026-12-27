@@ -470,10 +470,7 @@ export default function AdminWebsiteCmsPage() {
             <Field label="Governance Summary" rows={2} value={p.about.governanceDesc} onChange={(v) => updatePages({ about: { ...p.about, governanceDesc: v } })} />
             <div className="border-t border-border-subtle pt-4 space-y-3">
               <Field label="Vision Statement" rows={3} value={content.vision.statement} onChange={(v) => setContent({ ...content, vision: { ...content.vision, statement: v } })} />
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <Field label="Primary Button" value={p.about.ctaPrimary} onChange={(v) => updatePages({ about: { ...p.about, ctaPrimary: v } })} />
-                <Field label="Secondary Button" value={p.about.ctaSecondary} onChange={(v) => updatePages({ about: { ...p.about, ctaSecondary: v } })} />
-              </div>
+              <Field label="Primary Button" value={p.about.ctaPrimary} onChange={(v) => updatePages({ about: { ...p.about, ctaPrimary: v } })} />
             </div>
           </div>
         </div>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, FileText } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { PublicHeader } from "@/components/layout/public-header";
 import { PublicFooter } from "@/components/layout/public-footer";
 import { loadHomepageContent } from "@/lib/cms/load-homepage";
@@ -85,15 +85,6 @@ export default async function AboutPage() {
               <Link href="/contact" className="aestra-btn-primary">
                 {a.ctaPrimary} <ArrowRight className="w-4 h-4" />
               </Link>
-              <a
-                href="/api/brochure"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-track-label="About Get Brochure"
-                className="aestra-btn-secondary"
-              >
-                <FileText className="w-4 h-4" /> {a.ctaSecondary}
-              </a>
             </div>
           </div>
         </section>
