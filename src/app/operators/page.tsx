@@ -67,7 +67,7 @@ export default async function OperatorsInfoPage() {
           ))}
         </section>
 
-        <section className="border-t border-ivory/10 pt-12 space-y-5">
+        <section className="border-t border-ivory/10 pt-12 space-y-6">
           <h2 className="text-xl sm:text-2xl font-light">{o.advantagesHeading}</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-sm text-ivory-muted">
             {operatorBenefits.map((item, idx) => (
@@ -77,6 +77,9 @@ export default async function OperatorsInfoPage() {
               </div>
             ))}
           </div>
+          <p className="pt-4 border-t border-ivory/[0.07] text-xs text-ivory-subtle leading-relaxed">
+            Supporting Private Aircraft Owners &middot; Charter Operators &middot; Aircraft Management Companies &middot; Corporate Flight Departments &middot; Air Ambulance Operators &middot; Government &amp; VIP Aviation.
+          </p>
         </section>
       </main>
       <PublicFooter footerContent={c.footer} navConfig={c.pages.navigation} />

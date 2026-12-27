@@ -384,17 +384,22 @@ export function AircraftCrewExplorer({
         </AnimatePresence>
 
         {/* Clean action footer */}
-        <div className="pt-6 border-t border-ivory/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <Link href="/register?role=operator" className="aestra-btn-primary">
-              Request {activeModel.name} Crew <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link href="/register?role=professional" className="aestra-btn-secondary">
-              Join as Crew
-            </Link>
+        <div className="pt-6 border-t border-ivory/10 space-y-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-3">
+              <Link href="/register?role=operator" className="aestra-btn-primary">
+                Request {activeModel.name} Crew <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link href="/register?role=professional" className="aestra-btn-secondary">
+                Join as Crew
+              </Link>
+            </div>
+            <p className="text-[11px] text-ivory-subtle max-w-sm sm:text-right leading-relaxed">
+              {disclaimer}
+            </p>
           </div>
-          <p className="text-[11px] text-ivory-subtle max-w-sm sm:text-right leading-relaxed">
-            {disclaimer}
+          <p className="text-xs text-ivory-muted">
+            Operating another type? Request any business aviation airframe during onboarding.
           </p>
         </div>
       </section>

@@ -128,6 +128,24 @@ export const DEFAULT_FAQS = [
     answer:
       "The platform supports modular commercial models (percentage commission, fixed service fee, or enterprise agreements) and dual-gateway payment architecture (Stripe for international and Razorpay for India). Transactions are confirmed exclusively via verified payment provider webhooks; raw card details are never stored on Aestra Jets servers.",
   },
+  {
+    category: "operators",
+    question: "How quickly can crew be sourced for short-notice or AOG cover?",
+    answer:
+      "Operators can filter verified professionals by type rating, base, and live availability and send direct invitations within minutes. Actual confirmation timing depends on crew response, positioning distance, and duty-time limits.",
+  },
+  {
+    category: "verification",
+    question: "Are my passport, licence number, and contact details visible to the public?",
+    answer:
+      "No. Sensitive identity files, medical certificates, licence numbers, and direct contact information stay in private encrypted storage and are never shown on public pages. Only authorised reviewers and confirmed workflow steps access required records.",
+  },
+  {
+    category: "professionals",
+    question: "Is there any fee to create a pilot or cabin crew profile?",
+    answer:
+      "Creating a professional profile, uploading qualifications for review, and publishing your availability calendar is free. Any commercial terms apply only to confirmed assignments.",
+  },
 ];
 
 export const INDUSTRY_CHALLENGES = [

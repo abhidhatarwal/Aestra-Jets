@@ -40,6 +40,9 @@ export default async function AboutPage() {
             <p className="text-base sm:text-lg text-ivory-muted font-light leading-relaxed max-w-2xl">
               {a.intro}
             </p>
+            <p className="text-xs text-gold-champagne/90 tracking-[0.04em]">
+              Structured around DGCA, EASA, FAA, and ICAO documentation standards.
+            </p>
           </div>
         </section>
 
